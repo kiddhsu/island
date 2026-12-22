@@ -11,8 +11,8 @@ import { loadProgress, recordRoundResult } from '../lib/progress'
 import { playSfx } from '../lib/sfx'
 import { drawRound, drawRoundDiversePrompt } from '../lib/shuffle'
 
-const PlayStage = lazy(() =>
-  import('../games/play/PlayStage').then((m) => ({ default: m.PlayStage })),
+const KPlayStage = lazy(() =>
+  import('../games/kplay/KPlayStage').then((m) => ({ default: m.KPlayStage })),
 )
 
 const ROUND_SIZE = 8
@@ -45,31 +45,13 @@ function GameSessionInner() {
     const isChoiceLike = (q: (typeof bank)[number]) =>
       q.engine === 'choice' || q.engine === 'scenario'
 
-    if (island.playMode === 'flip') {
-      const matches = bank.filter((q) => q.engine === 'match')
-      const others = bank.filter(isChoiceLike)
-      const matchPick = drawRound(matches, Math.min(3, matches.length), opts)
-      const otherPick = drawRound(
-        others,
-        Math.max(0, ROUND_SIZE - matchPick.length),
-        opts,
-      )
-      return [...matchPick, ...otherPick]
-    }
-    if (island.playMode === 'pipe') {
+    // 健康島：排順序題和選擇題各半（排順序在輸送帶上照順序點）
+    if (island.id === 'health') {
       const orders = bank.filter((q) => q.engine === 'order')
       const others = bank.filter(isChoiceLike)
-      const orderPick = drawRoundDiversePrompt(
-        orders,
-        Math.min(6, orders.length),
-        opts,
-      )
-      const otherPick = drawRound(
-        others,
-        Math.max(0, ROUND_SIZE - orderPick.length),
-        opts,
-      )
-      return [...orderPick, ...otherPick]
+      const orderPick = drawRoundDiversePrompt(orders, Math.min(4, orders.length), opts)
+      const otherPick = drawRound(others, Math.max(0, ROUND_SIZE - orderPick.length), opts)
+      return [...orderPick, ...otherPick].sort(() => Math.random() - 0.5)
     }
     const playable = bank.filter(isChoiceLike)
     const pool = playable.length ? playable : bank
@@ -224,9 +206,11 @@ function GameSessionInner() {
       </header>
 
       <Suspense fallback={<p className="play-help">關卡載入中…</p>}>
-        <PlayStage
+        <KPlayStage
           mode={island.playMode}
+          slow={island.slow}
           question={q}
+          index={index}
           onResult={onResult}
           introCountdown={index === 0}
         />

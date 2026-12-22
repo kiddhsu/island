@@ -404,3 +404,27 @@
 }
 
 /* bins-target 造型已在 theme 與自理島背包對齊；此處只補蓋子動效層 */
+
+/* KAPLAY 小遊戲畫布：填滿 4:3 舞台，觸控時頁面不要跟著捲 */
+.kplay-stage {
+  touch-action: none;
+  overflow: hidden;
+}
+.kplay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 直式手機：舞台照 4:3 的高度、置中，不要拉成細長的空白 */
+.app-shell--session .play-wrap:has(.kplay-stage) {
+  container-type: inline-size;
+}
+.app-shell--session .play-stage.kplay-stage {
+  flex: 0 1 auto;
+  height: 75cqw;
+  max-height: 100%;
+  margin-block: auto;
+}

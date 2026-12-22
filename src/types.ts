@@ -14,16 +14,12 @@ export type IslandId =
 
 /** 每座島一種玩法（題庫內容融進操作） */
 export type PlayMode =
-  | 'jump'
+  | 'runner'
   | 'catch'
-  | 'fork'
-  | 'flip'
-  | 'pipe'
+  | 'whack'
   | 'clock'
-  | 'traffic'
-  | 'bins'
-  | 'pack'
-  | 'pop'
+  | 'conveyor'
+  | 'sling'
 
 export type EngineKind = 'choice' | 'match' | 'order' | 'scenario'
 
