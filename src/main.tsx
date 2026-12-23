@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App'
 import { preloadSfx } from './lib/sfx'
 import './styles/tokens.css'
@@ -13,10 +13,11 @@ import './styles/play-geo.css'
 document.body.classList.add('app-world')
 preloadSfx()
 
+// data router：遊戲中按手機「返回」鍵要用 useBlocker 攔下來確認；路由本身仍寫在 App 的 <Routes>
+const router = createBrowserRouter([{ path: '*', element: <App /> }], { basename: '/island' })
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename="/island">
-      <App />
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </StrictMode>,
 )

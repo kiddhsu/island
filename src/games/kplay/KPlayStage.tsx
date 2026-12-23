@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import kaplay from 'kaplay'
 import { displayPrompt } from '../../lib/questionText'
+import { speak, stopSpeaking, useCanSpeak } from '../../lib/speak'
 import { playSfx } from '../../lib/sfx'
 import type { PlayMode, Question } from '../../types'
 import { PlayCountdown } from '../play/PlayCountdown'
@@ -30,6 +31,9 @@ function crispDensity(host: HTMLElement, size: Size) {
 
 /** 答題後等多久才出下一題（讓答對／答錯的動畫播完） */
 const NEXT_DELAY = 650
+
+/** 正確答案卡出現後這段時間內不接受點擊：孩子手停不下來，不然一閃就被點掉 */
+const REVEAL_LOCK_MS = 800
 
 /** 答錯時蓋在舞台上的正確答案卡 */
 export type Reveal = { answer: string; explain: string }
@@ -72,6 +76,17 @@ export function KPlayStage({
   const lastReport = useRef(0)
   const kRef = useRef<ReturnType<typeof kaplay> | null>(null)
   const pausedRef = useRef(paused)
+  const revealAt = useRef(0)
+  const canSpeak = useCanSpeak()
+  const promptText = displayPrompt(question, mode)
+
+  // 卡片一畫出來就記時間（useLayoutEffect：比使用者能點到的時間更早）
+  useLayoutEffect(() => {
+    if (reveal) revealAt.current = performance.now()
+  }, [reveal])
+
+  // 換題、離開時停止朗讀
+  useEffect(() => stopSpeaking, [question.id])
   const [ready, setReady] = useState(!introCountdown)
 
   useEffect(() => {
@@ -211,13 +226,32 @@ export function KPlayStage({
 
   return (
     <div className="play-wrap">
-      <p className="play-prompt" key={question.id}>
-        {displayPrompt(question, mode)}
+      <p className={`play-prompt${canSpeak ? ' has-speak' : ''}`} key={question.id}>
+        {promptText}
+        {canSpeak ? (
+          <button
+            type="button"
+            className="play-speak"
+            aria-label="念題目"
+            title="念題目"
+            onClick={() => speak(promptText)}
+          >
+            🔊
+          </button>
+        ) : null}
       </p>
       <div className="play-stage kplay-stage" ref={hostRef}>
         {!ready && <PlayCountdown resetKey="kplay-intro" onReady={onReady} />}
         {reveal ? (
-          <button type="button" className="kplay-reveal" onClick={onRevealTap} aria-live="assertive">
+          <button
+            type="button"
+            className="kplay-reveal"
+            aria-live="assertive"
+            onClick={() => {
+              if (performance.now() - revealAt.current < REVEAL_LOCK_MS) return
+              onRevealTap?.()
+            }}
+          >
             <span className="kplay-reveal__card">
               <span className="kplay-reveal__body">
                 <span className="kplay-reveal__kicker">正確答案是</span>

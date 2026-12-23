@@ -165,11 +165,12 @@ export function Profiles() {
         <section className="app-card">
           <h2>新增小朋友</h2>
           <label className="field">
-            暱稱
+            暱稱（最多 8 個字）
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="例如：小美"
+              maxLength={8}
             />
           </label>
           <div className="field">

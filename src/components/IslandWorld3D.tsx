@@ -506,11 +506,19 @@ function LabelSync({
   labelRefs: RefObject<Record<string, HTMLButtonElement | null>>
   selectedRef: RefObject<string | null>
 }) {
-  const { camera, size } = useThree()
+  const { camera, size, gl } = useThree()
   const tmp = useMemo(() => new THREE.Vector3(), [])
   const world = useMemo(() => new THREE.Vector3(), [])
+  /** 頂欄（標題、清單、換人）佔掉的高度：標籤要避開，不然會滑到按鈕底下 */
+  const reserved = useRef({ bottom: 0, at: -1 })
 
   useFrame(() => {
+    const now = performance.now()
+    if (now - reserved.current.at > 500) {
+      const bar = document.querySelector('.map-topbar--float')
+      const top = gl.domElement.getBoundingClientRect().top
+      reserved.current = { bottom: bar ? bar.getBoundingClientRect().bottom - top + 6 : 0, at: now }
+    }
     const refs = labelRefs.current
     if (!refs) return
     const selectedId = selectedRef.current
@@ -532,7 +540,9 @@ function LabelSync({
         sx > -48 &&
         sy > -48 &&
         sx < size.width + 48 &&
-        sy < size.height + 48
+        sy < size.height + 48 &&
+        // 標籤畫在錨點上方約 48px：整個標籤要在頂欄下面
+        sy - 48 > reserved.current.bottom
 
       el.style.transform = `translate(-50%, -100%) translate(${sx}px, ${sy}px)`
       if (!onScreen) {

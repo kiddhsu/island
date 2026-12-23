@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useBlocker, useNavigate, useParams } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CelebrationProvider,
@@ -8,9 +8,9 @@ import {
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { getBank } from '../data/banks'
 import { getIsland } from '../data/islands'
-import { loadProgress, recordRoundResult } from '../lib/progress'
+import { getIslandStars, loadProgress, recordRoundResult } from '../lib/progress'
 import { answerText, explainText, reviewPrompt } from '../lib/questionText'
-import { playSfx } from '../lib/sfx'
+import { isMuted, onMutedChange, playSfx, setMuted } from '../lib/sfx'
 import { drawRound, drawRoundDiversePrompt } from '../lib/shuffle'
 import type { Reveal } from '../games/kplay/KPlayStage'
 
@@ -31,6 +31,8 @@ export type RoundSummary = {
   answered: number
   livesOut: boolean
   wrong: { prompt: string; answer: string }[]
+  /** 這回合之前的最佳星數（用來顯示「新紀錄！」或最佳紀錄） */
+  prevBest: number
 }
 
 function GameSessionInner() {
@@ -81,6 +83,8 @@ function GameSessionInner() {
   const [lives, setLives] = useState(3)
   const [reveal, setReveal] = useState<Reveal | null>(null)
   const [leaveOpen, setLeaveOpen] = useState(false)
+  const [muted, setMutedState] = useState(isMuted)
+  useEffect(() => onMutedChange(setMutedState), [])
   /** 答錯後等著要做的事（出下一題或結算）：時間到或點正確答案卡就執行 */
   const pendingRef = useRef<{ timer: number; run: () => void } | null>(null)
 
@@ -103,6 +107,7 @@ function GameSessionInner() {
   const finishRound = useCallback(
     (nextCorrect: number, nextWrong: string[], nextOk: string[], answered: number, livesOut: boolean) => {
       if (!island) return
+      const prevBest = getIslandStars(island.id)
       const { earned } = recordRoundResult({
         islandId: island.id,
         correct: nextCorrect,
@@ -115,6 +120,7 @@ function GameSessionInner() {
         correct: nextCorrect,
         total: questions.length,
         stars: earned,
+        prevBest,
         answered,
         livesOut,
         wrong: questions
@@ -190,6 +196,12 @@ function GameSessionInner() {
 
   // 已經答過題才問一下；還沒開始就直接離開
   const answeredAny = correctCount + wrongIds.length > 0
+  // 手機「返回」鍵（瀏覽器上一頁）：答過題就先問；換題、結算、按「離開」不攔
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation, historyAction }) =>
+      answeredAny && historyAction === 'POP' && currentLocation.pathname !== nextLocation.pathname,
+  )
+  const asking = leaveOpen || blocker.state === 'blocked'
   const leave = useCallback(() => {
     if (!island) return
     if (pendingRef.current) window.clearTimeout(pendingRef.current.timer)
@@ -254,6 +266,19 @@ function GameSessionInner() {
           </span>
           <button
             type="button"
+            className={`app-btn soft session-mute${muted ? ' is-off' : ''}`}
+            aria-label={muted ? '打開音效' : '關掉音效'}
+            aria-pressed={muted}
+            title={muted ? '音效已關閉' : '音效開著'}
+            onClick={() => {
+              setMuted(!muted)
+              if (muted) playSfx('tap', 0.3)
+            }}
+          >
+            ♪
+          </button>
+          <button
+            type="button"
             className="app-btn soft"
             onClick={() => {
               playSfx('tap', 0.3)
@@ -276,18 +301,24 @@ function GameSessionInner() {
           introCountdown={index === 0}
           reveal={reveal}
           onRevealTap={advance}
-          paused={leaveOpen}
+          paused={asking}
         />
       </Suspense>
       <p className="play-help session-help">{island.howToPlay}</p>
       <ConfirmDialog
-        open={leaveOpen}
+        open={asking}
         title="要離開這一回合嗎？"
         message={`已經答了 ${correctCount + wrongIds.length} 題，現在離開這回合不會記錄星星。`}
         confirmLabel="離開"
         cancelLabel="繼續玩"
-        onConfirm={leave}
-        onCancel={() => setLeaveOpen(false)}
+        onConfirm={() => {
+          if (blocker.state === 'blocked') blocker.proceed()
+          else leave()
+        }}
+        onCancel={() => {
+          if (blocker.state === 'blocked') blocker.reset()
+          setLeaveOpen(false)
+        }}
       />
     </div>
   )

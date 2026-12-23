@@ -70,6 +70,14 @@ https://kiddhsu.github.io/island/
 
 **結算頁**列出這回合錯的題目和正確答案；心用完提早結束時，標題改成「心用完了」並寫出實際答了幾題。錯題在下一回合一定優先出，答對才從錯題清單移除。
 
-**確認框**（`src/components/ConfirmDialog.tsx`）：刪除探險家、改年級、遊戲中途離開（已經答過題時）都會先問一次；遊戲中的確認框打開時，小遊戲會暫停。
+**確認框**（`src/components/ConfirmDialog.tsx`）：刪除探險家、改年級、遊戲中途離開（已經答過題時，按「離開」或手機的「返回」鍵）都會先問一次；遊戲中的確認框打開時，小遊戲會暫停。攔「返回」鍵用 React Router 的 `useBlocker`，所以入口改用 `createBrowserRouter`（路由仍寫在 `App.tsx` 的 `<Routes>`）。
+
+**正確答案卡**出現後的前 0.8 秒點不掉（孩子手停不下來，不然一閃就被點掉），「點一下繼續」也等那時才出現。
+
+**念題目**：題目列右邊的 🔊 用瀏覽器內建的中文語音念題目（`src/lib/speak.ts`，台灣語音優先）。裝置沒有中文語音、或離線時只剩線上語音，按鈕會自動隱藏。
+
+**音效開關**：作答頁頂欄的 ♪，關掉時畫一條斜線；設定記在這台裝置（`localStorage` 的 `island-sfx-muted`）。
+
+**結算頁**破紀錄時顯示「新紀錄！」，沒破紀錄時顯示這座島目前年級的最佳星數。暱稱最多 8 個字。
 
 小遊戲程式在 `src/games/kplay/`：`KPlayStage.tsx` 負責建立畫布、回報答對答錯，`games/*.ts` 是各玩法，`shared.ts` 放柔霧幾何的畫法與共用工具。新增玩法的規則寫在 `.claude/skills/island-minigame/SKILL.md`。

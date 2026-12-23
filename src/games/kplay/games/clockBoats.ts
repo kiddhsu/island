@@ -164,7 +164,7 @@ export const createClockBoats: GameFactory = (ctx) => {
       drawLabel(k, b.label, v(b.x - 4, y - BOAT_H / 2 - 22), { color: pal.ink, size: 18, opacity: op })
     }
     if (!clock && boats.length) {
-      k.drawText({ text: '看題目，點對的船', pos: v(CX, CY), anchor: 'center', size: 14, font: FONT, color: pal.muted })
+      k.drawText({ text: '看鐘塔的時間，點對的船', pos: v(CX, CY), anchor: 'center', size: 14, font: FONT, color: pal.muted })
     }
   })
 

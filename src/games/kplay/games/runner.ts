@@ -42,7 +42,6 @@ export const createRunner: GameFactory = (ctx) => {
   let scroll = 0
   let waves: Wave[] = []
   let gems: Gem[] = []
-  let gemCount = 0
   let jump = 0
   let stumble = 0
 
@@ -106,7 +105,6 @@ export const createRunner: GameFactory = (ctx) => {
       gem.a -= speed * dt
       if (!gem.got && Math.abs(gem.a) < 16 && gem.lane === lane) {
         gem.got = true
-        gemCount += 1
         fx.sparkle(portrait ? v(lanes[gem.lane]!, hero - 20) : v(hero, lanes[gem.lane]! - 26), pal.coin)
         ctx.sfx('tap', 0.25)
       }
@@ -172,7 +170,6 @@ export const createRunner: GameFactory = (ctx) => {
     const heroAt = portrait ? v(heroC + wob, hero + 24) : v(hero + wob, heroC - 2)
     drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1 })
     // 寶石數
-    k.drawText({ text: `◆ ${gemCount}`, pos: v(W - 14, 14), anchor: 'topright', size: 18, font: FONT, color: pal.coin })
     // 提示：第一題前
     if (!waves.length && speed === 0) {
       k.drawText({ text: portrait ? '點左、中、右的石道換跑道' : '點上、中、下的石道換跑道', pos: v(W / 2, H - 18), anchor: 'center', size: 16, font: FONT, color: pal.muted })

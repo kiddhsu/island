@@ -52,6 +52,9 @@ function ResultInner() {
   const livesOut = state.livesOut === true
   const answered = state.answered ?? state.total
   const wrong = state.wrong ?? []
+  const prevBest = state.prevBest
+  const newRecord = prevBest !== undefined && state.stars > prevBest
+  const best = Math.max(prevBest ?? 0, state.stars)
   const title = livesOut ? '心用完了，休息一下再挑戰' : resultTitle(state.stars)
 
   return (
@@ -85,6 +88,14 @@ function ResultInner() {
               </span>
             ))}
           </p>
+          {newRecord ? (
+            <p className="result-record is-new">新紀錄！</p>
+          ) : prevBest !== undefined && best > state.stars ? (
+            <p className="result-record" aria-label={`最佳紀錄 ${best} 顆星`}>
+              最佳紀錄 {'★'.repeat(best)}
+              {'☆'.repeat(3 - best)}
+            </p>
+          ) : null}
           <p>
             {livesOut
               ? `答了 ${answered} 題，答對 ${state.correct} 題`

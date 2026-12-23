@@ -2987,6 +2987,49 @@ a {
   margin-top: 6px;
   color: var(--mv-muted);
   font-size: 0.78rem;
+  /* 前 0.8 秒點不掉，提示也等那時才出現 */
+  animation: mv-fade-in 0.3s ease-out 0.8s both;
+}
+
+/* ───────── 念題目按鈕 ───────── */
+.play-prompt.has-speak {
+  position: relative;
+  padding-right: 58px;
+}
+
+.play-speak {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 42px;
+  height: 36px;
+  transform: translateY(-50%);
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--soft) 70%, white),
+    color-mix(in srgb, var(--accent) 45%, var(--mv-stone))
+  );
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.play-speak:active {
+  transform: translateY(-50%) translate(1px, 2px);
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .play-prompt.has-speak {
+    padding-right: 48px;
+  }
+
+  .play-speak {
+    width: 34px;
+    height: 28px;
+    font-size: 0.95rem;
+  }
 }
 
 /* ───────── 結算頁：這回合錯的題目 ───────── */
@@ -3056,5 +3099,103 @@ a {
   .kplay-reveal,
   .kplay-reveal__card {
     animation: none;
+  }
+
+  /* 減少動態時提示直接顯示（0.8 秒的點擊鎖定照舊） */
+  .kplay-reveal__tap {
+    animation: none;
+  }
+}
+
+/* ───────── 結算頁：最佳紀錄／新紀錄 ───────── */
+.result-record {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 12px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: color-mix(in srgb, var(--mv-paper) 80%, white);
+  color: var(--mv-muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.result-record.is-new {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--coin) 55%, white),
+    color-mix(in srgb, var(--coin) 80%, var(--mv-ink))
+  );
+  color: #fff;
+}
+
+/* ───────── 作答頁：音效開關 ───────── */
+.app-btn.session-mute {
+  position: relative;
+  min-width: 44px;
+  padding: 0 10px;
+  font-size: 1.15rem;
+}
+
+/* 關掉時在 ♪ 上畫一條斜線 */
+.app-btn.session-mute.is-off::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 3px;
+  background: var(--mv-coral);
+  transform: translate(-50%, -50%) rotate(-40deg);
+}
+
+.app-btn.session-mute.is-off {
+  color: var(--mv-muted);
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-btn.session-mute {
+    min-width: 34px;
+    padding: 0 6px;
+    font-size: 1rem;
+  }
+
+  .app-btn.session-mute.is-off::after {
+    width: 20px;
+  }
+}
+
+/* 直拿手機：頂欄多了音效開關，按鈕縮窄一點，連擊出現時也不會整排掉到標題下面 */
+@media (max-width: 480px) {
+  .app-shell--session .session-topbar {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .app-shell--session .session-topbar > div:first-child {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .app-shell--session .session-topbar .app-chip-row {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  .app-shell--session .session-topbar .app-chip {
+    min-height: 36px;
+    padding: 0 8px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .app-shell--session .session-topbar .app-btn {
+    min-height: 40px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .app-shell--session .session-topbar .app-btn.session-mute {
+    min-width: 36px;
+    padding: 0 6px;
   }
 }

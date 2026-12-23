@@ -10,6 +10,38 @@ const FILES: Record<SfxName, string> = {
 
 const cache = new Map<SfxName, HTMLAudioElement>()
 
+/* ── 靜音開關：記在這台裝置上，下次打開還是一樣 ── */
+const MUTE_KEY = 'island-sfx-muted'
+const listeners = new Set<(muted: boolean) => void>()
+let muted = (() => {
+  try {
+    return localStorage.getItem(MUTE_KEY) === '1'
+  } catch {
+    return false
+  }
+})()
+
+export function isMuted() {
+  return muted
+}
+
+export function setMuted(next: boolean) {
+  muted = next
+  try {
+    localStorage.setItem(MUTE_KEY, next ? '1' : '0')
+  } catch {
+    /* 無痕模式寫不進去就只在這次有效 */
+  }
+  for (const fn of listeners) fn(next)
+}
+
+export function onMutedChange(fn: (muted: boolean) => void) {
+  listeners.add(fn)
+  return () => {
+    listeners.delete(fn)
+  }
+}
+
 function urlFor(name: SfxName) {
   return `${import.meta.env.BASE_URL}sounds/${FILES[name]}`
 }
@@ -37,7 +69,7 @@ export function preloadSfx(
 }
 
 export function playSfx(name: SfxName, volume = 0.55) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || muted) return
   try {
     const base = getAudio(name)
     const node = base.cloneNode(true) as HTMLAudioElement
