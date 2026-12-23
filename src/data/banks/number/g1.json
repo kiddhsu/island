@@ -2,734 +2,795 @@
   {
     "id": "number-1-add-1",
     "engine": "choice",
-    "prompt": "24＋14＝？",
+    "prompt": "果園摘了 24 顆橘子，又摘了 14 顆，一共幾顆？",
     "choices": [
       "38",
       "37",
       "10",
       "39"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：24＋14＝38"
   },
   {
     "id": "number-1-add-2",
     "engine": "choice",
-    "prompt": "47＋12＝？",
+    "prompt": "果園摘了 47 顆橘子，又摘了 12 顆，一共幾顆？",
     "choices": [
       "58",
       "35",
       "59",
       "60"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：47＋12＝59"
   },
   {
     "id": "number-1-add-3",
     "engine": "choice",
-    "prompt": "42＋16＝？",
+    "prompt": "書架上有 42 本書，又放上 16 本，現在有幾本？",
     "choices": [
       "26",
       "57",
       "68",
       "58"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：42＋16＝58"
   },
   {
     "id": "number-1-add-4",
     "engine": "choice",
-    "prompt": "12＋34＝？",
+    "prompt": "阿傑早上跳繩 12 下，下午跳 34 下，一共跳幾下？",
     "choices": [
       "47",
       "22",
       "46",
       "45"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：12＋34＝46"
   },
   {
     "id": "number-1-add-5",
     "engine": "choice",
-    "prompt": "33＋21＝？",
+    "prompt": "小明讀了 33 頁，今天再讀 21 頁，一共讀幾頁？",
     "choices": [
       "12",
       "54",
       "55",
       "64"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：33＋21＝54"
   },
   {
     "id": "number-1-add-6",
     "engine": "choice",
-    "prompt": "36＋8＝？",
+    "prompt": "書架上有 36 本書，又放上 8 本，現在有幾本？",
     "choices": [
       "54",
       "44",
       "43",
       "45"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：36＋8＝44"
   },
   {
     "id": "number-1-add-7",
     "engine": "choice",
-    "prompt": "30＋12＝？",
+    "prompt": "姊姊有 30 張貼紙，又拿到 12 張，現在有幾張？",
     "choices": [
       "41",
       "43",
       "52",
       "42"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：30＋12＝42"
   },
   {
     "id": "number-1-add-8",
     "engine": "choice",
-    "prompt": "49＋14＝？",
+    "prompt": "書架上有 49 本書，又放上 14 本，現在有幾本？",
     "choices": [
       "63",
       "62",
       "73",
       "64"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：49＋14＝63"
   },
   {
     "id": "number-1-add-9",
     "engine": "choice",
-    "prompt": "34＋29＝？",
+    "prompt": "小安存了 34 元，媽媽又給 29 元，現在有幾元？",
     "choices": [
       "63",
       "5",
       "62",
       "73"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：34＋29＝63"
   },
   {
     "id": "number-1-add-10",
     "engine": "choice",
-    "prompt": "46＋20＝？",
+    "prompt": "果園摘了 46 顆橘子，又摘了 20 顆，一共幾顆？",
     "choices": [
       "76",
       "26",
       "65",
       "66"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：46＋20＝66"
   },
   {
     "id": "number-1-add-11",
     "engine": "choice",
-    "prompt": "15＋30＝？",
+    "prompt": "果園摘了 15 顆橘子，又摘了 30 顆，一共幾顆？",
     "choices": [
       "15",
       "46",
       "45",
       "55"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：15＋30＝45"
   },
   {
     "id": "number-1-add-12",
     "engine": "choice",
-    "prompt": "39＋32＝？",
+    "prompt": "小明存了 39 元，媽媽又給 32 元，現在有幾元？",
     "choices": [
       "81",
       "72",
       "70",
       "71"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：39＋32＝71"
   },
   {
     "id": "number-1-add-13",
     "engine": "choice",
-    "prompt": "16＋21＝？",
+    "prompt": "書架上有 16 本書，又放上 21 本，現在有幾本？",
     "choices": [
       "37",
       "36",
       "38",
       "5"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：16＋21＝37"
   },
   {
     "id": "number-1-add-14",
     "engine": "choice",
-    "prompt": "42＋30＝？",
+    "prompt": "小華撿了 42 片葉子，小安撿了 30 片，一共幾片？",
     "choices": [
       "12",
       "71",
       "73",
       "72"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：42＋30＝72"
   },
   {
     "id": "number-1-add-15",
     "engine": "choice",
-    "prompt": "11＋8＝？",
+    "prompt": "妹妹早上跳繩 11 下，下午跳 8 下，一共跳幾下？",
     "choices": [
       "18",
       "20",
       "19",
       "29"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：11＋8＝19"
   },
   {
     "id": "number-1-add-16",
     "engine": "choice",
-    "prompt": "20＋30＝？",
+    "prompt": "操場上有 20 個小朋友，又跑來 30 個，一共幾個？",
     "choices": [
       "49",
       "51",
       "50",
       "60"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：20＋30＝50"
   },
   {
     "id": "number-1-add-17",
     "engine": "choice",
-    "prompt": "24＋19＝？",
+    "prompt": "樹上有 24 隻小鳥，又飛來 19 隻，一共有幾隻？",
     "choices": [
       "5",
       "43",
       "42",
       "53"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：24＋19＝43"
   },
   {
     "id": "number-1-add-18",
     "engine": "choice",
-    "prompt": "38＋17＝？",
+    "prompt": "阿傑存了 38 元，媽媽又給 17 元，現在有幾元？",
     "choices": [
       "65",
       "55",
       "21",
       "56"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：38＋17＝55"
   },
   {
     "id": "number-1-add-19",
     "engine": "choice",
-    "prompt": "27＋14＝？",
+    "prompt": "第一節車廂坐 27 人，第二節坐 14 人，一共幾人？",
     "choices": [
       "40",
       "42",
       "41",
       "13"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：27＋14＝41"
   },
   {
     "id": "number-1-add-20",
     "engine": "choice",
-    "prompt": "39＋17＝？",
+    "prompt": "樹上有 39 隻小鳥，又飛來 17 隻，一共有幾隻？",
     "choices": [
       "56",
       "22",
       "66",
       "57"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：39＋17＝56"
   },
   {
     "id": "number-1-add-21",
     "engine": "choice",
-    "prompt": "22＋24＝？",
+    "prompt": "姊姊有 22 張貼紙，又拿到 24 張，現在有幾張？",
     "choices": [
       "56",
       "45",
       "46",
       "2"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：22＋24＝46"
   },
   {
     "id": "number-1-add-22",
     "engine": "choice",
-    "prompt": "37＋19＝？",
+    "prompt": "樹上有 37 隻小鳥，又飛來 19 隻，一共有幾隻？",
     "choices": [
       "55",
       "66",
       "18",
       "56"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：37＋19＝56"
   },
   {
     "id": "number-1-add-23",
     "engine": "choice",
-    "prompt": "32＋9＝？",
+    "prompt": "果園摘了 32 顆橘子，又摘了 9 顆，一共幾顆？",
     "choices": [
       "42",
       "51",
       "41",
       "23"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：32＋9＝41"
   },
   {
     "id": "number-1-add-24",
     "engine": "choice",
-    "prompt": "42＋18＝？",
+    "prompt": "書架上有 42 本書，又放上 18 本，現在有幾本？",
     "choices": [
       "59",
       "70",
       "61",
       "60"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：42＋18＝60"
   },
   {
     "id": "number-1-add-25",
     "engine": "choice",
-    "prompt": "19＋17＝？",
+    "prompt": "姊姊存了 19 元，媽媽又給 17 元，現在有幾元？",
     "choices": [
       "46",
       "36",
       "37",
       "35"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：19＋17＝36"
   },
   {
     "id": "number-1-sub-26",
     "engine": "choice",
-    "prompt": "68－61＝？",
+    "prompt": "小美摺了 68 隻紙鶴，弟弟摺了 61 隻，小美多摺幾隻？",
     "choices": [
       "129",
       "3",
       "8",
       "7"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：68－61＝7"
   },
   {
     "id": "number-1-sub-27",
     "engine": "choice",
-    "prompt": "45－34＝？",
+    "prompt": "花圃開了 45 朵花，被摘走 34 朵，還剩幾朵？",
     "choices": [
       "11",
       "12",
       "1",
       "79"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：45－34＝11"
   },
   {
     "id": "number-1-sub-28",
     "engine": "choice",
-    "prompt": "49－27＝？",
+    "prompt": "花圃開了 49 朵花，被摘走 27 朵，還剩幾朵？",
     "choices": [
       "12",
       "22",
       "76",
       "23"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：49－27＝22"
   },
   {
     "id": "number-1-sub-29",
     "engine": "choice",
-    "prompt": "39－24＝？",
+    "prompt": "盒子裡有 39 塊餅乾，吃掉 24 塊，還剩幾塊？",
     "choices": [
       "5",
       "63",
       "16",
       "15"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：39－24＝15"
   },
   {
     "id": "number-1-sub-30",
     "engine": "choice",
-    "prompt": "33－9＝？",
+    "prompt": "停車場有 33 輛車，開走 9 輛，還剩幾輛？",
     "choices": [
       "14",
       "24",
       "23",
       "25"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：33－9＝24"
   },
   {
     "id": "number-1-sub-31",
     "engine": "choice",
-    "prompt": "31－31＝？",
+    "prompt": "停車場有 31 輛車，開走 31 輛，還剩幾輛？",
     "choices": [
       "10",
       "-1",
       "62",
       "0"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：31－31＝0"
   },
   {
     "id": "number-1-sub-32",
     "engine": "choice",
-    "prompt": "61－19＝？",
+    "prompt": "盒子裡有 61 塊餅乾，吃掉 19 塊，還剩幾塊？",
     "choices": [
       "43",
       "41",
       "42",
       "32"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：61－19＝42"
   },
   {
     "id": "number-1-sub-33",
     "engine": "choice",
-    "prompt": "34－7＝？",
+    "prompt": "弟弟要走 34 步到教室，已經走了 7 步，還差幾步？",
     "choices": [
       "27",
       "41",
       "28",
       "17"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：34－7＝27"
   },
   {
     "id": "number-1-sub-34",
     "engine": "choice",
-    "prompt": "42－25＝？",
+    "prompt": "花圃開了 42 朵花，被摘走 25 朵，還剩幾朵？",
     "choices": [
       "67",
       "17",
       "16",
       "18"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：42－25＝17"
   },
   {
     "id": "number-1-sub-35",
     "engine": "choice",
-    "prompt": "53－53＝？",
+    "prompt": "老師買了 53 顆氣球，破了 53 顆，還剩幾顆？",
     "choices": [
       "106",
       "10",
       "1",
       "0"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：53－53＝0"
   },
   {
     "id": "number-1-sub-36",
     "engine": "choice",
-    "prompt": "43－5＝？",
+    "prompt": "妹妹要走 43 步到教室，已經走了 5 步，還差幾步？",
     "choices": [
       "38",
       "37",
       "39",
       "48"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：43－5＝38"
   },
   {
     "id": "number-1-sub-37",
     "engine": "choice",
-    "prompt": "25－15＝？",
+    "prompt": "妮妮摺了 25 隻紙鶴，小華摺了 15 隻，妮妮多摺幾隻？",
     "choices": [
       "10",
       "40",
       "9",
       "0"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "列式：25－15＝10"
   },
   {
     "id": "number-1-sub-38",
     "engine": "choice",
-    "prompt": "34－16＝？",
+    "prompt": "池塘有 34 隻青蛙，跳走 16 隻，還剩幾隻？",
     "choices": [
       "17",
       "50",
       "19",
       "18"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：34－16＝18"
   },
   {
     "id": "number-1-sub-39",
     "engine": "choice",
-    "prompt": "29－8＝？",
+    "prompt": "盒子裡有 29 塊餅乾，吃掉 8 塊，還剩幾塊？",
     "choices": [
       "20",
       "11",
       "37",
       "21"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：29－8＝21"
   },
   {
     "id": "number-1-sub-40",
     "engine": "choice",
-    "prompt": "38－34＝？",
+    "prompt": "老師買了 38 顆氣球，破了 34 顆，還剩幾顆？",
     "choices": [
       "3",
       "6",
       "4",
       "5"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：38－34＝4"
   },
   {
     "id": "number-1-sub-41",
     "engine": "choice",
-    "prompt": "63－35＝？",
+    "prompt": "弟弟有 63 顆彈珠，送給妮妮 35 顆，還剩幾顆？",
     "choices": [
       "98",
       "18",
       "28",
       "27"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "列式：63－35＝28"
   },
   {
     "id": "number-1-sub-42",
     "engine": "choice",
-    "prompt": "40－34＝？",
+    "prompt": "池塘有 40 隻青蛙，跳走 34 隻，還剩幾隻？",
     "choices": [
       "7",
       "6",
       "4",
       "74"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：40－34＝6"
   },
   {
     "id": "number-1-sub-43",
     "engine": "choice",
-    "prompt": "28－22＝？",
+    "prompt": "姊姊摺了 28 隻紙鶴，小華摺了 22 隻，姊姊多摺幾隻？",
     "choices": [
       "50",
       "4",
       "5",
       "6"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "列式：28－22＝6"
   },
   {
     "id": "number-1-sub-44",
     "engine": "choice",
-    "prompt": "51－7＝？",
+    "prompt": "故事書有 51 頁，已經讀了 7 頁，還剩幾頁？",
     "choices": [
       "58",
       "44",
       "34",
       "45"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：51－7＝44"
   },
   {
     "id": "number-1-sub-45",
     "engine": "choice",
-    "prompt": "33－5＝？",
+    "prompt": "盒子裡有 33 塊餅乾，吃掉 5 塊，還剩幾塊？",
     "choices": [
       "29",
       "28",
       "18",
       "38"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "列式：33－5＝28"
   },
   {
     "id": "number-1-place-46",
     "engine": "choice",
-    "prompt": "67 的「十位」是幾？",
+    "prompt": "67 元是幾個十元，加 7 個一元？",
     "choices": [
       "2",
       "6",
       "7",
       "8"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "67 ＝ 6 個十＋7 個一"
   },
   {
     "id": "number-1-place-47",
     "engine": "choice",
-    "prompt": "48 的「十位」是幾？",
+    "prompt": "48 元是幾個十元，加 8 個一元？",
     "choices": [
       "4",
       "5",
       "7",
       "8"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "48 ＝ 4 個十＋8 個一"
   },
   {
     "id": "number-1-place-48",
     "engine": "choice",
-    "prompt": "83 的「十位」是幾？",
+    "prompt": "83 元是幾個十元，加 3 個一元？",
     "choices": [
       "1",
       "0",
       "9",
       "8"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "83 ＝ 8 個十＋3 個一"
   },
   {
     "id": "number-1-place-49",
     "engine": "choice",
-    "prompt": "26 的「十位」是幾？",
+    "prompt": "26 元是幾個十元，加 6 個一元？",
     "choices": [
       "7",
       "0",
       "4",
       "2"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "26 ＝ 2 個十＋6 個一"
   },
   {
     "id": "number-1-place-50",
     "engine": "choice",
-    "prompt": "24 的「十位」是幾？",
+    "prompt": "24 元是幾個十元，加 4 個一元？",
     "choices": [
       "9",
       "2",
       "0",
       "3"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "24 ＝ 2 個十＋4 個一"
   },
   {
     "id": "number-1-place-51",
     "engine": "choice",
-    "prompt": "37 的「十位」是幾？",
+    "prompt": "37 元是幾個十元，加 7 個一元？",
     "choices": [
       "4",
       "6",
       "3",
       "9"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "37 ＝ 3 個十＋7 個一"
   },
   {
     "id": "number-1-place-52",
     "engine": "choice",
-    "prompt": "22 的「十位」是幾？",
+    "prompt": "22 元是幾個十元，加 2 個一元？",
     "choices": [
       "5",
       "3",
       "2",
       "9"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "22 ＝ 2 個十＋2 個一"
   },
   {
     "id": "number-1-place-53",
     "engine": "choice",
-    "prompt": "76 的「十位」是幾？",
+    "prompt": "76 元是幾個十元，加 6 個一元？",
     "choices": [
       "3",
       "0",
       "5",
       "7"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "76 ＝ 7 個十＋6 個一"
   },
   {
     "id": "number-1-place-54",
     "engine": "choice",
-    "prompt": "60 的「十位」是幾？",
+    "prompt": "60 元可以全部換成幾個十元硬幣？",
     "choices": [
       "6",
       "9",
       "0",
       "8"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "60 ＝ 6 個十＋0 個一"
   },
   {
     "id": "number-1-place-55",
     "engine": "choice",
-    "prompt": "84 的「十位」是幾？",
+    "prompt": "84 元是幾個十元，加 4 個一元？",
     "choices": [
       "8",
       "4",
       "1",
       "3"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "84 ＝ 8 個十＋4 個一"
   },
   {
     "id": "number-1-money-25",
     "engine": "choice",
-    "prompt": "10 元＋5 元＝多少元？",
+    "prompt": "買 10 元的果汁和 5 元的餅乾，一共要付幾元？",
     "choices": [
       "15",
       "5",
       "10",
       "20"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "10＋5＝15 元"
   },
   {
     "id": "number-1-money-26",
     "engine": "choice",
-    "prompt": "50 元＋10 元＝多少元？",
+    "prompt": "買 50 元的筆記本和 10 元的鉛筆，一共要付幾元？",
     "choices": [
       "60",
       "55",
       "70",
       "10"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "50＋10＝60 元"
   },
   {
     "id": "number-1-money-27",
     "engine": "choice",
-    "prompt": "100 元＋50 元＝多少元？",
+    "prompt": "買 100 元的鉛筆和 50 元的橡皮擦，一共要付幾元？",
     "choices": [
       "145",
       "50",
       "150",
       "160"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "100＋50＝150 元"
   },
   {
     "id": "number-1-money-28",
     "engine": "choice",
-    "prompt": "20 元＋20 元＝多少元？",
+    "prompt": "買 20 元的鉛筆和 20 元的橡皮擦，一共要付幾元？",
     "choices": [
       "20",
       "30",
       "35",
       "40"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "20＋20＝40 元"
   },
   {
     "id": "number-1-money-29",
     "engine": "choice",
-    "prompt": "5 元＋5 元＝多少元？",
+    "prompt": "買 5 元的氣球和 5 元的糖果，一共要付幾元？",
     "choices": [
       "20",
       "10",
       "5",
       "15"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "5＋5＝10 元"
   },
   {
     "id": "number-1-money-30",
     "engine": "choice",
-    "prompt": "100 元＋10 元＝多少元？",
+    "prompt": "買 100 元的氣球和 10 元的糖果，一共要付幾元？",
     "choices": [
       "105",
       "120",
       "110",
       "10"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "100＋10＝110 元"
   },
   {
     "id": "number-1-shape-圓形",

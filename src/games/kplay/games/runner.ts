@@ -44,6 +44,8 @@ export const createRunner: GameFactory = (ctx) => {
   let gems: Gem[] = []
   let jump = 0
   let stumble = 0
+  /** 這一題有沒有碰過畫面：沒碰過，穿過的門不算數（不會因為剛好站在正確跑道就自動答對） */
+  let touched = false
 
   const laneAt = (c: number) => {
     let best = 0
@@ -58,6 +60,7 @@ export const createRunner: GameFactory = (ctx) => {
   let press: number | null = null
   k.onMousePress(() => {
     press = coord(k.mousePos())
+    if (waves.some((w) => !w.judged)) touched = true
   })
   k.onMouseRelease(() => {
     const c = coord(k.mousePos())
@@ -85,6 +88,12 @@ export const createRunner: GameFactory = (ctx) => {
         w.judged = true
         const g = w.gates.find((x) => x.lane === lane)!
         const p = portrait ? v(heroC, hero - 24) : v(hero, heroC - 30)
+        if (!touched) {
+          // 沒選跑道：門從角色身邊穿過去，算錯過
+          ctx.sfx('wrong', 0.3)
+          ctx.report(false)
+          continue
+        }
         if (g.correct) {
           ctx.sfx('correct', 0.55)
           fx.burst(p, true)
@@ -168,10 +177,12 @@ export const createRunner: GameFactory = (ctx) => {
     const bob = Math.sin(t * 16) * 1.5 - Math.sin(jump * Math.PI) * 22
     const wob = stumble ? Math.sin(t * 60) * 3 : 0
     const heroAt = portrait ? v(heroC + wob, hero + 24) : v(hero + wob, heroC - 2)
-    drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1 })
-    // 寶石數
-    // 提示：第一題前
-    if (!waves.length && speed === 0) {
+    // 這一題還沒碰過畫面：角色變淡，表示現在穿過門不算數
+    const idle = !touched && waves.some((w) => !w.judged)
+    drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1, opacity: idle ? 0.45 : 1 })
+    if (idle) {
+      k.drawText({ text: '點一下石道，選你的答案', pos: portrait ? v(W / 2, hero - 70) : v(W / 2, H - 18), anchor: 'center', size: 15, font: FONT, color: pal.muted })
+    } else if (!waves.length && speed === 0) {
       k.drawText({ text: portrait ? '點左、中、右的石道換跑道' : '點上、中、下的石道換跑道', pos: v(W / 2, H - 18), anchor: 'center', size: 16, font: FONT, color: pal.muted })
     }
   })
@@ -191,6 +202,7 @@ export const createRunner: GameFactory = (ctx) => {
     setQuestion(q, n) {
       // 直式的路比較長：速度照比例放大，到門的時間跟橫向一樣
       speed = 150 * speedFor(n, slow) * travelScale
+      touched = false
       const targets = targetsOf(q, 3)
       // 閱讀島：門放遠一點，多留時間讀題
       waves.push({ gates: targets.map((tg, i) => ({ ...tg, lane: i })), a: spawnA + (slow ? 200 * travelScale : 0), judged: false })

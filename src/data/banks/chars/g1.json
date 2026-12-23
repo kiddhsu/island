@@ -28,223 +28,223 @@
   {
     "id": "chars-1-3",
     "engine": "choice",
-    "prompt": "請選出「多」字",
+    "prompt": "填一填：公園裡的人好（　），要排隊溜滑梯。",
     "choices": [
-      "女",
-      "窗",
+      "山",
+      "雨",
       "多",
-      "紙"
+      "月"
     ],
     "answerIndex": 2,
-    "explain": "正確是「多」"
+    "explain": "公園裡的人好「多」，要排隊溜滑梯。"
   },
   {
     "id": "chars-1-4",
     "engine": "choice",
-    "prompt": "請選出「少」字",
+    "prompt": "填一填：杯子裡的水很（　），快喝完了。",
     "choices": [
-      "多",
-      "中",
-      "山",
+      "月",
+      "花",
+      "目",
       "少"
     ],
     "answerIndex": 3,
-    "explain": "正確是「少」"
+    "explain": "杯子裡的水很「少」，快喝完了。"
   },
   {
     "id": "chars-1-5",
     "engine": "choice",
-    "prompt": "請選出「上」字",
+    "prompt": "填一填：太陽剛出來，跟老師說「早（　）好」。",
     "choices": [
       "上",
-      "下",
-      "手",
-      "小"
+      "魚",
+      "火",
+      "山"
     ],
     "answerIndex": 0,
-    "explain": "正確是「上」"
+    "explain": "太陽剛出來，跟老師說「早「上」好」。"
   },
   {
     "id": "chars-1-6",
     "engine": "choice",
-    "prompt": "請選出「下」字",
+    "prompt": "填一填：外面（　）雨了，記得帶雨傘。",
     "choices": [
       "下",
-      "母",
-      "大",
-      "少"
+      "手",
+      "木",
+      "目"
     ],
     "answerIndex": 0,
-    "explain": "正確是「下」"
+    "explain": "外面「下」雨了，記得帶雨傘。"
   },
   {
     "id": "chars-1-7",
     "engine": "choice",
-    "prompt": "請選出「中」字",
+    "prompt": "填一填：八月十五是（　）秋節，大家吃月餅。",
     "choices": [
-      "蟲",
-      "女",
-      "小",
+      "口",
+      "水",
+      "鳥",
       "中"
     ],
     "answerIndex": 3,
-    "explain": "正確是「中」"
+    "explain": "八月十五是「中」秋節，大家吃月餅。"
   },
   {
     "id": "chars-1-8",
     "engine": "choice",
-    "prompt": "請選出「左」字",
+    "prompt": "填一填：右手拿筷子，（　）手扶著碗。",
     "choices": [
-      "父",
+      "日",
+      "雲",
       "山",
-      "多",
       "左"
     ],
     "answerIndex": 3,
-    "explain": "正確是「左」"
+    "explain": "右手拿筷子，「左」手扶著碗。"
   },
   {
     "id": "chars-1-9",
     "engine": "choice",
-    "prompt": "請選出「右」字",
+    "prompt": "填一填：左手扶著碗，（　）手拿筷子。",
     "choices": [
-      "左",
+      "月",
       "右",
-      "書",
-      "子"
+      "花",
+      "魚"
     ],
     "answerIndex": 1,
-    "explain": "正確是「右」"
+    "explain": "左手扶著碗，「右」手拿筷子。"
   },
   {
     "id": "chars-1-10",
     "engine": "choice",
-    "prompt": "請選出「來」字",
+    "prompt": "填一填：春天（　）了，花都開了。",
     "choices": [
-      "父",
+      "目",
       "來",
-      "去",
-      "女"
+      "土",
+      "山"
     ],
     "answerIndex": 1,
-    "explain": "正確是「來」"
+    "explain": "春天「來」了，花都開了。"
   },
   {
     "id": "chars-1-11",
     "engine": "choice",
-    "prompt": "請選出「去」字",
+    "prompt": "填一填：我們搭車（　）動物園看大象。",
     "choices": [
       "去",
-      "大",
-      "風",
-      "蟲"
+      "木",
+      "雲",
+      "月"
     ],
     "answerIndex": 0,
-    "explain": "正確是「去」"
+    "explain": "我們搭車「去」動物園看大象。"
   },
   {
     "id": "chars-1-12",
     "engine": "choice",
-    "prompt": "請選出「出」字",
+    "prompt": "填一填：太陽從山後面（　）來了。",
     "choices": [
-      "雲",
-      "手",
+      "口",
+      "花",
       "出",
-      "子"
+      "紙"
     ],
     "answerIndex": 2,
-    "explain": "正確是「出」"
+    "explain": "太陽從山後面「出」來了。"
   },
   {
     "id": "chars-1-13",
     "engine": "choice",
-    "prompt": "請選出「入」字",
+    "prompt": "填一填：進去的門口叫「（　）口」。",
     "choices": [
-      "耳",
-      "出",
-      "少",
+      "手",
+      "花",
+      "雨",
       "入"
     ],
     "answerIndex": 3,
-    "explain": "正確是「入」"
+    "explain": "進去的門口叫「「入」口」。"
   },
   {
     "id": "chars-1-14",
     "engine": "choice",
-    "prompt": "請選出「早」字",
+    "prompt": "填一填：太陽剛出來，見面說「（　）安」。",
     "choices": [
-      "星",
-      "風",
-      "父",
+      "手",
+      "魚",
+      "山",
       "早"
     ],
     "answerIndex": 3,
-    "explain": "正確是「早」"
+    "explain": "太陽剛出來，見面說「「早」安」。"
   },
   {
     "id": "chars-1-15",
     "engine": "choice",
-    "prompt": "請選出「晚」字",
+    "prompt": "填一填：睡覺前跟爸媽說「（　）安」。",
     "choices": [
-      "下",
-      "風",
+      "口",
+      "木",
       "晚",
-      "目"
+      "雨"
     ],
     "answerIndex": 2,
-    "explain": "正確是「晚」"
+    "explain": "睡覺前跟爸媽說「「晚」安」。"
   },
   {
     "id": "chars-1-16",
     "engine": "choice",
-    "prompt": "請選出「父」字",
+    "prompt": "填一填：八月八日是（　）親節，送爸爸卡片。",
     "choices": [
-      "左",
-      "雨",
+      "山",
+      "花",
       "父",
-      "女"
+      "目"
     ],
     "answerIndex": 2,
-    "explain": "正確是「父」"
+    "explain": "八月八日是「父」親節，送爸爸卡片。"
   },
   {
     "id": "chars-1-17",
     "engine": "choice",
-    "prompt": "請選出「母」字",
+    "prompt": "填一填：五月有（　）親節，送媽媽一朵花。",
     "choices": [
-      "右",
+      "土",
       "母",
-      "日",
-      "口"
+      "雨",
+      "山"
     ],
     "answerIndex": 1,
-    "explain": "正確是「母」"
+    "explain": "五月有「母」親節，送媽媽一朵花。"
   },
   {
     "id": "chars-1-18",
     "engine": "choice",
-    "prompt": "請選出「子」字",
+    "prompt": "填一填：桌（　）上放著一本書。",
     "choices": [
-      "足",
-      "木",
+      "雲",
+      "火",
       "子",
-      "大"
+      "口"
     ],
     "answerIndex": 2,
-    "explain": "正確是「子」"
+    "explain": "桌「子」上放著一本書。"
   },
   {
     "id": "chars-1-19",
     "engine": "choice",
-    "prompt": "請選出「女」字",
+    "prompt": "填一填：妹妹是（　）生。",
     "choices": [
-      "車",
-      "晚",
-      "右",
+      "口",
+      "山",
+      "雨",
       "女"
     ],
     "answerIndex": 3,
-    "explain": "正確是「女」"
+    "explain": "妹妹是「女」生。"
   },
   {
     "id": "chars-1-20",
@@ -262,15 +262,15 @@
   {
     "id": "chars-1-21",
     "engine": "choice",
-    "prompt": "請選出「足」字",
+    "prompt": "填一填：下課到操場踢（　）球。",
     "choices": [
-      "書",
-      "早",
-      "雨",
+      "雲",
+      "目",
+      "山",
       "足"
     ],
     "answerIndex": 3,
-    "explain": "正確是「足」"
+    "explain": "下課到操場踢「足」球。"
   },
   {
     "id": "chars-1-22",
@@ -288,15 +288,15 @@
   {
     "id": "chars-1-23",
     "engine": "choice",
-    "prompt": "請選出「耳」字",
+    "prompt": "填一填：用（　）朵聽聲音。",
     "choices": [
-      "土",
+      "火",
       "耳",
-      "小",
-      "花"
+      "雨",
+      "木"
     ],
     "answerIndex": 1,
-    "explain": "正確是「耳」"
+    "explain": "用「耳」朵聽聲音。"
   },
   {
     "id": "chars-1-24",
@@ -366,15 +366,15 @@
   {
     "id": "chars-1-29",
     "engine": "choice",
-    "prompt": "請選出「土」字",
+    "prompt": "填一填：種花要先挖鬆泥（　）。",
     "choices": [
-      "出",
-      "筆",
-      "蟲",
+      "月",
+      "目",
+      "口",
       "土"
     ],
     "answerIndex": 3,
-    "explain": "正確是「土」"
+    "explain": "種花要先挖鬆泥「土」。"
   },
   {
     "id": "chars-1-30",
@@ -405,106 +405,106 @@
   {
     "id": "chars-1-32",
     "engine": "choice",
-    "prompt": "請選出「星」字",
+    "prompt": "填一填：晚上抬頭看，天上有好多（　）星。",
     "choices": [
-      "上",
-      "水",
-      "雲",
+      "手",
+      "口",
+      "月",
       "星"
     ],
     "answerIndex": 3,
-    "explain": "正確是「星」"
+    "explain": "晚上抬頭看，天上有好多「星」星。"
   },
   {
     "id": "chars-1-33",
     "engine": "choice",
-    "prompt": "請選出「風」字",
+    "prompt": "填一填：颱（　）來了，不要出門。",
     "choices": [
       "風",
-      "山",
-      "入",
-      "星"
+      "目",
+      "魚",
+      "口"
     ],
     "answerIndex": 0,
-    "explain": "正確是「風」"
+    "explain": "颱「風」來了，不要出門。"
   },
   {
     "id": "chars-1-34",
     "engine": "choice",
-    "prompt": "請選出「雨」字",
+    "prompt": "填一填：烏雲來了，快要下（　）了。",
     "choices": [
       "雨",
-      "中",
-      "多",
-      "星"
+      "目",
+      "足",
+      "山"
     ],
     "answerIndex": 0,
-    "explain": "正確是「雨」"
+    "explain": "烏雲來了，快要下「雨」了。"
   },
   {
     "id": "chars-1-35",
     "engine": "choice",
-    "prompt": "請選出「雲」字",
+    "prompt": "填一填：藍藍的天上飄著白（　）。",
     "choices": [
-      "右",
-      "早",
-      "月",
+      "足",
+      "口",
+      "手",
       "雲"
     ],
     "answerIndex": 3,
-    "explain": "正確是「雲」"
+    "explain": "藍藍的天上飄著白「雲」。"
   },
   {
     "id": "chars-1-36",
     "engine": "choice",
-    "prompt": "請選出「花」字",
+    "prompt": "填一填：春天到了，公園開滿了（　）。",
     "choices": [
-      "下",
       "口",
-      "門",
+      "足",
+      "月",
       "花"
     ],
     "answerIndex": 3,
-    "explain": "正確是「花」"
+    "explain": "春天到了，公園開滿了「花」。"
   },
   {
     "id": "chars-1-37",
     "engine": "choice",
-    "prompt": "請選出「鳥」字",
+    "prompt": "填一填：小（　）在樹上唱歌。",
     "choices": [
       "鳥",
+      "口",
       "土",
-      "入",
-      "書"
+      "火"
     ],
     "answerIndex": 0,
-    "explain": "正確是「鳥」"
+    "explain": "小「鳥」在樹上唱歌。"
   },
   {
     "id": "chars-1-38",
     "engine": "choice",
-    "prompt": "請選出「魚」字",
+    "prompt": "填一填：小（　）在水裡游來游去。",
     "choices": [
+      "火",
       "土",
-      "水",
-      "入",
+      "山",
       "魚"
     ],
     "answerIndex": 3,
-    "explain": "正確是「魚」"
+    "explain": "小「魚」在水裡游來游去。"
   },
   {
     "id": "chars-1-39",
     "engine": "choice",
-    "prompt": "請選出「蟲」字",
+    "prompt": "填一填：蝴蝶和螞蟻都是昆（　）。",
     "choices": [
-      "鳥",
-      "去",
-      "女",
+      "口",
+      "雨",
+      "木",
       "蟲"
     ],
     "answerIndex": 3,
-    "explain": "正確是「蟲」"
+    "explain": "蝴蝶和螞蟻都是昆「蟲」。"
   },
   {
     "id": "chars-1-40",
@@ -535,54 +535,54 @@
   {
     "id": "chars-1-42",
     "engine": "choice",
-    "prompt": "請選出「窗」字",
+    "prompt": "填一填：打開（　）戶，讓風吹進來。",
     "choices": [
-      "少",
+      "山",
+      "月",
       "魚",
-      "晚",
       "窗"
     ],
     "answerIndex": 3,
-    "explain": "正確是「窗」"
+    "explain": "打開「窗」戶，讓風吹進來。"
   },
   {
     "id": "chars-1-43",
     "engine": "choice",
-    "prompt": "請選出「書」字",
+    "prompt": "填一填：睡前我喜歡看故事（　）。",
     "choices": [
       "書",
-      "來",
-      "耳",
-      "少"
+      "口",
+      "月",
+      "足"
     ],
     "answerIndex": 0,
-    "explain": "正確是「書」"
+    "explain": "睡前我喜歡看故事「書」。"
   },
   {
     "id": "chars-1-44",
     "engine": "choice",
-    "prompt": "請選出「筆」字",
+    "prompt": "填一填：寫作業要用鉛（　）。",
     "choices": [
       "筆",
-      "目",
-      "魚",
-      "少"
+      "山",
+      "花",
+      "魚"
     ],
     "answerIndex": 0,
-    "explain": "正確是「筆」"
+    "explain": "寫作業要用鉛「筆」。"
   },
   {
     "id": "chars-1-45",
     "engine": "choice",
-    "prompt": "請選出「紙」字",
+    "prompt": "填一填：拿一張白（　）來畫畫。",
     "choices": [
       "紙",
+      "口",
       "足",
-      "出",
-      "星"
+      "魚"
     ],
     "answerIndex": 0,
-    "explain": "正確是「紙」"
+    "explain": "拿一張白「紙」來畫畫。"
   },
   {
     "id": "chars-1-opp-上",

@@ -215,20 +215,21 @@ export function drawLabel(
 }
 
 /** 主角：切角身體＋方形頭＋小三角帽，用島色 */
-export function drawHero(k: KAPLAYCtx, pal: Palette, at: Vec2, o: { bob?: number; tilt?: number; scale?: number } = {}) {
+export function drawHero(k: KAPLAYCtx, pal: Palette, at: Vec2, o: { bob?: number; tilt?: number; scale?: number; opacity?: number } = {}) {
   const s = o.scale ?? 1
+  const op = o.opacity ?? 1
   const v = (x: number, y: number) => k.vec2(at.x + x * s, at.y + (y + (o.bob ?? 0)) * s)
   const tone = islandTone(pal)
   // 影子
-  k.drawPolygon({ pts: [v(-14, 2), v(14, 2), v(10, 6), v(-10, 6)], color: pal.ink, opacity: 0.15 })
+  k.drawPolygon({ pts: [v(-14, 2), v(14, 2), v(10, 6), v(-10, 6)], color: pal.ink, opacity: 0.15 * op })
   // 身體（梯形）
-  k.drawPolygon({ pts: [v(-11, 0), v(11, 0), v(8, -22), v(-8, -22)], color: tone.right })
-  k.drawPolygon({ pts: [v(-11, 0), v(0, 0), v(0, -22), v(-8, -22)], color: tone.left })
+  k.drawPolygon({ pts: [v(-11, 0), v(11, 0), v(8, -22), v(-8, -22)], color: tone.right, opacity: op })
+  k.drawPolygon({ pts: [v(-11, 0), v(0, 0), v(0, -22), v(-8, -22)], color: tone.left, opacity: op })
   // 頭
-  k.drawPolygon({ pts: [v(-8, -24), v(8, -24), v(8, -38), v(-8, -38)], color: pal.paper })
-  k.drawPolygon({ pts: [v(2, -31), v(5, -31), v(5, -28), v(2, -28)], color: pal.ink })
+  k.drawPolygon({ pts: [v(-8, -24), v(8, -24), v(8, -38), v(-8, -38)], color: pal.paper, opacity: op })
+  k.drawPolygon({ pts: [v(2, -31), v(5, -31), v(5, -28), v(2, -28)], color: pal.ink, opacity: op })
   // 帽子
-  k.drawPolygon({ pts: [v(-10, -38), v(10, -38), v(0, -50)], color: pal.coral })
+  k.drawPolygon({ pts: [v(-10, -38), v(10, -38), v(0, -50)], color: pal.coral, opacity: op })
 }
 
 /* ───────── 特效：方塊碎片、浮字、閃光 ───────── */
