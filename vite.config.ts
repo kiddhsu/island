@@ -11,6 +11,23 @@ export default defineConfig({
       workbox: {
         // three／玩法動畫包體較大；略提高 precache 上限
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // Google 字型：離線時也要能用同一套字（CSS 先用快取再背景更新，字型檔存一年）
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'google-fonts-css' },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-files',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+        ],
       },
       includeAssets: [
         'favicon.svg',

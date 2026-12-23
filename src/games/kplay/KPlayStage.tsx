@@ -20,6 +20,13 @@ const GAMES: Record<PlayMode, GameFactory> = {
   sling: createSling,
 }
 
+/** 畫布實際顯示的像素密度：裝置像素比 × 放大倍數（1～2.5，太高手機會吃力） */
+function crispDensity(host: HTMLElement, size: Size) {
+  const r = host.getBoundingClientRect()
+  const scale = Math.min(r.width / size.W, r.height / size.H) || 1
+  return Math.max(1, Math.min(2.5, (window.devicePixelRatio || 1) * scale))
+}
+
 /** 答題後等多久才出下一題（讓答對／答錯的動畫播完） */
 const NEXT_DELAY = 650
 
@@ -92,7 +99,8 @@ export function KPlayStage({ mode, slow = false, question, index, onResult, intr
         focus: false,
         loadingScreen: false,
         backgroundAudio: false,
-        pixelDensity: Math.min(2, window.devicePixelRatio || 1),
+        // 畫布會被放大到舞台大小（電腦、平板常放大 2 倍以上）：解析度跟著放大，字和邊緣才不會有鋸齒
+        pixelDensity: crispDensity(host, size),
         background: [0, 0, 0, 0],
       })
       const pal = readPalette(k, host)

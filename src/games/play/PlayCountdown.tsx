@@ -10,7 +10,7 @@ type Props = {
 
 /**
  * 整輪開場倒數（3→2→1→開始）；換題後不再重跑。
- * 翻牌、水管等玩家自訂節奏的關卡不必使用。
+ * 目前只在小遊戲整輪的第一題前使用。
  */
 export function PlayCountdown({
   resetKey,

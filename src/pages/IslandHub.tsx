@@ -3,18 +3,15 @@ import { useAuthProfile } from '../context/AuthProfileContext'
 import { getIsland } from '../data/islands'
 import { getIslandClears, getIslandStars } from '../lib/progress'
 import { playSfx } from '../lib/sfx'
+import type { PlayMode } from '../types'
 
-const MODE_LABEL: Record<string, string> = {
-  jump: '跳躍選台',
-  catch: '接住答案',
-  fork: '岔路冒險',
-  flip: '翻牌配對',
-  pipe: '水管排序',
-  clock: '鐘面點選',
-  traffic: '安全選擇',
-  bins: '分類投放',
-  pack: '背包收拾',
-  pop: '氣球點破',
+const MODE_LABEL: Record<PlayMode, string> = {
+  runner: '石台快跑',
+  catch: '接接樂',
+  whack: '打地鼠',
+  clock: '鐘塔小船',
+  conveyor: '分類輸送帶',
+  sling: '心情彈弓',
 }
 
 export function IslandHub() {
@@ -64,7 +61,7 @@ export function IslandHub() {
           <div className="hub-diamond" aria-hidden />
           <p className="hub-blurb">{island.blurb}</p>
           <p className="app-muted">
-            玩法：{MODE_LABEL[island.playMode] ?? island.playMode}
+            玩法：{MODE_LABEL[island.playMode]}
             <br />
             {island.howToPlay}
             <br />
