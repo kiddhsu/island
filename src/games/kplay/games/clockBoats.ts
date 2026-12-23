@@ -1,11 +1,12 @@
 import {
-  FONT, H, W, drawLabel, drawSky, drawSlab, hit, islandTone, shuffle, speedFor, stoneTone, targetsOf,
+  FONT, drawLabel, drawSky, drawSlab, hit, islandTone, shuffle, speedFor, stoneTone, targetsOf,
   type GameFactory, type Target,
 } from '../shared'
 
 /**
  * 鐘塔守衛（時鐘島）：鐘塔上的指針指出時間，小船載著時刻開過來
  * 點載著正確時刻的船；點錯、或正確的船開走了都算錯
+ * 橫向：鐘塔在左上、兩條航道；直式：鐘塔放大在上半部，小船在下半部（夠高時三條航道）
  */
 
 /** 從題目讀出指針：「時針指 X、分針指 Y」 */
@@ -18,20 +19,33 @@ export function parseClock(prompt: string): { hour: number; minute: number } | n
   return { hour: ((h - 1 + 12) % 12) + 1, minute: (mn % 12) * 5 }
 }
 
-const CX = 96
-const CY = 128
-const R = 66
 const BOAT_W = 128
 const BOAT_H = 44
-const LANES = [262, 318]
 
 type Boat = Target & { x: number; y: number; state: 'sail' | 'win' | 'sink'; t: number }
 
 export const createClockBoats: GameFactory = (ctx) => {
-  const { k, pal, fx } = ctx
+  const { k, pal, fx, W, H, portrait } = ctx
   const tone = islandTone(pal)
   const stone = stoneTone(k, pal)
   const v = k.vec2
+
+  // 版面
+  const R = portrait ? 82 : 66
+  const CX = portrait ? W / 2 : 96
+  const CY = portrait ? Math.max(112, Math.round(H * 0.22)) : 128
+  /** 水面上緣 */
+  const WATER = portrait ? CY + R + 60 : 236
+  const LANES = (() => {
+    if (!portrait) return [262, 318]
+    const top = WATER + 66
+    const bottom = H - 24
+    const n = bottom - top >= 240 ? 3 : 2
+    return Array.from({ length: n }, (_, i) => Math.round(top + ((bottom - top) * i) / (n - 1)))
+  })()
+  /** 同一題的船在 x 上的間隔：航道多時可以排緊一點 */
+  const GAP = LANES.length >= 3 ? 112 : 124
+  const TOWER = portrait ? { w: 124, top: CY + R - 30 } : { w: 104, top: CY + 40 }
 
   let boats: Boat[] = []
   let clock: { hour: number; minute: number } | null = null
@@ -78,7 +92,6 @@ export const createClockBoats: GameFactory = (ctx) => {
           finish(false, v(30, b.y - 20))
         }
       } else if (b.state === 'win') {
-        b.y -= 0
         b.x -= 20 * dt
       } else {
         b.y += 40 * dt
@@ -102,7 +115,7 @@ export const createClockBoats: GameFactory = (ctx) => {
   k.onDraw(() => {
     drawSky(k, pal)
     // 鐘塔：塔身 + 八角鐘面
-    drawSlab(k, { x: CX - 52, y: CY + 40, w: 104, h: 110, d: 16, tone: stone, cut: 12 })
+    drawSlab(k, { x: CX - TOWER.w / 2, y: TOWER.top, w: TOWER.w, h: WATER - TOWER.top + 4, d: 16, tone: stone, cut: 12 })
     const oct = Array.from({ length: 8 }, (_, i) => {
       const a = (i * Math.PI) / 4 + Math.PI / 8
       return v(CX + Math.cos(a) * (R + 10) + 6, CY + Math.sin(a) * (R + 10) + 6)
@@ -118,11 +131,11 @@ export const createClockBoats: GameFactory = (ctx) => {
       const a = (i * Math.PI) / 6
       const p = v(CX + Math.sin(a) * (R - 10), CY - Math.cos(a) * (R - 10))
       const big = i % 3 === 0
-      k.drawRect({ pos: p, width: big ? 7 : 4, height: big ? 7 : 4, anchor: 'center', angle: (i * 30), color: big ? pal.ink : pal.muted })
+      k.drawRect({ pos: p, width: big ? 7 : 4, height: big ? 7 : 4, anchor: 'center', angle: i * 30, color: big ? pal.ink : pal.muted })
     }
     for (const [n, i] of [[12, 0], [3, 3], [6, 6], [9, 9]] as const) {
       const a = (i * Math.PI) / 6
-      k.drawText({ text: String(n), pos: v(CX + Math.sin(a) * (R - 26), CY - Math.cos(a) * (R - 26)), anchor: 'center', size: 15, font: FONT, color: pal.ink })
+      k.drawText({ text: String(n), pos: v(CX + Math.sin(a) * (R - 26), CY - Math.cos(a) * (R - 26)), anchor: 'center', size: portrait ? 18 : 15, font: FONT, color: pal.ink })
     }
     if (clock) {
       // 時針粗短（深色）、分針細長（島色）
@@ -131,11 +144,12 @@ export const createClockBoats: GameFactory = (ctx) => {
     }
     k.drawRect({ pos: v(CX, CY), width: 10, height: 10, anchor: 'center', angle: 45, color: pal.coral })
 
-    // 水面：兩道霧色波帶
-    k.drawRect({ pos: v(0, 236), width: W, height: H - 236, color: pal.sky3, opacity: 0.85 })
+    // 水面：霧色波帶
+    k.drawRect({ pos: v(0, WATER), width: W, height: H - WATER, color: pal.sky3, opacity: 0.85 })
+    const band = (H - WATER) / 3
     for (let i = 0; i < 9; i++) {
       const x = ((i * 70 - t * 30) % (W + 70) + W + 70) % (W + 70) - 35
-      k.drawRect({ pos: v(x, 248 + (i % 3) * 36), width: 28, height: 3, color: pal.paper, opacity: 0.6 })
+      k.drawRect({ pos: v(x, WATER + 12 + (i % 3) * band), width: 28, height: 3, color: pal.paper, opacity: 0.6 })
     }
 
     for (const b of boats) {
@@ -160,8 +174,10 @@ export const createClockBoats: GameFactory = (ctx) => {
       speed = speedFor(n)
       clock = parseClock(q.prompt)
       const ts = targetsOf(q, 4)
-      const lanes = shuffle([0, 1, 0, 1])
-      boats = ts.map((tg, i) => ({ ...tg, x: W + 40 + i * 124, y: LANES[lanes[i]!]!, state: 'sail', t: 0 }))
+      // 兩條航道：隨機交錯；三條以上：相鄰的船一定在不同航道，點的範圍才不會重疊
+      const off = Math.floor(Math.random() * LANES.length)
+      const lanes = LANES.length >= 3 ? ts.map((_, i) => (i + off) % LANES.length) : shuffle([0, 1, 0, 1])
+      boats = ts.map((tg, i) => ({ ...tg, x: W + 40 + i * GAP, y: LANES[lanes[i]!]!, state: 'sail', t: 0 }))
       active = true
     },
   }

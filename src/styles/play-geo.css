@@ -418,13 +418,4 @@
   display: block;
 }
 
-/* 直式手機：舞台照 4:3 的高度、置中，不要拉成細長的空白 */
-.app-shell--session .play-wrap:has(.kplay-stage) {
-  container-type: inline-size;
-}
-.app-shell--session .play-stage.kplay-stage {
-  flex: 0 1 auto;
-  height: 75cqw;
-  max-height: 100%;
-  margin-block: auto;
-}
+/* 作答頁：舞台撐滿題目下方的空間；畫布依舞台形狀選直式或 4:3 版面（見 kplay/shared.ts sizeFor） */

@@ -1,5 +1,5 @@
 import {
-  FONT, H, W, drawLabel, drawSky, drawSlab, islandTone, shuffle, speedFor, stoneTone, targetsOf,
+  FONT, drawLabel, drawSky, drawSlab, islandTone, shuffle, speedFor, stoneTone, targetsOf,
   type GameFactory, type Target,
 } from '../shared'
 
@@ -7,9 +7,8 @@ import {
  * 心情彈弓（心情島）：掛著答案牌的幾何氣球往上飄
  * 往後拉再放開射出小石子；也可以直接點氣球，石子會自動飛過去
  * 打中正確的氣球才算對；打錯、或正確的氣球飄走都算錯
+ * 橫向：彈弓在左下；直式：彈弓在底部中間，氣球從下面飄上來、升空距離比較長
  */
-const SLING = { x: 62, y: 300 }
-const BAL_W = 124
 const BAL_H = 74
 const GRAVITY = 520
 
@@ -18,10 +17,16 @@ type Balloon = Target & { x: number; y: number; state: 'up' | 'pop'; t: number; 
 type Shot = { x: number; y: number; vx: number; vy: number; g: number; lock?: Balloon }
 
 export const createSling: GameFactory = (ctx) => {
-  const { k, pal, fx } = ctx
+  const { k, pal, fx, W, H, portrait } = ctx
   const tone = islandTone(pal)
   const stone = stoneTone(k, pal)
   const v = k.vec2
+
+  const SLING = portrait ? { x: W / 2, y: H - 64 } : { x: 62, y: 300 }
+  const BAL_W = portrait ? 104 : 124
+  /** 直式比較高：氣球上升與石子力道照高度放大，飛到頂的時間跟橫向差不多 */
+  const rise = portrait ? (H / 360) * 0.9 : 1
+  const power = 5.2 * Math.sqrt(H / 360)
 
   let balloons: Balloon[] = []
   let shot: Shot | null = null
@@ -37,8 +42,8 @@ export const createSling: GameFactory = (ctx) => {
     const dy = drag.sy - p.y
     const len = Math.hypot(dx, dy)
     if (len < 14) return null
-    const power = Math.min(len, 140) * 5.2
-    return { vx: (dx / len) * power, vy: (dy / len) * power }
+    const p2 = Math.min(len, 140) * power
+    return { vx: (dx / len) * p2, vy: (dy / len) * p2 }
   }
 
   const rect = (b: Balloon) => ({ x: b.x - BAL_W / 2, y: b.y - 34, w: BAL_W, h: BAL_H + 34 })
@@ -97,7 +102,7 @@ export const createSling: GameFactory = (ctx) => {
     for (const b of balloons) {
       b.t += dt
       if (b.state === 'up') {
-        b.y -= 32 * speed * (active ? 1 : 3) * dt
+        b.y -= 32 * rise * speed * (active ? 1 : 3) * dt
         if (b.correct && active && b.y + BAL_H < 0) end(false, b.x, 20)
       }
     }
@@ -125,7 +130,8 @@ export const createSling: GameFactory = (ctx) => {
       shot.vy += shot.g * dt
       shot.x += shot.vx * dt
       shot.y += shot.vy * dt
-      if (active) {
+      // 剛離開彈弓的一小段不算碰撞：直式的氣球會從彈弓後面飄過，不能一發射就撞到
+      if (active && Math.hypot(shot.x - SLING.x, shot.y - SLING.y + 30) > 44) {
         for (const b of balloons) {
           if (b.state !== 'up') continue
           const r = rect(b)
@@ -146,7 +152,9 @@ export const createSling: GameFactory = (ctx) => {
   k.onDraw(() => {
     drawSky(k, pal)
     // 地面石台與彈弓
-    drawSlab(k, { x: -10, y: SLING.y + 10, w: 150, h: 60, d: 14, tone: stone, cut: 14 })
+    // 直式的氣球會從彈弓旁邊飄上來：底座窄一點，不要擋住
+    const baseW = portrait ? 92 : 150
+    drawSlab(k, { x: SLING.x - (portrait ? baseW / 2 + 4 : 72), y: SLING.y + 10, w: baseW, h: 60, d: 14, tone: stone, cut: 14 })
     k.drawPolygon({ pts: [v(SLING.x - 6, SLING.y + 12), v(SLING.x + 6, SLING.y + 12), v(SLING.x + 4, SLING.y - 22), v(SLING.x - 4, SLING.y - 22)], color: pal.deep })
     k.drawPolygon({ pts: [v(SLING.x - 4, SLING.y - 22), v(SLING.x - 20, SLING.y - 44), v(SLING.x - 14, SLING.y - 46), v(SLING.x + 2, SLING.y - 26)], color: pal.deep })
     k.drawPolygon({ pts: [v(SLING.x + 4, SLING.y - 22), v(SLING.x + 20, SLING.y - 44), v(SLING.x + 14, SLING.y - 46), v(SLING.x - 2, SLING.y - 26)], color: pal.deep })
@@ -191,7 +199,7 @@ export const createSling: GameFactory = (ctx) => {
       drawLabel(k, b.label, v(x, y + (BAL_H - 34) / 2), { color: pal.ink, width: BAL_W - 12, size: b.label.length > 7 ? 14 : 18, opacity: op })
     }
     if (active && !shot && !drag && t < 3) {
-      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: v(W / 2 + 40, H - 24), anchor: 'center', size: 14, font: FONT, color: pal.muted })
+      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, 30) : v(W / 2 + 40, H - 24), anchor: 'center', size: 14, font: FONT, color: pal.muted })
     }
   })
 
@@ -200,8 +208,9 @@ export const createSling: GameFactory = (ctx) => {
     setQuestion(q, n) {
       speed = speedFor(n)
       const ts = targetsOf(q, 3)
-      const xs = shuffle([200, 316, 424])
-      balloons = ts.map((tg, i) => ({ ...tg, x: xs[i]!, y: H + 20 + i * 60, state: 'up', t: 0, sway: Math.random() * 6 }))
+      const xs = shuffle(portrait ? [W * 0.2, W * 0.5, W * 0.8] : [200, 316, 424])
+      const gap = portrait ? 90 : 60
+      balloons = ts.map((tg, i) => ({ ...tg, x: xs[i]!, y: H + 20 + i * gap, state: 'up', t: 0, sway: Math.random() * 6 }))
       shot = null
       drag = null
       t = 0

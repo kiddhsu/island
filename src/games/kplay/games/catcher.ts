@@ -1,23 +1,28 @@
 import {
-  H, W, drawLabel, drawSky, drawSlab, islandTone, speedFor, stoneTone, targetsOf,
+  FONT, drawLabel, drawSky, drawSlab, islandTone, speedFor, stoneTone, targetsOf,
   type GameFactory, type Target,
 } from '../shared'
 
 /**
  * 接接樂：答案方塊從天上一個一個掉下來，左右拖動石籃，只接正確的
  * 接到錯的、或讓正確的掉下去，都算這題錯
+ * 直式版面落下距離比較長：速度照比例加快，但多留一點反應時間
  */
-const BASKET_W = 104
-const BASKET_Y = 300
-const DROP_W = 78
-const DROP_H = 48
-
 type Drop = Target & { x: number; y: number; vy: number; delay: number; wobble: number; done: boolean }
 
 export const createCatcher: GameFactory = (ctx) => {
-  const { k, pal, fx } = ctx
+  const { k, pal, fx, W, H, portrait } = ctx
   const tone = islandTone(pal)
   const stone = stoneTone(k, pal)
+  const v = k.vec2
+
+  const BASKET_W = portrait ? 100 : 104
+  const BASKET_Y = H - 60
+  const DROP_W = portrait ? 74 : 78
+  const DROP_H = 48
+  /** 落下距離比橫向長多少：橫向 300 + 48 */
+  const fall = (BASKET_Y + DROP_H) / 348
+  const fallSpeed = portrait ? fall * 0.88 : 1
 
   let basketX = W / 2
   let targetX = W / 2
@@ -34,7 +39,7 @@ export const createCatcher: GameFactory = (ctx) => {
     targetX = k.mousePos().x
   })
 
-  const finish = (ok: boolean, at = k.vec2(basketX, BASKET_Y - 10)) => {
+  const finish = (ok: boolean, at = v(basketX, BASKET_Y - 10)) => {
     if (!active) return
     active = false
     if (ok) {
@@ -68,21 +73,24 @@ export const createCatcher: GameFactory = (ctx) => {
       // 落到籃子口：x 有重疊就算接到
       if (d.y + DROP_H / 2 >= BASKET_Y - 8 && d.y < BASKET_Y + 10 && Math.abs(d.x - basketX) < (BASKET_W + DROP_W) / 2 - 18) {
         d.done = true
-        finish(d.correct, k.vec2(d.x, BASKET_Y - 16))
+        finish(d.correct, v(d.x, BASKET_Y - 16))
       } else if (d.y - DROP_H / 2 > H && d.correct) {
         // 正確的掉下去了
         d.done = true
-        finish(false, k.vec2(d.x, H - 20))
+        finish(false, v(d.x, H - 20))
       }
     }
     drops = drops.filter((d) => d.y - DROP_H < H + 20)
   })
 
+  const farTone = { top: pal.sky2, left: pal.sky3, right: pal.sky3.lerp(pal.ink, 0.15) }
+
   k.onDraw(() => {
     drawSky(k, pal)
     // 遠方浮島
-    drawSlab(k, { x: 40, y: 92, w: 80, h: 26, d: 16, tone: { top: pal.sky2, left: pal.sky3, right: pal.sky3.lerp(pal.ink, 0.15) }, shadow: false, opacity: 0.6 })
-    drawSlab(k, { x: 330, y: 64, w: 96, h: 30, d: 18, tone: { top: pal.sky2, left: pal.sky3, right: pal.sky3.lerp(pal.ink, 0.15) }, shadow: false, opacity: 0.6 })
+    drawSlab(k, { x: W * 0.08, y: H * 0.26, w: 80, h: 26, d: 16, tone: farTone, shadow: false, opacity: 0.6 })
+    drawSlab(k, { x: W - 150, y: H * 0.18, w: 96, h: 30, d: 18, tone: farTone, shadow: false, opacity: 0.6 })
+    if (portrait) drawSlab(k, { x: W * 0.4, y: H * 0.5, w: 70, h: 22, d: 14, tone: farTone, shadow: false, opacity: 0.45 })
     // 地面石台
     drawSlab(k, { x: -10, y: BASKET_Y + 24, w: W + 20, h: 40, d: 0, tone: stone, cut: 0, shadow: false })
     // 掉落的答案方塊（會輕輕左右晃）
@@ -91,28 +99,28 @@ export const createCatcher: GameFactory = (ctx) => {
       const x = d.x + Math.sin(t * 3 + d.wobble) * 4 - DROP_W / 2
       const op = d.done ? 0.35 : 1
       drawSlab(k, { x, y: d.y - DROP_H / 2, w: DROP_W, h: DROP_H, d: 9, tone, cut: 9, opacity: op })
-      drawLabel(k, d.label, k.vec2(x + DROP_W / 2, d.y), { color: pal.paper, opacity: op, width: DROP_W - 8 })
+      drawLabel(k, d.label, v(x + DROP_W / 2, d.y), { color: pal.paper, opacity: op, width: DROP_W - 8 })
     }
     // 石籃：梯形量體，接到時壓扁一下
     const sq = Math.sin(squash * Math.PI) * 6
     const bx = basketX - BASKET_W / 2
     const by = BASKET_Y + sq
-    k.drawPolygon({ pts: [k.vec2(bx + 4, by + 5), k.vec2(bx + BASKET_W + 4, by + 5), k.vec2(bx + BASKET_W - 10, by + 32), k.vec2(bx + 18, by + 32)], color: pal.ink, opacity: 0.12 })
-    k.drawPolygon({ pts: [k.vec2(bx, by), k.vec2(bx + BASKET_W, by), k.vec2(bx + BASKET_W - 14, by + 28), k.vec2(bx + 14, by + 28)], color: tone.left })
-    k.drawPolygon({ pts: [k.vec2(bx + BASKET_W / 2, by), k.vec2(bx + BASKET_W, by), k.vec2(bx + BASKET_W - 14, by + 28), k.vec2(bx + BASKET_W / 2, by + 28)], color: tone.right })
-    k.drawRect({ pos: k.vec2(bx - 4, by - 6), width: BASKET_W + 8, height: 8, color: tone.top })
+    k.drawPolygon({ pts: [v(bx + 4, by + 5), v(bx + BASKET_W + 4, by + 5), v(bx + BASKET_W - 10, by + 32), v(bx + 18, by + 32)], color: pal.ink, opacity: 0.12 })
+    k.drawPolygon({ pts: [v(bx, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + 14, by + 28)], color: tone.left })
+    k.drawPolygon({ pts: [v(bx + BASKET_W / 2, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + BASKET_W / 2, by + 28)], color: tone.right })
+    k.drawRect({ pos: v(bx - 4, by - 6), width: BASKET_W + 8, height: 8, color: tone.top })
     if (!drops.length) {
-      k.drawText({ text: '按住畫面左右拖，移動石籃', pos: k.vec2(W / 2, 40), anchor: 'center', size: 16, font: '"Noto Sans TC", sans-serif', color: pal.muted })
+      k.drawText({ text: '按住畫面左右拖，移動石籃', pos: v(W / 2, 40), anchor: 'center', size: 16, font: FONT, color: pal.muted })
     }
   })
 
   return {
     peek: () => drops.filter((d) => !d.done && d.delay <= 0).map((d) => ({ label: d.label, correct: d.correct, x: d.x, y: d.y })),
     setQuestion(q, n) {
-      const sp = speedFor(n)
+      const sp = speedFor(n) * fallSpeed
       const targets = targetsOf(q, 4)
-      // 四個位置分散，避免疊在一起
-      const slots = [70, 180, 300, 410].sort(() => Math.random() - 0.5)
+      // 四個位置平均分散，避免疊在一起
+      const slots = [0, 1, 2, 3].map((i) => Math.round((W * (i + 0.5)) / 4 - 3)).sort(() => Math.random() - 0.5)
       drops = targets.map((tg, i) => ({
         ...tg,
         x: slots[i]!,

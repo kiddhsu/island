@@ -9,7 +9,7 @@ import { createConveyor } from './games/conveyor'
 import { createRunner } from './games/runner'
 import { createSling } from './games/sling'
 import { createWhack } from './games/whack'
-import { H, W, makeFx, readPalette, textOf, type GameFactory, type GameHandle } from './shared'
+import { freshFont, makeFx, readPalette, sizeChanged, sizeFor, textOf, type GameFactory, type GameHandle, type Size } from './shared'
 
 const GAMES: Record<PlayMode, GameFactory> = {
   runner: createRunner,
@@ -53,56 +53,100 @@ export function KPlayStage({ mode, slow = false, question, index, onResult, intr
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
-    // 每次自己建 canvas，離開時整個拿掉（StrictMode 重跑也乾淨）
-    const canvas = document.createElement('canvas')
-    canvas.className = 'kplay-canvas'
-    host.appendChild(canvas)
-    const k = kaplay({
-      canvas,
-      width: W,
-      height: H,
-      letterbox: true,
-      stretch: true,
-      global: false,
-      touchToMouse: true,
-      debug: false,
-      focus: false,
-      loadingScreen: false,
-      backgroundAudio: false,
-      pixelDensity: Math.min(2, window.devicePixelRatio || 1),
-      background: [0, 0, 0, 0],
-    })
-    const pal = readPalette(k, host)
-    const fx = makeFx(k, pal)
+    type Live = { k: ReturnType<typeof kaplay>; canvas: HTMLCanvasElement; game: GameHandle; size: Size }
+    let live: Live | null = null
+    /** 沒有題目在進行（還沒出題、或這題已回報）：可以直接重建畫布 */
     let locked = true
-    const game = GAMES[mode]({
-      k,
-      pal,
-      fx,
-      slow,
-      sfx: playSfx,
-      report: (ok) => {
-        if (locked) return
-        locked = true
-        lastReport.current = performance.now()
-        resultRef.current(ok)
-      },
+    /** 題目進行中轉向了：這題維持原版面（縮放置中），下一題才換 */
+    let pending = false
+    let resizeTimer = 0
+
+    const measure = () => {
+      const r = host.getBoundingClientRect()
+      return sizeFor(r.width, r.height)
+    }
+    const destroy = () => {
+      if (!live) return
+      live.k.quit()
+      live.canvas.remove()
+      live = null
+    }
+    // 依舞台形狀建立畫布與遊戲（直拿手機是直式版面）
+    const build = () => {
+      destroy()
+      pending = false
+      const size = measure()
+      freshFont()
+      const canvas = document.createElement('canvas')
+      canvas.className = 'kplay-canvas'
+      host.appendChild(canvas)
+      const k = kaplay({
+        canvas,
+        width: size.W,
+        height: size.H,
+        letterbox: true,
+        stretch: true,
+        global: false,
+        touchToMouse: true,
+        debug: false,
+        focus: false,
+        loadingScreen: false,
+        backgroundAudio: false,
+        pixelDensity: Math.min(2, window.devicePixelRatio || 1),
+        background: [0, 0, 0, 0],
+      })
+      const pal = readPalette(k, host)
+      const fx = makeFx(k, pal)
+      const game = GAMES[mode]({
+        k,
+        W: size.W,
+        H: size.H,
+        portrait: size.portrait,
+        pal,
+        fx,
+        slow,
+        sfx: playSfx,
+        report: (ok) => {
+          if (locked) return
+          locked = true
+          lastReport.current = performance.now()
+          resultRef.current(ok)
+        },
+      })
+      // 特效畫在最上層
+      k.onUpdate(fx.update)
+      k.onDraw(fx.draw)
+      live = { k, canvas, game, size }
+      // 開發模式：讓自動測試查得到目標位置與畫布大小
+      if (import.meta.env.DEV) {
+        ;(window as unknown as { __kplay?: unknown }).__kplay = { peek: () => game.peek?.() ?? [], canvas, size }
+      }
+    }
+    build()
+
+    // 轉向或舞台大小變很多：等穩定後再處理
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(() => {
+        if (!live || !sizeChanged(live.size, measure())) return
+        if (locked) build()
+        else pending = true
+      }, 200)
     })
-    // 特效畫在最上層
-    k.onUpdate(fx.update)
-    k.onDraw(fx.draw)
+    ro.observe(host)
+
     handleRef.current = {
       setQuestion(q, n) {
+        if (pending) build()
         locked = false
-        game.setQuestion(q, n)
+        live?.game.setQuestion(q, n)
       },
     }
-    // 開發模式：讓自動測試查得到目標位置
-    if (import.meta.env.DEV) (window as unknown as { __kplay?: unknown }).__kplay = { peek: () => game.peek?.() ?? [], canvas }
     return () => {
+      ro.disconnect()
+      window.clearTimeout(resizeTimer)
       handleRef.current = null
-      k.quit()
-      canvas.remove()
+      destroy()
     }
   }, [mode, slow])
 

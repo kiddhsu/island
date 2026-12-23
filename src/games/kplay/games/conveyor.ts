@@ -1,5 +1,5 @@
 import {
-  FONT, W, drawLabel, drawSky, drawSlab, hit, isOrder, islandTone, shuffle, speedFor, stoneTone, targetsOf,
+  FONT, drawLabel, drawSky, drawSlab, hit, isOrder, islandTone, shuffle, speedFor, stoneTone, targetsOf,
   type GameFactory,
 } from '../shared'
 
@@ -7,20 +7,24 @@ import {
  * 分類輸送帶（自然、安全、自理、健康島）：卡片在輸送帶上滑過來
  * 選擇題：點正確的卡片，它會飛進箱子；點錯、或正確的卡片掉下輸送帶都算錯
  * 排順序題：卡片在輸送帶上繞圈，照順序一張一張點，全部點對才算過
+ * 每一步有一條時間條（約繞一圈多一點），點對一張就補滿；一直不點、時間條走完算錯
+ * 直式：輸送帶在畫面中間、卡片放大，收集箱在下方
  */
-const BELT_Y = 168
-const CARD_W = 168
-const CARD_H = 66
-const GAP = 36
-const BOX = { x: 176, y: 286, w: 128, h: 50 }
-
 type Card = { label: string; correct: boolean; x: number; state: 'ride' | 'fly' | 'drop'; t: number; fx: number; fy: number; no?: number }
 
 export const createConveyor: GameFactory = (ctx) => {
-  const { k, pal, fx } = ctx
+  const { k, pal, fx, W, H, portrait } = ctx
   const tone = islandTone(pal)
   const stone = stoneTone(k, pal)
   const v = k.vec2
+
+  const BELT_Y = portrait ? Math.round(H * 0.48) : 168
+  const CARD_W = portrait ? 200 : 168
+  const CARD_H = portrait ? 84 : 66
+  const GAP = portrait ? 40 : 36
+  const BOX = portrait ? { x: W / 2 - 79, y: H - 112, w: 140, h: 56 } : { x: 176, y: 286, w: 128, h: 50 }
+  /** 排順序的進度格放在輸送帶上方 */
+  const SLOTS_Y = portrait ? Math.max(36, BELT_Y - CARD_H - 84) : 40
 
   let cards: Card[] = []
   let active = false
@@ -30,6 +34,9 @@ export const createConveyor: GameFactory = (ctx) => {
   let need: string[] = []
   let step = 0
   let boxPulse = 0
+  /** 排順序題剩下的時間與總時間（秒）；選擇題不用 */
+  let left = 0
+  let total = 0
 
   const cardY = (c: Card) => {
     if (c.state === 'ride') return BELT_Y - CARD_H
@@ -80,6 +87,8 @@ export const createConveyor: GameFactory = (ctx) => {
           c.fy = BELT_Y - CARD_H
           if (step >= need.length) end(true, cx, cy)
           else {
+            // 下一張可能剛滑過，要等一圈：時間補滿
+            left = total
             ctx.sfx('tap', 0.5)
             fx.sparkle(v(cx, cy), pal.mint)
           }
@@ -103,6 +112,18 @@ export const createConveyor: GameFactory = (ctx) => {
     const dt = k.dt()
     t += dt
     boxPulse = Math.max(0, boxPulse - dt * 2)
+    if (loop && active) {
+      left -= dt
+      if (left <= 0) {
+        left = 0
+        for (const c of cards) if (c.state === 'ride') {
+          c.state = 'drop'
+          c.t = 0
+        }
+        end(false, W / 2, BELT_Y - CARD_H / 2)
+        return
+      }
+    }
     const vx = 52 * speed * (active ? 1 : 2.4)
     const span = cards.length * (CARD_W + GAP)
     for (const c of cards) {
@@ -128,8 +149,9 @@ export const createConveyor: GameFactory = (ctx) => {
     drawSky(k, pal)
     // 輸送帶：長石台 + 滾動的刻痕
     drawSlab(k, { x: -20, y: BELT_Y, w: W + 10, h: 26, d: 14, tone: stone, cut: 0 })
-    for (let i = 0; i < 14; i++) {
-      const x = ((i * 40 - t * 52 * speed) % (W + 40) + W + 40) % (W + 40) - 20
+    const ticks = Math.ceil(W / 40) + 2
+    for (let i = 0; i < ticks; i++) {
+      const x = ((i * 40 - t * 52 * speed) % (ticks * 40) + ticks * 40) % (ticks * 40) - 20
       k.drawRect({ pos: v(x, BELT_Y + 4), width: 6, height: 18, color: stone.right, opacity: 0.5 })
     }
     // 收集箱
@@ -142,19 +164,27 @@ export const createConveyor: GameFactory = (ctx) => {
       if (op <= 0) continue
       const x = cardX(c)
       const y = cardY(c)
+      const size = portrait ? (c.label.length > 8 ? 18 : 23) : c.label.length > 8 ? 16 : 20
       drawSlab(k, { x, y, w: CARD_W, h: CARD_H, d: 8, tone: { top: pal.paper, left: pal.paper, right: pal.stone }, cut: 10, opacity: op })
-      drawLabel(k, c.label, v(x + CARD_W / 2, y + CARD_H / 2), { color: pal.ink, width: CARD_W - 18, size: c.label.length > 8 ? 16 : 20, opacity: op })
+      drawLabel(k, c.label, v(x + CARD_W / 2, y + CARD_H / 2), { color: pal.ink, width: CARD_W - 18, size, opacity: op })
       if (c.no) k.drawText({ text: String(c.no), pos: v(x + 14, y + 12), anchor: 'center', size: 14, font: FONT, color: pal.deep, opacity: op })
     }
 
+    if (loop && total > 0) {
+      // 時間條：細長石條，從右往左縮，剩三成變珊瑚色
+      const r = Math.max(0, left / total)
+      const y = SLOTS_Y - 22
+      k.drawRect({ pos: v(40, y), width: W - 80, height: 10, color: pal.stone, opacity: 0.7 })
+      k.drawRect({ pos: v(40, y), width: (W - 80) * r, height: 10, color: r < 0.3 ? pal.coral : pal.deep })
+    }
     if (loop) {
       // 排順序的進度格
       const n = need.length
       const w = 34
       const x0 = W / 2 - (n * (w + 6)) / 2
       for (let i = 0; i < n; i++) {
-        drawSlab(k, { x: x0 + i * (w + 6), y: 40, w, h: 28, d: 5, tone: i < step ? { top: pal.mint, left: pal.mint, right: pal.deep } : { top: pal.paper, left: pal.paper, right: pal.stone }, cut: 6, shadow: false })
-        k.drawText({ text: String(i + 1), pos: v(x0 + i * (w + 6) + w / 2, 54), anchor: 'center', size: 15, font: FONT, color: pal.ink })
+        drawSlab(k, { x: x0 + i * (w + 6), y: SLOTS_Y, w, h: 28, d: 5, tone: i < step ? { top: pal.mint, left: pal.mint, right: pal.deep } : { top: pal.paper, left: pal.paper, right: pal.stone }, cut: 6, shadow: false })
+        k.drawText({ text: String(i + 1), pos: v(x0 + i * (w + 6) + w / 2, SLOTS_Y + 14), anchor: 'center', size: 15, font: FONT, color: pal.ink })
       }
     }
   })
@@ -168,9 +198,15 @@ export const createConveyor: GameFactory = (ctx) => {
         loop = true
         need = q.correctOrder.slice()
         cards = shuffle(q.items).map((label, i) => ({ label, correct: true, x: W + 20 + i * (CARD_W + GAP), state: 'ride', t: 0, fx: 0, fy: 0 }))
+        // 每一步的時間：卡片繞一圈要多久再多一點，下一張再遠都等得到
+        const lap = Math.max(cards.length * (CARD_W + GAP), W + CARD_W) / (52 * speed)
+        total = lap * 1.15 + 4 / speed
+        left = total
       } else {
         loop = false
         need = []
+        total = 0
+        left = 0
         cards = targetsOf(q, 3).map((tg, i) => ({ ...tg, x: W + 20 + i * (CARD_W + GAP), state: 'ride', t: 0, fx: 0, fy: 0 }))
       }
       active = true

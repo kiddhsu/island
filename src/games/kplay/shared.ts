@@ -2,12 +2,38 @@ import type { Color, KAPLAYCtx, Vec2 } from 'kaplay'
 import type { SfxName } from '../../lib/sfx'
 import type { ChoiceQuestion, OrderQuestion, Question } from '../../types'
 
-/** 畫布的邏輯大小（4:3，對齊 .play-stage） */
-export const W = 480
-export const H = 360
+/**
+ * 畫布的邏輯大小：依舞台形狀決定
+ * 橫向（平板、電腦、橫拿手機）固定 480x360（4:3）
+ * 直拿手機改成直式：寬 360，高依舞台比例 480～640（最長 9:16），各遊戲照寬高重新排版
+ */
+export type Size = { W: number; H: number; portrait: boolean }
 
-/** 頁面已載入的字型（KAPLAY 用 canvas 畫字，所以只能用 CSS 字型名稱） */
-export const FONT = '"Noto Sans TC", sans-serif'
+export const LAND: Size = { W: 480, H: 360, portrait: false }
+
+export function sizeFor(hostW: number, hostH: number): Size {
+  if (!(hostW > 0) || !(hostH > 0)) return LAND
+  const ratio = hostH / hostW
+  if (ratio < 1.05) return LAND
+  return { W: 360, H: Math.round(Math.max(480, Math.min(640, 360 * ratio))), portrait: true }
+}
+
+/** 兩個尺寸差到值得換版面（轉向，或直式高度差很多） */
+export function sizeChanged(a: Size, b: Size) {
+  return a.portrait !== b.portrait || Math.abs(a.H - b.H) > 60
+}
+
+/**
+ * 頁面已載入的字型（KAPLAY 用 canvas 畫字，所以只能用 CSS 字型名稱）
+ * KAPLAY 的字型貼圖快取是全域的、以字型字串為 key：舊畫布關掉後，新畫布沿用舊快取會畫出黑塊
+ * 所以每建一個畫布就換一個 key（中間夾一個不存在的字型名稱，實際字型不變）；遊戲在畫的時候才讀 FONT
+ */
+export let FONT = '"Noto Sans TC", sans-serif'
+let fontSerial = 0
+export function freshFont() {
+  fontSerial += 1
+  FONT = `"Noto Sans TC", "kplay-${fontSerial}", sans-serif`
+}
 
 export type Palette = {
   ink: Color
@@ -31,6 +57,10 @@ export type Tone = { top: Color; left: Color; right: Color }
 
 export type GameCtx = {
   k: KAPLAYCtx
+  /** 這個畫布的邏輯寬高；portrait 時各遊戲改用直式版面 */
+  W: number
+  H: number
+  portrait: boolean
   pal: Palette
   fx: Fx
   /** 慢速（閱讀島）：目標物出現前多留時間讀題 */
@@ -134,7 +164,7 @@ export function stoneTone(_k: KAPLAYCtx, pal: Palette): Tone {
 
 /** 霧感天空：上下漸層 */
 export function drawSky(k: KAPLAYCtx, pal: Palette) {
-  k.drawRect({ pos: k.vec2(0, 0), width: W, height: H, gradient: [pal.sky1, pal.sky2] })
+  k.drawRect({ pos: k.vec2(0, 0), width: k.width(), height: k.height(), gradient: [pal.sky1, pal.sky2] })
 }
 
 /**

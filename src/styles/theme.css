@@ -2781,3 +2781,67 @@ a {
     display: none;
   }
 }
+
+/* 橫拿手機：高度很少，頂欄壓成一行、題目列變薄，把高度留給遊戲（放在檔尾，蓋過平板橫向的設定） */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-shell--session {
+    padding: 6px max(12px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  .app-shell--session .session-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .app-shell--session .session-topbar > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .app-shell--session .session-topbar .app-kicker {
+    display: none;
+  }
+
+  .app-shell--session .session-topbar .app-heading {
+    margin: 0;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .app-shell--session .session-topbar .app-sub {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .app-shell--session .session-topbar .app-chip-row {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .app-shell--session .session-topbar .app-chip {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+
+  .app-shell--session .session-topbar .app-btn {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+
+  .app-shell--session .play-prompt {
+    padding: 5px 12px;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .app-shell--session .session-help {
+    display: none;
+  }
+}
