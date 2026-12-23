@@ -1,5 +1,5 @@
-import type { IslandId, ProgressState } from '../types'
-import { getActiveProfile, progressKeyForProfile } from './profiles'
+import type { Grade, IslandId, ProgressState } from '../types'
+import { getActiveProfile, loadProfileStore, progressKeyForProfile } from './profiles'
 
 export const defaultProgressState = (): ProgressState => ({
   stars: {},
@@ -16,24 +16,82 @@ function activeProgressKey() {
   return progressKeyForProfile(profile.id)
 }
 
-export function loadProgress(): ProgressState {
+/* ───────── 星星與完成次數：依年級分開記 ───────── */
+
+/** 星星的 key：g2:island:number（舊版不分年級是 island:number） */
+export function starKey(islandId: IslandId, grade: Grade) {
+  return `g${grade}:island:${islandId}`
+}
+
+/** 完成次數的 key：g2:number（舊版不分年級是 number） */
+export function clearKey(islandId: IslandId, grade: Grade) {
+  return `g${grade}:${islandId}`
+}
+
+const LEGACY_STAR = /^island:([a-z]+)$/
+const LEGACY_CLEAR = /^[a-z]+$/
+
+/**
+ * 舊版不分年級的星星與完成次數，歸到探險家目前的年級
+ * 同一個 key 兩邊都有時取大的（跟雲端合併的規則一樣）
+ */
+export function migrateGradeless(state: ProgressState, grade: Grade) {
+  let changed = false
+  const stars = { ...state.stars }
+  const clears = { ...state.clears }
+  for (const [k, v] of Object.entries(state.stars)) {
+    const m = k.match(LEGACY_STAR)
+    if (!m) continue
+    const nk = starKey(m[1] as IslandId, grade)
+    stars[nk] = Math.max(stars[nk] ?? 0, v)
+    delete stars[k]
+    changed = true
+  }
+  for (const [k, v] of Object.entries(state.clears)) {
+    if (!LEGACY_CLEAR.test(k)) continue
+    const nk = clearKey(k as IslandId, grade)
+    clears[nk] = Math.max(clears[nk] ?? 0, v)
+    delete clears[k]
+    changed = true
+  }
+  return { state: changed ? { ...state, stars, clears } : state, changed }
+}
+
+function profileGrade(profileId: string): Grade {
+  return loadProfileStore().profiles.find((p) => p.id === profileId)?.grade ?? 1
+}
+
+function activeGrade(): Grade {
+  return getActiveProfile()?.grade ?? 1
+}
+
+/** 讀一份進度；有舊版不分年級的資料就轉成這個年級，並馬上存回本機（不等下一次存檔，免得之後改年級被算錯） */
+function readProgress(key: string, grade: Grade | null): ProgressState {
   try {
-    const raw = localStorage.getItem(activeProgressKey())
+    const raw = localStorage.getItem(key)
     if (!raw) return defaultProgressState()
-    return { ...defaultProgressState(), ...JSON.parse(raw) }
+    const state: ProgressState = { ...defaultProgressState(), ...JSON.parse(raw) }
+    if (grade === null) return state
+    const migrated = migrateGradeless(state, grade)
+    if (migrated.changed) localStorage.setItem(key, JSON.stringify(migrated.state))
+    return migrated.state
   } catch {
     return defaultProgressState()
   }
 }
 
+export function loadProgress(): ProgressState {
+  const profile = getActiveProfile()
+  return readProgress(activeProgressKey(), profile ? profile.grade : null)
+}
+
+/** 雲端拿到的進度：舊版不分年級的資料也照這個探險家的年級轉好，再跟本機合併 */
+export function migrateForProfile(state: ProgressState, profileId: string): ProgressState {
+  return migrateGradeless(state, profileGrade(profileId)).state
+}
+
 export function loadProgressForProfile(profileId: string): ProgressState {
-  try {
-    const raw = localStorage.getItem(progressKeyForProfile(profileId))
-    if (!raw) return defaultProgressState()
-    return { ...defaultProgressState(), ...JSON.parse(raw) }
-  } catch {
-    return defaultProgressState()
-  }
+  return readProgress(progressKeyForProfile(profileId), profileGrade(profileId))
 }
 
 type SaveOptions = { skipCloud?: boolean }
@@ -66,10 +124,6 @@ export function saveProgressForProfile(
   if (cloudSaveHandler) cloudSaveHandler(profileId, next)
 }
 
-export function starKey(islandId: IslandId) {
-  return `island:${islandId}`
-}
-
 export function starsFromCorrect(correct: number, total: number) {
   if (total <= 0 || correct <= 0) return 0
   return Math.min(3, Math.max(1, Math.round((correct / total) * 3)))
@@ -83,10 +137,12 @@ export function recordRoundResult(input: {
   correctQuestionIds: string[]
 }) {
   const state = loadProgress()
-  const key = starKey(input.islandId)
+  const grade = activeGrade()
+  const key = starKey(input.islandId, grade)
   const earned = starsFromCorrect(input.correct, input.total)
   state.stars[key] = Math.max(state.stars[key] ?? 0, earned)
-  state.clears[input.islandId] = (state.clears[input.islandId] ?? 0) + 1
+  const ck = clearKey(input.islandId, grade)
+  state.clears[ck] = (state.clears[ck] ?? 0) + 1
 
   const wrongSet = new Set(state.wrongIds)
   for (const id of input.wrongQuestionIds) wrongSet.add(id)
@@ -103,12 +159,14 @@ export function recordRoundResult(input: {
   return { earned, state }
 }
 
+/** 目前探險家、目前年級在這座島的星星 */
 export function getIslandStars(islandId: IslandId) {
-  return loadProgress().stars[starKey(islandId)] ?? 0
+  return loadProgress().stars[starKey(islandId, activeGrade())] ?? 0
 }
 
+/** 目前探險家、目前年級在這座島完成幾次 */
 export function getIslandClears(islandId: IslandId) {
-  return loadProgress().clears[islandId] ?? 0
+  return loadProgress().clears[clearKey(islandId, activeGrade())] ?? 0
 }
 
 export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState {

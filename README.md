@@ -21,6 +21,8 @@ npm run dev
 
 進度路徑：`island/{uid}/profiles/{profileId}`、`island/{uid}/progress/{profileId}`（與一年級練習、好奇小勇者分開）。
 
+星星與完成次數依年級分開記（key 為 `g1:island:<島>`、`g1:<島>`）：升上小二後每座島從 ☆☆☆ 重新開始，切回小一還看得到原本的成績。舊版不分年級的資料，第一次讀到時會歸到探險家當時的年級；改年級前也會先用原本的年級轉好。
+
 ## 部署
 
 推送到 `main` 後由 GitHub Actions 部署至 GitHub Pages：

@@ -17,7 +17,7 @@ export function HomeMap() {
       m[island.id] = getIslandStars(island.id)
     }
     return m
-  }, [activeProfile?.id])
+  }, [activeProfile?.id, activeProfile?.grade])
 
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />

@@ -12,6 +12,7 @@ import {
   defaultProgressState,
   loadProgressForProfile,
   mergeProgress,
+  migrateForProfile,
   saveProgressForProfile,
 } from './progress'
 import type { PlayerProfile } from './profiles'
@@ -92,10 +93,13 @@ export async function pullAndMergeProgress(
     }
     return local
   }
-  const remote = {
-    ...defaultProgressState(),
-    ...(remoteSnap.data() as ProgressState),
-  }
+  const remote = migrateForProfile(
+    {
+      ...defaultProgressState(),
+      ...(remoteSnap.data() as ProgressState),
+    },
+    profileId,
+  )
   const merged = mergeProgress(local, remote)
   saveProgressForProfile(profileId, merged, { skipCloud: true })
   await pushCloudProgress(db, uid, profileId, merged)

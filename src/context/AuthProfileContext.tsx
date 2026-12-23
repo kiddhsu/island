@@ -27,6 +27,7 @@ import { getFirebaseAuth, getFirebaseDb, isFirebaseConfigured } from '../lib/fir
 import {
   defaultProgressState,
   registerCloudProgressSaver,
+  loadProgressForProfile,
   saveProgressForProfile,
 } from '../lib/progress'
 import {
@@ -239,6 +240,8 @@ export function AuthProfileProvider({ children }: { children: ReactNode }) {
       profileId: string,
       patch: Partial<Pick<PlayerProfile, 'name' | 'color' | 'emoji' | 'grade'>>,
     ) => {
+      // 改年級前先讀一次進度：舊版不分年級的星星會用「原本的年級」轉好存起來，不會被算到新年級
+      if (patch.grade !== undefined) loadProgressForProfile(profileId)
       const updated = updateLocalProfile(profileId, patch)
       if (!updated) return
       const u = userRef.current
