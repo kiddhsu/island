@@ -38,6 +38,10 @@ export function Profiles() {
   const [ask, setAsk] = useState<
     { kind: 'delete' | 'grade'; id: string; name: string; grade: Grade } | null
   >(null)
+  /** 編輯中的探險家：名字、顏色、記號都能改，星星保留 */
+  const [edit, setEdit] = useState<
+    { id: string; name: string; color: string; emoji: string } | null
+  >(null)
 
   if (!ready) {
     return <div className="page center">載入中…</div>
@@ -145,6 +149,12 @@ export function Profiles() {
               <div className="profile-tools">
                 <button
                   type="button"
+                  onClick={() => setEdit({ id: p.id, name: p.name, color: p.color, emoji: p.emoji })}
+                >
+                  編輯
+                </button>
+                <button
+                  type="button"
                   onClick={() => setAsk({ kind: 'grade', id: p.id, name: p.name, grade: p.grade })}
                 >
                   改為小{p.grade === 1 ? '二' : '一'}
@@ -235,6 +245,86 @@ export function Profiles() {
 
         {err ? <p className="error">{err}</p> : null}
       </div>
+      {edit ? (
+        <div
+          className="confirm-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setEdit(null)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setEdit(null)
+          }}
+        >
+          <div className="confirm-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+            <div className="confirm-body profile-edit">
+              <h2 id="edit-title">編輯探險家</h2>
+              <label className="field">
+                <span>暱稱（最多 8 個字）</span>
+                <input
+                  value={edit.name}
+                  maxLength={8}
+                  autoFocus
+                  onChange={(e) => setEdit({ ...edit, name: e.target.value })}
+                />
+              </label>
+              <div className="field">
+                <span>顏色</span>
+                <div className="swatches">
+                  {PROFILE_COLORS.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      className={`swatch ${edit.color === c ? 'is-on' : ''}`}
+                      style={{ background: c }}
+                      onClick={() => setEdit({ ...edit, color: c })}
+                      aria-label={c}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="field">
+                <span>記號</span>
+                <div className="swatches">
+                  {PROFILE_MARKS.map((mark) => (
+                    <button
+                      key={mark}
+                      type="button"
+                      className={`mark-pick ${edit.emoji === mark ? 'is-on' : ''}`}
+                      onClick={() => setEdit({ ...edit, emoji: mark })}
+                      aria-label={`記號 ${mark}`}
+                    >
+                      {mark}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p>星星和完成次數都會留著。</p>
+              <div className="confirm-actions">
+                <button type="button" className="app-btn ghost" onClick={() => setEdit(null)}>
+                  先不要
+                </button>
+                <button
+                  type="button"
+                  className="app-btn"
+                  disabled={busy || !edit.name.trim()}
+                  onClick={() => {
+                    const e = edit
+                    setEdit(null)
+                    setBusy(true)
+                    void renameProfile(e.id, { name: e.name.trim(), color: e.color, emoji: e.emoji })
+                      .then(() => playSfx('success', 0.4))
+                      .catch(() => setErr('儲存失敗，請再試一次'))
+                      .finally(() => setBusy(false))
+                  }}
+                >
+                  {edit.name.trim() ? '儲存' : '先輸入暱稱'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <ConfirmDialog
         open={ask !== null}
         title={

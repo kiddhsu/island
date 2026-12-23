@@ -707,50 +707,54 @@
   {
     "id": "zhuyin-1-tone-0",
     "engine": "choice",
-    "prompt": "注音符號「ˊ」是什麼聲？",
+    "prompt": "「茶」念起來是第幾聲？",
     "choices": [
       "二聲",
       "四聲",
       "三聲",
       "輕聲"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "茶 讀作 ㄔㄚˊ，「ˊ」是二聲"
   },
   {
     "id": "zhuyin-1-tone-1",
     "engine": "choice",
-    "prompt": "注音符號「ˇ」是什麼聲？",
+    "prompt": "「馬」念起來是第幾聲？",
     "choices": [
       "三聲",
       "輕聲",
       "四聲",
       "二聲"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "馬 讀作 ㄇㄚˇ，「ˇ」是三聲"
   },
   {
     "id": "zhuyin-1-tone-2",
     "engine": "choice",
-    "prompt": "注音符號「ˋ」是什麼聲？",
+    "prompt": "「爸」念起來是第幾聲？",
     "choices": [
       "三聲",
       "輕聲",
       "二聲",
       "四聲"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "爸 讀作 ㄅㄚˋ，「ˋ」是四聲"
   },
   {
     "id": "zhuyin-1-tone-3",
     "engine": "choice",
-    "prompt": "注音符號「˙」是什麼聲？",
+    "prompt": "念「桌子」時，後面的「子」是第幾聲？",
     "choices": [
       "三聲",
       "輕聲",
       "二聲",
       "四聲"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "桌子的「子」讀作 ˙ㄗ，「˙」是輕聲"
   },
   {
     "id": "zhuyin-1-match-0",

@@ -208,7 +208,7 @@ export const createSling: GameFactory = (ctx) => {
     setQuestion(q, n) {
       speed = speedFor(n)
       const ts = targetsOf(q, 3)
-      const xs = shuffle(portrait ? [W * 0.2, W * 0.5, W * 0.8] : [200, 316, 424])
+      const xs = shuffle(portrait ? [W * 0.2, W * 0.5, W * 0.8] : [W * 0.417, W * 0.658, W * 0.883])
       const gap = portrait ? 90 : 60
       balloons = ts.map((tg, i) => ({ ...tg, x: xs[i]!, y: H + 20 + i * gap, state: 'up', t: 0, sway: Math.random() * 6 }))
       shot = null

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { getIsland } from '../data/islands'
@@ -19,6 +20,8 @@ export function IslandHub() {
   const navigate = useNavigate()
   const { ready, activeProfile } = useAuthProfile()
   const island = getIsland(islandId)
+  /** 連點兩下只進一次遊戲（不然會多一筆瀏覽紀錄，結算後按返回又開新的一局） */
+  const starting = useRef(false)
 
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />
@@ -72,6 +75,8 @@ export function IslandHub() {
             className="app-btn block"
             style={{ marginTop: 16 }}
             onClick={() => {
+              if (starting.current) return
+              starting.current = true
               playSfx('enter', 0.5)
               navigate(`/island/${island.id}/play`)
             }}

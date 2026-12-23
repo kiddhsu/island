@@ -127,7 +127,8 @@ function ResultInner() {
               className="app-btn block"
               onClick={() => {
                 playSfx('enter', 0.45)
-                navigate(`/island/${island.id}/play`)
+                // 取代結算頁：之後按返回回介紹頁，不會疊出一堆舊的結算頁
+                navigate(`/island/${island.id}/play`, { replace: true })
               }}
             >
               再玩一次
@@ -137,12 +138,12 @@ function ResultInner() {
               className="app-btn soft block"
               onClick={() => {
                 playSfx('tap', 0.4)
-                navigate('/')
+                navigate('/', { replace: true })
               }}
             >
               回地圖
             </button>
-            <Link to={`/island/${island.id}`} className="app-btn ghost block">
+            <Link to={`/island/${island.id}`} replace className="app-btn ghost block">
               回關卡介紹
             </Link>
           </div>

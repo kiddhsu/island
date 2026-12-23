@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import {
   createContext,
   useCallback,
@@ -127,14 +128,21 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   return (
     <CelebrationContext.Provider value={api}>
       {children}
-      {banner ? (
-        <div className="fx-banner" role="status">
-          {banner}
-        </div>
-      ) : null}
+      {banner ? renderBanner(banner) : null}
       <EffectOverlay effect={effect} effectKey={effectKey} />
     </CelebrationContext.Provider>
   )
+}
+
+/** 作答中放在遊戲舞台上緣（不遮題目列）；其他頁面維持畫面上方 */
+function renderBanner(text: string) {
+  const el = (
+    <div className="fx-banner" role="status">
+      {text}
+    </div>
+  )
+  const stage = typeof document !== 'undefined' ? document.querySelector('.kplay-stage') : null
+  return stage ? createPortal(el, stage) : el
 }
 
 export function useCelebration(): CelebrationApi {

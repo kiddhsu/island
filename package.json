@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "icons": "node scripts/gen-pwa-icons.mjs",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/check-banks.mjs && tsc -b && vite build",
+    "check:banks": "node scripts/check-banks.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

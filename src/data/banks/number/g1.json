@@ -667,7 +667,7 @@
       "15",
       "5",
       "10",
-      "10"
+      "20"
     ],
     "answerIndex": 0
   },
@@ -701,7 +701,7 @@
     "prompt": "20 元＋20 元＝多少元？",
     "choices": [
       "20",
-      "20",
+      "30",
       "35",
       "40"
     ],
@@ -715,7 +715,7 @@
       "20",
       "10",
       "5",
-      "5"
+      "15"
     ],
     "answerIndex": 1
   },
@@ -782,97 +782,105 @@
   {
     "id": "number-1-len-5",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 5 公分，正確數字是？",
+    "prompt": "一支新鉛筆大約多長？",
     "choices": [
-      "10",
-      "6",
-      "5",
-      "4"
+      "18 公分",
+      "2 公分",
+      "1 公尺",
+      "10 公尺"
     ],
-    "answerIndex": 2
+    "answerIndex": 0,
+    "explain": "新鉛筆大約跟一個手掌加手指差不多長，大約 18 公分。"
   },
   {
     "id": "number-1-len-10",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 10 公分，正確數字是？",
+    "prompt": "一塊橡皮擦大約多長？",
     "choices": [
-      "10",
-      "9",
-      "11",
-      "15"
+      "40 公分",
+      "4 公分",
+      "1 公尺",
+      "1 公分"
     ],
-    "answerIndex": 0
+    "answerIndex": 1,
+    "explain": "橡皮擦很小，大約 4 公分。"
   },
   {
     "id": "number-1-len-15",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 15 公分，正確數字是？",
+    "prompt": "國語課本的長邊大約多長？",
     "choices": [
-      "20",
-      "15",
-      "30",
-      "16"
+      "3 公分",
+      "2 公尺",
+      "26 公分",
+      "90 公分"
     ],
-    "answerIndex": 1
+    "answerIndex": 2,
+    "explain": "課本長邊大約 26 公分，比一把 30 公分的尺短一點。"
   },
   {
     "id": "number-1-len-20",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 20 公分，正確數字是？",
+    "prompt": "教室的門大約多高？",
     "choices": [
-      "20",
-      "40",
-      "19",
-      "25"
+      "20 公分",
+      "50 公分",
+      "10 公尺",
+      "2 公尺"
     ],
-    "answerIndex": 0
+    "answerIndex": 3,
+    "explain": "門要讓大人走過去，大約 2 公尺高。"
   },
   {
     "id": "number-1-len-25",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 25 公分，正確數字是？",
+    "prompt": "一根手指大約多長？",
     "choices": [
-      "25",
-      "26",
-      "24",
-      "50"
+      "6 公分",
+      "60 公分",
+      "1 公尺",
+      "1 公分"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "手指大約 6 公分。"
   },
   {
     "id": "number-1-len-30",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 30 公分，正確數字是？",
+    "prompt": "一張書桌大約多高？",
     "choices": [
-      "60",
-      "30",
-      "31",
-      "35"
+      "7 公分",
+      "70 公分",
+      "3 公尺",
+      "10 公分"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "書桌大約到你的肚子，大約 70 公分。"
   },
   {
     "id": "number-1-len-35",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 35 公分，正確數字是？",
+    "prompt": "一把直尺常見的長度是？",
     "choices": [
-      "70",
-      "35",
-      "36",
-      "40"
+      "3 公分",
+      "3 公尺",
+      "30 公分",
+      "300 公尺"
     ],
-    "answerIndex": 1
+    "answerIndex": 2,
+    "explain": "學校常用的直尺是 30 公分。"
   },
   {
     "id": "number-1-len-40",
     "engine": "choice",
-    "prompt": "一支鉛筆大約 40 公分，正確數字是？",
+    "prompt": "一個手掌大約多寬？",
     "choices": [
-      "40",
-      "41",
-      "45",
-      "80"
+      "80 公分",
+      "1 公尺",
+      "1 公分",
+      "8 公分"
     ],
-    "answerIndex": 0
+    "answerIndex": 3,
+    "explain": "小朋友的手掌大約 8 公分寬。"
   }
 ]

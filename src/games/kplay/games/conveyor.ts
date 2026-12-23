@@ -22,7 +22,7 @@ export const createConveyor: GameFactory = (ctx) => {
   const CARD_W = portrait ? 200 : 168
   const CARD_H = portrait ? 84 : 66
   const GAP = portrait ? 40 : 36
-  const BOX = portrait ? { x: W / 2 - 79, y: H - 112, w: 140, h: 56 } : { x: 176, y: 286, w: 128, h: 50 }
+  const BOX = portrait ? { x: W / 2 - 79, y: H - 112, w: 140, h: 56 } : { x: W / 2 - 64, y: 286, w: 128, h: 50 }
   /** 排順序的進度格放在輸送帶上方 */
   const SLOTS_Y = portrait ? Math.max(36, BELT_Y - CARD_H - 84) : 40
 
@@ -192,7 +192,8 @@ export const createConveyor: GameFactory = (ctx) => {
   return {
     peek: () => cards.filter((c) => c.state === 'ride' && c.x > -CARD_W / 2 && c.x < W - CARD_W / 2).map((c) => ({ label: c.label, correct: loop ? c.label === need[step] : c.correct, x: c.x + CARD_W / 2, y: BELT_Y - CARD_H / 2 })),
     setQuestion(q, n) {
-      speed = speedFor(n) * (isOrder(q) ? 0.8 : 1)
+      // 橫向畫布變寬時，輸送帶跟著加快，卡片走完一趟的時間不變
+      speed = speedFor(n) * (isOrder(q) ? 0.8 : 1) * (portrait ? 1 : W / 480)
       step = 0
       if (isOrder(q)) {
         loop = true

@@ -2681,17 +2681,26 @@ a {
   transform: translateX(-50%);
   z-index: 85;
   pointer-events: none;
-  padding: 10px 18px;
-  border-radius: var(--radius-cut);
+  padding: 10px 20px 12px;
+  /* 柔霧幾何：切角＋上下兩面色，不用圓角與模糊陰影 */
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1rem, 3.6vw, 1.15rem);
   color: var(--ink);
-  background: color-mix(in srgb, var(--mv-paper) 96%, white);
-  border: 1px solid color-mix(in srgb, var(--mv-stone) 80%, var(--mv-coral));
-  box-shadow: var(--mv-shadow);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mv-paper) 96%, white) 0 calc(100% - 4px),
+    color-mix(in srgb, var(--mv-coral) 55%, var(--mv-stone)) calc(100% - 4px) 100%
+  );
   animation: fx-banner-in 0.4s var(--ease-mv) both;
   white-space: nowrap;
+}
+
+/* 作答中：放在遊戲舞台上緣，不遮題目列 */
+.kplay-stage > .fx-banner {
+  position: absolute;
+  top: 10px;
 }
 
 @keyframes fx-banner-in {
@@ -2991,47 +3000,6 @@ a {
   animation: mv-fade-in 0.3s ease-out 0.8s both;
 }
 
-/* ───────── 念題目按鈕 ───────── */
-.play-prompt.has-speak {
-  position: relative;
-  padding-right: 58px;
-}
-
-.play-speak {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  width: 42px;
-  height: 36px;
-  transform: translateY(-50%);
-  border: 0;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--soft) 70%, white),
-    color-mix(in srgb, var(--accent) 45%, var(--mv-stone))
-  );
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.play-speak:active {
-  transform: translateY(-50%) translate(1px, 2px);
-}
-
-@media (orientation: landscape) and (max-height: 520px) {
-  .play-prompt.has-speak {
-    padding-right: 48px;
-  }
-
-  .play-speak {
-    width: 34px;
-    height: 28px;
-    font-size: 0.95rem;
-  }
-}
-
 /* ───────── 結算頁：這回合錯的題目 ───────── */
 .result-review {
   margin: 14px 0 4px;
@@ -3198,4 +3166,13 @@ a {
     min-width: 36px;
     padding: 0 6px;
   }
+}
+
+/* 編輯探險家：沿用確認框的切角卡片，欄位間距收緊 */
+.profile-edit .field {
+  margin-bottom: 12px;
+}
+
+.profile-edit .swatches {
+  flex-wrap: wrap;
 }

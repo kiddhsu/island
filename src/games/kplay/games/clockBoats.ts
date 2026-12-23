@@ -171,7 +171,8 @@ export const createClockBoats: GameFactory = (ctx) => {
   return {
     peek: () => boats.filter((b) => b.state === 'sail' && b.x > 20 && b.x < W - 20).map((b) => ({ label: b.label, correct: b.correct, x: b.x, y: b.y - BOAT_H / 2 - 18 })),
     setQuestion(q, n) {
-      speed = speedFor(n)
+      // 橫向畫布變寬時，小船跟著加快，開過畫面的時間不變
+      speed = speedFor(n) * (portrait ? 1 : W / 480)
       clock = parseClock(q.prompt)
       const ts = targetsOf(q, 4)
       // 兩條航道：隨機交錯；三條以上：相鄰的船一定在不同航道，點的範圍才不會重疊

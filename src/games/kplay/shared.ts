@@ -4,7 +4,7 @@ import type { ChoiceQuestion, OrderQuestion, Question } from '../../types'
 
 /**
  * 畫布的邏輯大小：依舞台形狀決定
- * 橫向（平板、電腦、橫拿手機）固定 480x360（4:3）
+ * 橫向（平板、電腦、橫拿手機）高 360，寬依舞台比例 480～640（4:3 到 16:9），橫拿手機不會左右空一大片
  * 直拿手機改成直式：寬 360，高依舞台比例 480～640（最長 9:16），各遊戲照寬高重新排版
  */
 export type Size = { W: number; H: number; portrait: boolean }
@@ -14,13 +14,13 @@ export const LAND: Size = { W: 480, H: 360, portrait: false }
 export function sizeFor(hostW: number, hostH: number): Size {
   if (!(hostW > 0) || !(hostH > 0)) return LAND
   const ratio = hostH / hostW
-  if (ratio < 1.05) return LAND
+  if (ratio < 1.05) return { W: Math.round(Math.max(480, Math.min(640, 360 / ratio))), H: 360, portrait: false }
   return { W: 360, H: Math.round(Math.max(480, Math.min(640, 360 * ratio))), portrait: true }
 }
 
 /** 兩個尺寸差到值得換版面（轉向，或直式高度差很多） */
 export function sizeChanged(a: Size, b: Size) {
-  return a.portrait !== b.portrait || Math.abs(a.H - b.H) > 60
+  return a.portrait !== b.portrait || Math.abs(a.H - b.H) > 60 || Math.abs(a.W - b.W) > 60
 }
 
 /**

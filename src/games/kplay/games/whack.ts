@@ -23,10 +23,12 @@ export const createWhack: GameFactory = (ctx) => {
   /** 洞口位置（洞口上緣的中心） */
   const HOLES: (readonly [number, number])[] = portrait
     ? [0.36, 0.6, 0.84].flatMap((ry, r) => [0.29, 0.71].map((rx) => [W * rx + (r === 1 ? 8 : -8), Math.round(H * ry)] as const))
-    : [
-        [70, 170], [190, 170], [310, 170],
-        [130, 285], [250, 285], [370, 285],
-      ]
+    : (
+        [
+          [70, 170], [190, 170], [310, 170],
+          [130, 285], [250, 285], [370, 285],
+        ] as const
+      ).map(([x, y]) => [x + (W - 480) / 2, y] as const)
   /** 草地平台：從第一排字卡上方到畫面底 */
   const PAD = portrait
     ? { x: 14, y: HOLES[0]![1] - CARD_H - 30, w: W - 44, h: H - (HOLES[0]![1] - CARD_H - 30) - 18 }
