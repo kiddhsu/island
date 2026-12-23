@@ -6,6 +6,7 @@ import {
 /**
  * 接接樂：答案方塊從天上一個一個掉下來，左右拖動石籃，只接正確的
  * 接到錯的、或讓正確的掉下去，都算這題錯
+ * 這一題沒碰過畫面就不算接：答案會穿過石籃（不然停在原地的石籃會替孩子作答）
  * 直式版面落下距離比較長：速度照比例加快，但多留一點反應時間
  */
 type Drop = Target & { x: number; y: number; vy: number; delay: number; wobble: number; done: boolean }
@@ -30,6 +31,8 @@ export const createCatcher: GameFactory = (ctx) => {
   let active = false
   let t = 0
   let squash = 0
+  /** 這一題有沒有碰過畫面（拖動或只按一下都算） */
+  let touched = false
 
   // 手指按著拖：籃子跟著手指的 x
   k.onMouseMove((p) => {
@@ -37,6 +40,7 @@ export const createCatcher: GameFactory = (ctx) => {
   })
   k.onMousePress(() => {
     targetX = k.mousePos().x
+    if (active) touched = true
   })
 
   const finish = (ok: boolean, at = v(basketX, BASKET_Y - 10)) => {
@@ -70,8 +74,8 @@ export const createCatcher: GameFactory = (ctx) => {
       }
       d.y += d.vy * dt
       if (d.done) continue
-      // 落到籃子口：x 有重疊就算接到
-      if (d.y + DROP_H / 2 >= BASKET_Y - 8 && d.y < BASKET_Y + 10 && Math.abs(d.x - basketX) < (BASKET_W + DROP_W) / 2 - 18) {
+      // 落到籃子口：x 有重疊就算接到（這一題碰過畫面才算）
+      if (touched && d.y + DROP_H / 2 >= BASKET_Y - 8 && d.y < BASKET_Y + 10 && Math.abs(d.x - basketX) < (BASKET_W + DROP_W) / 2 - 18) {
         d.done = true
         finish(d.correct, v(d.x, BASKET_Y - 16))
       } else if (d.y - DROP_H / 2 > H && d.correct) {
@@ -105,11 +109,16 @@ export const createCatcher: GameFactory = (ctx) => {
     const sq = Math.sin(squash * Math.PI) * 6
     const bx = basketX - BASKET_W / 2
     const by = BASKET_Y + sq
-    k.drawPolygon({ pts: [v(bx + 4, by + 5), v(bx + BASKET_W + 4, by + 5), v(bx + BASKET_W - 10, by + 32), v(bx + 18, by + 32)], color: pal.ink, opacity: 0.12 })
-    k.drawPolygon({ pts: [v(bx, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + 14, by + 28)], color: tone.left })
-    k.drawPolygon({ pts: [v(bx + BASKET_W / 2, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + BASKET_W / 2, by + 28)], color: tone.right })
-    k.drawRect({ pos: v(bx - 4, by - 6), width: BASKET_W + 8, height: 8, color: tone.top })
-    if (!drops.length) {
+    // 這一題還沒碰過畫面：石籃變淡，表示現在接不到
+    const idle = active && !touched
+    const bo = idle ? 0.45 : 1
+    k.drawPolygon({ pts: [v(bx + 4, by + 5), v(bx + BASKET_W + 4, by + 5), v(bx + BASKET_W - 10, by + 32), v(bx + 18, by + 32)], color: pal.ink, opacity: 0.12 * bo })
+    k.drawPolygon({ pts: [v(bx, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + 14, by + 28)], color: tone.left, opacity: bo })
+    k.drawPolygon({ pts: [v(bx + BASKET_W / 2, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + BASKET_W / 2, by + 28)], color: tone.right, opacity: bo })
+    k.drawRect({ pos: v(bx - 4, by - 6), width: BASKET_W + 8, height: 8, color: tone.top, opacity: bo })
+    if (idle) {
+      k.drawText({ text: '拖動或按一下石籃來接答案', pos: v(W / 2, BASKET_Y - 34), anchor: 'center', size: 15, font: FONT, color: pal.muted })
+    } else if (!drops.length) {
       k.drawText({ text: '按住畫面左右拖，移動石籃', pos: v(W / 2, 40), anchor: 'center', size: 16, font: FONT, color: pal.muted })
     }
   })
@@ -130,6 +139,7 @@ export const createCatcher: GameFactory = (ctx) => {
         wobble: Math.random() * 6,
         done: false,
       }))
+      touched = false
       active = true
     },
   }

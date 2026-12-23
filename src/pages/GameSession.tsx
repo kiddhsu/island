@@ -155,9 +155,11 @@ function GameSessionInner() {
         bumpLives()
       }
 
-      const last = nextLives <= 0 || index + 1 >= questions.length
-      const run = last
-        ? () => finishRound(nextCorrect, nextWrong, nextOk, index + 1, nextLives <= 0)
+      const lastQuestion = index + 1 >= questions.length
+      // 心用完「而且」還有題目沒答，才算提早結束（第 8 題剛好扣完最後一顆心，這回合其實答完了）
+      const livesOut = nextLives <= 0 && !lastQuestion
+      const run = livesOut || lastQuestion
+        ? () => finishRound(nextCorrect, nextWrong, nextOk, index + 1, livesOut)
         : () => setIndex((i) => i + 1)
       if (ok) {
         run()
