@@ -2,7 +2,7 @@
   {
     "id": "zhuyin-2-1",
     "engine": "choice",
-    "prompt": "「貓」的注音是哪一個？",
+    "prompt": "會喵喵叫的「貓」，注音是？",
     "choices": [
       "ㄇㄠ",
       "ㄉㄧˋ",
@@ -15,7 +15,7 @@
   {
     "id": "zhuyin-2-2",
     "engine": "choice",
-    "prompt": "「狗」的注音是哪一個？",
+    "prompt": "會汪汪叫的「狗」，注音是？",
     "choices": [
       "ㄏㄜ",
       "ㄒㄧㄥ",
@@ -28,7 +28,7 @@
   {
     "id": "zhuyin-2-3",
     "engine": "choice",
-    "prompt": "「花」的注音是哪一個？",
+    "prompt": "春天開滿五顏六色的「花」，注音是？",
     "choices": [
       "ㄕ",
       "ㄍㄨㄛˊ",
@@ -41,7 +41,7 @@
   {
     "id": "zhuyin-2-4",
     "engine": "choice",
-    "prompt": "「鳥」的注音是哪一個？",
+    "prompt": "在樹上唱歌的小「鳥」，注音是？",
     "choices": [
       "ㄕㄤˋ",
       "ㄋㄧㄠˇ",
@@ -54,7 +54,7 @@
   {
     "id": "zhuyin-2-5",
     "engine": "choice",
-    "prompt": "「山」的注音是哪一個？",
+    "prompt": "可以爬上去看風景的「山」，注音是？",
     "choices": [
       "ㄒㄧㄚˋ",
       "ㄕㄤˋ",
@@ -67,7 +67,7 @@
   {
     "id": "zhuyin-2-6",
     "engine": "choice",
-    "prompt": "「水」的注音是哪一個？",
+    "prompt": "口渴了要喝「水」，注音是？",
     "choices": [
       "ㄕㄨㄟˇ",
       "ㄖㄣˊ",
@@ -80,7 +80,7 @@
   {
     "id": "zhuyin-2-7",
     "engine": "choice",
-    "prompt": "「火」的注音是哪一個？",
+    "prompt": "很燙、要小心的「火」，注音是？",
     "choices": [
       "ㄋㄧㄠˇ",
       "ㄉㄚˋ",
@@ -93,7 +93,7 @@
   {
     "id": "zhuyin-2-8",
     "engine": "choice",
-    "prompt": "「人」的注音是哪一個？",
+    "prompt": "公園裡有很多「人」，注音是？",
     "choices": [
       "ㄖㄣˊ",
       "ㄏㄨㄚ",
@@ -106,7 +106,7 @@
   {
     "id": "zhuyin-2-9",
     "engine": "choice",
-    "prompt": "「手」的注音是哪一個？",
+    "prompt": "用「手」拿筷子，注音是？",
     "choices": [
       "ㄍㄡˇ",
       "ㄔㄜ",
@@ -119,7 +119,7 @@
   {
     "id": "zhuyin-2-10",
     "engine": "choice",
-    "prompt": "「腳」的注音是哪一個？",
+    "prompt": "用「腳」踢球，注音是？",
     "choices": [
       "ㄉㄨㄛ",
       "ㄐㄧㄠˇ",
@@ -132,7 +132,7 @@
   {
     "id": "zhuyin-2-11",
     "engine": "choice",
-    "prompt": "「天」的注音是哪一個？",
+    "prompt": "抬頭看見藍「天」，注音是？",
     "choices": [
       "ㄒㄩㄝˊ",
       "ㄕㄨ",
@@ -145,7 +145,7 @@
   {
     "id": "zhuyin-2-12",
     "engine": "choice",
-    "prompt": "「地」的注音是哪一個？",
+    "prompt": "東西掉到「地」上，注音是？",
     "choices": [
       "ㄉㄧˋ",
       "ㄇㄟˋ",
@@ -158,7 +158,7 @@
   {
     "id": "zhuyin-2-13",
     "engine": "choice",
-    "prompt": "「大」的注音是哪一個？",
+    "prompt": "大象長得好「大」，注音是？",
     "choices": [
       "ㄏㄨㄚ",
       "ㄊㄧㄠˋ",
@@ -171,7 +171,7 @@
   {
     "id": "zhuyin-2-14",
     "engine": "choice",
-    "prompt": "「小」的注音是哪一個？",
+    "prompt": "螞蟻長得好「小」，注音是？",
     "choices": [
       "ㄅㄧˇ",
       "ㄕㄨ",
@@ -184,7 +184,7 @@
   {
     "id": "zhuyin-2-15",
     "engine": "choice",
-    "prompt": "「多」的注音是哪一個？",
+    "prompt": "溜滑梯的人好「多」，注音是？",
     "choices": [
       "ㄊㄧㄠˋ",
       "ㄒㄩㄝˊ",
@@ -197,7 +197,7 @@
   {
     "id": "zhuyin-2-16",
     "engine": "choice",
-    "prompt": "「少」的注音是哪一個？",
+    "prompt": "杯子裡的水很「少」，注音是？",
     "choices": [
       "ㄕㄠˇ",
       "ㄍㄡˇ",
@@ -210,7 +210,7 @@
   {
     "id": "zhuyin-2-17",
     "engine": "choice",
-    "prompt": "「上」的注音是哪一個？",
+    "prompt": "小鳥飛到樹「上」，注音是？",
     "choices": [
       "ㄕㄤˋ",
       "ㄒㄧㄠˇ",
@@ -223,7 +223,7 @@
   {
     "id": "zhuyin-2-18",
     "engine": "choice",
-    "prompt": "「下」的注音是哪一個？",
+    "prompt": "外面「下」雨了，注音是？",
     "choices": [
       "ㄊㄨㄥˊ",
       "ㄩㄝˋ",
@@ -236,7 +236,7 @@
   {
     "id": "zhuyin-2-19",
     "engine": "choice",
-    "prompt": "「中」的注音是哪一個？",
+    "prompt": "「中」秋節吃月餅，注音是？",
     "choices": [
       "ㄏㄜ",
       "ㄓㄨㄥ",
@@ -249,7 +249,7 @@
   {
     "id": "zhuyin-2-20",
     "engine": "choice",
-    "prompt": "「國」的注音是哪一個？",
+    "prompt": "每天都有「國」語課，注音是？",
     "choices": [
       "ㄏㄨㄛˇ",
       "ㄏㄜ",
@@ -262,7 +262,7 @@
   {
     "id": "zhuyin-2-21",
     "engine": "choice",
-    "prompt": "「學」的注音是哪一個？",
+    "prompt": "每天去「學」校上課，注音是？",
     "choices": [
       "ㄊㄧㄠˋ",
       "ㄇㄚ",
@@ -275,7 +275,7 @@
   {
     "id": "zhuyin-2-22",
     "engine": "choice",
-    "prompt": "「校」的注音是哪一個？",
+    "prompt": "「校」園裡有大操場，注音是？",
     "choices": [
       "ㄒㄧㄠˋ",
       "ㄕㄤˋ",
@@ -288,7 +288,7 @@
   {
     "id": "zhuyin-2-23",
     "engine": "choice",
-    "prompt": "「老」的注音是哪一個？",
+    "prompt": "教我們讀書的「老」師，注音是？",
     "choices": [
       "ㄌㄠˇ",
       "ㄍㄨㄛˊ",
@@ -301,7 +301,7 @@
   {
     "id": "zhuyin-2-24",
     "engine": "choice",
-    "prompt": "「師」的注音是哪一個？",
+    "prompt": "教我們讀書的老「師」，注音是？",
     "choices": [
       "ㄉㄧˋ",
       "ㄕ",
@@ -314,7 +314,7 @@
   {
     "id": "zhuyin-2-25",
     "engine": "choice",
-    "prompt": "「同」的注音是哪一個？",
+    "prompt": "一起上課的「同」學，注音是？",
     "choices": [
       "ㄉㄥ",
       "ㄊㄨㄥˊ",
@@ -327,7 +327,7 @@
   {
     "id": "zhuyin-2-26",
     "engine": "choice",
-    "prompt": "「哥」的注音是哪一個？",
+    "prompt": "比我大的男生是「哥」哥，注音是？",
     "choices": [
       "ㄒㄧㄠˋ",
       "ㄇㄚ",
@@ -340,7 +340,7 @@
   {
     "id": "zhuyin-2-27",
     "engine": "choice",
-    "prompt": "「爸」的注音是哪一個？",
+    "prompt": "「爸」爸下班回來了，注音是？",
     "choices": [
       "ㄅㄧˇ",
       "ㄩㄣˊ",
@@ -353,7 +353,7 @@
   {
     "id": "zhuyin-2-28",
     "engine": "choice",
-    "prompt": "「媽」的注音是哪一個？",
+    "prompt": "「媽」媽煮晚餐，注音是？",
     "choices": [
       "ㄖㄣˊ",
       "ㄒㄧㄠˋ",
@@ -366,7 +366,7 @@
   {
     "id": "zhuyin-2-29",
     "engine": "choice",
-    "prompt": "「弟」的注音是哪一個？",
+    "prompt": "比我小的男生是「弟」弟，注音是？",
     "choices": [
       "ㄉㄧˋ",
       "ㄕㄨ",
@@ -379,7 +379,7 @@
   {
     "id": "zhuyin-2-30",
     "engine": "choice",
-    "prompt": "「妹」的注音是哪一個？",
+    "prompt": "比我小的女生是「妹」妹，注音是？",
     "choices": [
       "ㄒㄧㄚˋ",
       "ㄇㄟˋ",
@@ -392,7 +392,7 @@
   {
     "id": "zhuyin-2-31",
     "engine": "choice",
-    "prompt": "「吃」的注音是哪一個？",
+    "prompt": "肚子餓了要「吃」飯，注音是？",
     "choices": [
       "ㄉㄚˋ",
       "ㄕㄨㄟˇ",
@@ -405,7 +405,7 @@
   {
     "id": "zhuyin-2-32",
     "engine": "choice",
-    "prompt": "「喝」的注音是哪一個？",
+    "prompt": "口渴了要「喝」水，注音是？",
     "choices": [
       "ㄒㄧㄠˇ",
       "ㄅㄧˇ",
@@ -418,7 +418,7 @@
   {
     "id": "zhuyin-2-33",
     "engine": "choice",
-    "prompt": "「跑」的注音是哪一個？",
+    "prompt": "運動會比賽「跑」步，注音是？",
     "choices": [
       "ㄕㄨㄟˇ",
       "ㄆㄠˇ",
@@ -431,7 +431,7 @@
   {
     "id": "zhuyin-2-34",
     "engine": "choice",
-    "prompt": "「跳」的注音是哪一個？",
+    "prompt": "下課玩「跳」繩，注音是？",
     "choices": [
       "ㄊㄧㄠˋ",
       "ㄒㄧㄠˇ",
@@ -444,7 +444,7 @@
   {
     "id": "zhuyin-2-35",
     "engine": "choice",
-    "prompt": "「書」的注音是哪一個？",
+    "prompt": "睡前看故事「書」，注音是？",
     "choices": [
       "ㄇㄟˋ",
       "ㄇㄠ",
@@ -457,7 +457,7 @@
   {
     "id": "zhuyin-2-36",
     "engine": "choice",
-    "prompt": "「筆」的注音是哪一個？",
+    "prompt": "寫字要用鉛「筆」，注音是？",
     "choices": [
       "ㄩㄣˊ",
       "ㄉㄧˋ",
@@ -470,7 +470,7 @@
   {
     "id": "zhuyin-2-37",
     "engine": "choice",
-    "prompt": "「車」的注音是哪一個？",
+    "prompt": "坐公「車」去上學，注音是？",
     "choices": [
       "ㄓㄨㄥ",
       "ㄒㄧㄥ",
@@ -483,7 +483,7 @@
   {
     "id": "zhuyin-2-38",
     "engine": "choice",
-    "prompt": "「門」的注音是哪一個？",
+    "prompt": "進教室要先開「門」，注音是？",
     "choices": [
       "ㄇㄣˊ",
       "ㄊㄧㄠˋ",
@@ -496,7 +496,7 @@
   {
     "id": "zhuyin-2-39",
     "engine": "choice",
-    "prompt": "「窗」的注音是哪一個？",
+    "prompt": "打開「窗」戶吹吹風，注音是？",
     "choices": [
       "ㄔㄨㄤ",
       "ㄊㄧㄢ",
@@ -509,7 +509,7 @@
   {
     "id": "zhuyin-2-40",
     "engine": "choice",
-    "prompt": "「燈」的注音是哪一個？",
+    "prompt": "天黑了要開「燈」，注音是？",
     "choices": [
       "ㄕㄤˋ",
       "ㄕㄠˇ",
@@ -522,7 +522,7 @@
   {
     "id": "zhuyin-2-41",
     "engine": "choice",
-    "prompt": "「雨」的注音是哪一個？",
+    "prompt": "「雨」天要撐傘，注音是？",
     "choices": [
       "ㄩˇ",
       "ㄅㄚˋ",
@@ -535,7 +535,7 @@
   {
     "id": "zhuyin-2-42",
     "engine": "choice",
-    "prompt": "「風」的注音是哪一個？",
+    "prompt": "「風」吹得樹葉沙沙響，注音是？",
     "choices": [
       "ㄈㄥ",
       "ㄔ",
@@ -548,7 +548,7 @@
   {
     "id": "zhuyin-2-43",
     "engine": "choice",
-    "prompt": "「雲」的注音是哪一個？",
+    "prompt": "天上飄著白「雲」，注音是？",
     "choices": [
       "ㄕㄡˇ",
       "ㄕㄨ",
@@ -561,7 +561,7 @@
   {
     "id": "zhuyin-2-44",
     "engine": "choice",
-    "prompt": "「月」的注音是哪一個？",
+    "prompt": "晚上天上的「月」亮，注音是？",
     "choices": [
       "ㄕㄤˋ",
       "ㄕㄢ",
@@ -574,7 +574,7 @@
   {
     "id": "zhuyin-2-45",
     "engine": "choice",
-    "prompt": "「星」的注音是哪一個？",
+    "prompt": "夜空一閃一閃的「星」星，注音是？",
     "choices": [
       "ㄅㄧˇ",
       "ㄒㄧㄥ",
@@ -587,122 +587,132 @@
   {
     "id": "zhuyin-2-init-0",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄅ」",
+    "prompt": "「爸爸」的「爸」，開頭是哪個聲母？",
     "choices": [
       "ㄑ",
       "ㄕ",
       "ㄅ",
       "ㄍ"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "爸 讀作 ㄅㄚˋ，開頭是 ㄅ"
   },
   {
     "id": "zhuyin-2-init-1",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄆ」",
+    "prompt": "「皮球」的「皮」，開頭是哪個聲母？",
     "choices": [
       "ㄘ",
       "ㄎ",
       "ㄈ",
       "ㄆ"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "皮 讀作 ㄆㄧˊ，開頭是 ㄆ"
   },
   {
     "id": "zhuyin-2-init-2",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄇ」",
+    "prompt": "「媽媽」的「媽」，開頭是哪個聲母？",
     "choices": [
       "ㄊ",
       "ㄑ",
       "ㄇ",
       "ㄕ"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "媽 讀作 ㄇㄚ，開頭是 ㄇ"
   },
   {
     "id": "zhuyin-2-init-3",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄈ」",
+    "prompt": "「飛機」的「飛」，開頭是哪個聲母？",
     "choices": [
       "ㄎ",
       "ㄈ",
       "ㄐ",
       "ㄗ"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "飛 讀作 ㄈㄟ，開頭是 ㄈ"
   },
   {
     "id": "zhuyin-2-init-4",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄉ」",
+    "prompt": "「大象」的「大」，開頭是哪個聲母？",
     "choices": [
       "ㄉ",
       "ㄗ",
       "ㄒ",
       "ㄑ"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "大 讀作 ㄉㄚˋ，開頭是 ㄉ"
   },
   {
     "id": "zhuyin-2-init-5",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄊ」",
+    "prompt": "「天空」的「天」，開頭是哪個聲母？",
     "choices": [
       "ㄗ",
       "ㄊ",
       "ㄌ",
       "ㄒ"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "天 讀作 ㄊㄧㄢ，開頭是 ㄊ"
   },
   {
     "id": "zhuyin-2-init-6",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄋ」",
+    "prompt": "「牛奶」的「牛」，開頭是哪個聲母？",
     "choices": [
       "ㄎ",
       "ㄋ",
       "ㄊ",
       "ㄈ"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "牛 讀作 ㄋㄧㄡˊ，開頭是 ㄋ"
   },
   {
     "id": "zhuyin-2-init-7",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄌ」",
+    "prompt": "「老師」的「老」，開頭是哪個聲母？",
     "choices": [
       "ㄘ",
       "ㄉ",
       "ㄓ",
       "ㄌ"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "老 讀作 ㄌㄠˇ，開頭是 ㄌ"
   },
   {
     "id": "zhuyin-2-init-8",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄍ」",
+    "prompt": "「哥哥」的「哥」，開頭是哪個聲母？",
     "choices": [
       "ㄆ",
       "ㄖ",
       "ㄍ",
       "ㄒ"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "哥 讀作 ㄍㄜ，開頭是 ㄍ"
   },
   {
     "id": "zhuyin-2-init-9",
     "engine": "choice",
-    "prompt": "哪一個是聲母？找出「ㄎ」",
+    "prompt": "「看書」的「看」，開頭是哪個聲母？",
     "choices": [
       "ㄖ",
       "ㄇ",
       "ㄗ",
       "ㄎ"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "看 讀作 ㄎㄢˋ，開頭是 ㄎ"
   },
   {
     "id": "zhuyin-2-tone-0",

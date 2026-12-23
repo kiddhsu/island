@@ -7,8 +7,23 @@ const CLOCK_RE = /時針指\s*(\d+)\s*[、,，]\s*分針指\s*(\d+)/
  * - 時鐘島：題庫寫著指針位置（遊戲靠它畫鐘），但顯示出來孩子讀字就能答，改成請孩子看鐘
  * - 排順序題：補上「照順序點」，不然只看得到「換學校室內鞋」不知道要做什麼
  */
-export function displayPrompt(q: Question, mode: PlayMode) {
-  if (mode === 'clock' && CLOCK_RE.test(q.prompt)) return '看看鐘塔，現在幾點？'
+/** 時鐘島的題目說法：輪流用不同的生活情境（都跟幾點無關，孩子還是要看鐘塔作答） */
+const CLOCK_LINES = [
+  '看看鐘塔，現在幾點？',
+  '鬧鐘叮鈴鈴響了，鐘塔上是幾點？',
+  '小船要出發了，看看鐘塔是幾點？',
+  '媽媽問你時間，看看鐘塔是幾點？',
+  '比賽快開始了，鐘塔上是幾點？',
+  '小明想知道時間，鐘塔指著幾點？',
+  '火車快進站了，看看鐘塔是幾點？',
+  '奶奶要出門散步，現在幾點？',
+  '故事時間到了嗎？鐘塔上是幾點？',
+  '小鳥在鐘塔上唱歌，現在幾點？',
+]
+
+/** index：這一回合的第幾題；offset：每回合隨機起點。照題號輪流，同一回合 8 題不會重複 */
+export function displayPrompt(q: Question, mode: PlayMode, index = 0, offset = 0) {
+  if (mode === 'clock' && CLOCK_RE.test(q.prompt)) return CLOCK_LINES[(index + offset) % CLOCK_LINES.length]!
   if (q.engine === 'order') return `${q.prompt.replace(/[？?。]$/, '')}（照順序點）`
   return q.prompt
 }

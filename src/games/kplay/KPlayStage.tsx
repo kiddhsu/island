@@ -76,7 +76,9 @@ export function KPlayStage({
   const kRef = useRef<ReturnType<typeof kaplay> | null>(null)
   const pausedRef = useRef(paused)
   const revealAt = useRef(0)
-  const promptText = displayPrompt(question, mode)
+  // 每回合隨機起點：時鐘島的題目說法照題號輪流，不會每回合都同一順序
+  const [lineOffset] = useState(() => Math.floor(Math.random() * 100))
+  const promptText = displayPrompt(question, mode, index, lineOffset)
 
   // 卡片一畫出來就記時間（useLayoutEffect：比使用者能點到的時間更早）
   useLayoutEffect(() => {
