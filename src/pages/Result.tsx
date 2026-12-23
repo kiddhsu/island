@@ -8,12 +8,10 @@ import { useAuthProfile } from '../context/AuthProfileContext'
 import { getIsland } from '../data/islands'
 import { resultTitle } from '../lib/celebrate'
 import { playSfx } from '../lib/sfx'
+import type { RoundSummary } from './GameSession'
 
-type ResultState = {
-  correct: number
-  total: number
-  stars: number
-}
+/** 舊版（或從別處帶來）的資料可能只有前三項 */
+type ResultState = Pick<RoundSummary, 'correct' | 'total' | 'stars'> & Partial<RoundSummary>
 
 function ResultInner() {
   const { islandId = '' } = useParams()
@@ -51,7 +49,10 @@ function ResultInner() {
   if (!island) return <Navigate to="/" replace />
   if (!state) return <Navigate to={`/island/${island.id}`} replace />
 
-  const title = resultTitle(state.stars)
+  const livesOut = state.livesOut === true
+  const answered = state.answered ?? state.total
+  const wrong = state.wrong ?? []
+  const title = livesOut ? '心用完了，休息一下再挑戰' : resultTitle(state.stars)
 
   return (
     <div
@@ -85,8 +86,27 @@ function ResultInner() {
             ))}
           </p>
           <p>
-            答對 {state.correct} / {state.total}
+            {livesOut
+              ? `答了 ${answered} 題，答對 ${state.correct} 題`
+              : `答對 ${state.correct} / ${state.total}`}
           </p>
+          {wrong.length > 0 ? (
+            <section className="result-review" aria-label="這回合錯的題目">
+              <h2>這回合錯的題目</h2>
+              <ol>
+                {wrong.map((w, i) => (
+                  <li key={i}>
+                    <p className="result-review__q">{w.prompt}</p>
+                    <p className="result-review__a">
+                      <span aria-hidden>✓ </span>
+                      {w.answer}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <p className="result-review__note">下一回合會先出這幾題，練到會為止。</p>
+            </section>
+          ) : null}
           <div
             className={`result-actions${ctaReady ? ' is-ready' : ''}`}
             style={{ display: 'grid', gap: 10, marginTop: 16 }}

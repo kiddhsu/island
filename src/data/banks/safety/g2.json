@@ -2,7 +2,7 @@
   {
     "id": "safety-2-1",
     "engine": "scenario",
-    "prompt": "紅燈亮了，你要過马路時應該？",
+    "prompt": "紅燈亮了，你要過馬路時應該？",
     "choices": [
       "停下來等待",
       "快跑過去",
@@ -15,7 +15,7 @@
   {
     "id": "safety-2-2",
     "engine": "scenario",
-    "prompt": "過马路要走哪裡最安全？",
+    "prompt": "過馬路要走哪裡最安全？",
     "choices": [
       "斑馬線／行人穿越道",
       "車縫中間",

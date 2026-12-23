@@ -223,7 +223,7 @@
   {
     "id": "selfcare-1-x12",
     "engine": "scenario",
-    "prompt": "帽子太陽很大時，應該？",
+    "prompt": "太陽很大要出門時，應該？",
     "choices": [
       "不戴",
       "戴帽子或走陰涼處",

@@ -379,7 +379,7 @@
   {
     "id": "chars-2-30",
     "engine": "choice",
-    "prompt": "哪一個字「像太陽窗口」？",
+    "prompt": "哪一個字「像圓圓的太陽」？",
     "choices": [
       "日",
       "上",

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import {
   PROFILE_COLORS,
@@ -33,6 +34,10 @@ export function Profiles() {
   const [grade, setGrade] = useState<Grade>(1)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  /** 要確認的動作：刪除探險家、或改年級 */
+  const [ask, setAsk] = useState<
+    { kind: 'delete' | 'grade'; id: string; name: string; grade: Grade } | null
+  >(null)
 
   if (!ready) {
     return <div className="page center">載入中…</div>
@@ -140,16 +145,15 @@ export function Profiles() {
               <div className="profile-tools">
                 <button
                   type="button"
-                  onClick={() =>
-                    void renameProfile(p.id, {
-                      grade: p.grade === 1 ? 2 : 1,
-                    })
-                  }
+                  onClick={() => setAsk({ kind: 'grade', id: p.id, name: p.name, grade: p.grade })}
                 >
                   改為小{p.grade === 1 ? '二' : '一'}
                 </button>
                 {!isDefaultProfile(p) ? (
-                  <button type="button" onClick={() => void deleteProfile(p.id)}>
+                  <button
+                    type="button"
+                    onClick={() => setAsk({ kind: 'delete', id: p.id, name: p.name, grade: p.grade })}
+                  >
                     刪除
                   </button>
                 ) : null}
@@ -224,12 +228,35 @@ export function Profiles() {
             disabled={busy || !name.trim()}
             onClick={() => void onCreate()}
           >
-            建立並開始
+            {name.trim() ? '建立並開始' : '先輸入暱稱'}
           </button>
         </section>
 
         {err ? <p className="error">{err}</p> : null}
       </div>
+      <ConfirmDialog
+        open={ask !== null}
+        title={
+          ask?.kind === 'delete'
+            ? `要刪除「${ask.name}」嗎？`
+            : `「${ask?.name ?? ''}」要改成小${ask?.grade === 1 ? '二' : '一'}嗎？`
+        }
+        message={
+          ask?.kind === 'delete'
+            ? '這位探險家的星星和進度都會清掉，刪了就找不回來。'
+            : `會改用小${ask?.grade === 1 ? '二' : '一'}題庫，星星從小${ask?.grade === 1 ? '二' : '一'}的紀錄開始算。小${ask?.grade === 1 ? '一' : '二'}的星星會留著，改回來就看得到。`
+        }
+        confirmLabel={ask?.kind === 'delete' ? '刪除' : `改成小${ask?.grade === 1 ? '二' : '一'}`}
+        danger={ask?.kind === 'delete'}
+        onConfirm={() => {
+          const a = ask
+          setAsk(null)
+          if (!a) return
+          if (a.kind === 'delete') void deleteProfile(a.id)
+          else void renameProfile(a.id, { grade: a.grade === 1 ? 2 : 1 })
+        }}
+        onCancel={() => setAsk(null)}
+      />
     </div>
   )
 }

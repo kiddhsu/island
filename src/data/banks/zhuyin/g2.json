@@ -327,15 +327,15 @@
   {
     "id": "zhuyin-2-26",
     "engine": "choice",
-    "prompt": "「學」的注音是哪一個？",
+    "prompt": "「哥」的注音是哪一個？",
     "choices": [
       "ㄒㄧㄠˋ",
       "ㄇㄚ",
-      "ㄉㄚˋ",
+      "ㄍㄜ",
       "ㄒㄩㄝˊ"
     ],
-    "answerIndex": 3,
-    "explain": "學 讀作 ㄒㄩㄝˊ"
+    "answerIndex": 2,
+    "explain": "哥 讀作 ㄍㄜ"
   },
   {
     "id": "zhuyin-2-27",

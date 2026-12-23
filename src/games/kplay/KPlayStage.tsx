@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import kaplay from 'kaplay'
+import { displayPrompt } from '../../lib/questionText'
 import { playSfx } from '../../lib/sfx'
 import type { PlayMode, Question } from '../../types'
 import { PlayCountdown } from '../play/PlayCountdown'
@@ -30,6 +31,9 @@ function crispDensity(host: HTMLElement, size: Size) {
 /** 答題後等多久才出下一題（讓答對／答錯的動畫播完） */
 const NEXT_DELAY = 650
 
+/** 答錯時蓋在舞台上的正確答案卡 */
+export type Reveal = { answer: string; explain: string }
+
 type Props = {
   mode: PlayMode
   /** 閱讀島：放慢、多留讀題時間 */
@@ -40,22 +44,44 @@ type Props = {
   onResult: (ok: boolean) => void
   /** 整輪第一題前 3、2、1 倒數 */
   introCountdown?: boolean
+  /** 答錯後亮出正確答案（null 表示沒有）；點一下就繼續 */
+  reveal?: Reveal | null
+  onRevealTap?: () => void
+  /** 暫停遊戲（例如確認框打開時，時間條不能偷偷走完） */
+  paused?: boolean
 }
 
 /**
  * 小遊戲舞台：題目列（React）＋ KAPLAY 畫布
  * 整輪只建一次畫布，換題時呼叫 setQuestion，遊戲畫面是連續的
  */
-export function KPlayStage({ mode, slow = false, question, index, onResult, introCountdown = false }: Props) {
+export function KPlayStage({
+  mode,
+  slow = false,
+  question,
+  index,
+  onResult,
+  introCountdown = false,
+  reveal = null,
+  onRevealTap,
+  paused = false,
+}: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const handleRef = useRef<GameHandle | null>(null)
   const resultRef = useRef(onResult)
   const lastReport = useRef(0)
+  const kRef = useRef<ReturnType<typeof kaplay> | null>(null)
+  const pausedRef = useRef(paused)
   const [ready, setReady] = useState(!introCountdown)
 
   useEffect(() => {
     resultRef.current = onResult
   }, [onResult])
+
+  useEffect(() => {
+    pausedRef.current = paused
+    if (kRef.current) kRef.current.debug.paused = paused
+  }, [paused])
 
   useEffect(() => {
     const host = hostRef.current
@@ -77,6 +103,7 @@ export function KPlayStage({ mode, slow = false, question, index, onResult, intr
       live.k.quit()
       live.canvas.remove()
       live = null
+      kRef.current = null
     }
     // 依舞台形狀建立畫布與遊戲（直拿手機是直式版面）
     const build = () => {
@@ -125,6 +152,8 @@ export function KPlayStage({ mode, slow = false, question, index, onResult, intr
       k.onUpdate(fx.update)
       k.onDraw(fx.draw)
       live = { k, canvas, game, size }
+      kRef.current = k
+      k.debug.paused = pausedRef.current
       // 開發模式：讓自動測試查得到目標位置與畫布大小
       if (import.meta.env.DEV) {
         ;(window as unknown as { __kplay?: unknown }).__kplay = { peek: () => game.peek?.() ?? [], canvas, size }
@@ -183,10 +212,22 @@ export function KPlayStage({ mode, slow = false, question, index, onResult, intr
   return (
     <div className="play-wrap">
       <p className="play-prompt" key={question.id}>
-        {question.prompt}
+        {displayPrompt(question, mode)}
       </p>
       <div className="play-stage kplay-stage" ref={hostRef}>
         {!ready && <PlayCountdown resetKey="kplay-intro" onReady={onReady} />}
+        {reveal ? (
+          <button type="button" className="kplay-reveal" onClick={onRevealTap} aria-live="assertive">
+            <span className="kplay-reveal__card">
+              <span className="kplay-reveal__body">
+                <span className="kplay-reveal__kicker">正確答案是</span>
+                <span className={`kplay-reveal__answer${reveal.answer.length > 10 ? ' is-long' : ''}`}>{reveal.answer}</span>
+                {reveal.explain ? <span className="kplay-reveal__explain">{reveal.explain}</span> : null}
+                <span className="kplay-reveal__tap">點一下繼續</span>
+              </span>
+            </span>
+          </button>
+        ) : null}
       </div>
     </div>
   )

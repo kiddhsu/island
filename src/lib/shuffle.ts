@@ -13,7 +13,7 @@ export function pickRandom<T>(items: T[]): T {
 }
 
 /**
- * 從題庫抽一輪：優先避開最近答對；錯題略加重權重；抽完才允許重複。
+ * 從題庫抽一輪：錯題一定優先出（練到會為止）；再來避開最近答對；抽完才允許重複。
  */
 export function drawRound<T extends { id: string }>(
   bank: T[],
@@ -25,9 +25,10 @@ export function drawRound<T extends { id: string }>(
 ): T[] {
   const wrong = new Set(options.wrongIds ?? [])
   const recent = new Set(options.recentCorrectIds ?? [])
-  const preferred = shuffle(
-    bank.filter((q) => wrong.has(q.id) || !recent.has(q.id)),
-  )
+  const preferred = [
+    ...shuffle(bank.filter((q) => wrong.has(q.id))),
+    ...shuffle(bank.filter((q) => !wrong.has(q.id) && !recent.has(q.id))),
+  ]
   const fallback = shuffle(bank.filter((q) => recent.has(q.id) && !wrong.has(q.id)))
   const pool = [...preferred, ...fallback]
   const seen = new Set<string>()
@@ -60,7 +61,10 @@ export function drawRoundDiversePrompt<T extends { id: string; prompt: string }>
     recentCorrectIds?: string[]
   } = {},
 ): T[] {
-  const pool = drawRound(bank, Math.min(bank.length, Math.max(count * 3, count)), options)
+  const wrong = new Set(options.wrongIds ?? [])
+  const drawn = drawRound(bank, Math.min(bank.length, Math.max(count * 3, count)), options)
+  // drawRound 最後會洗牌：錯題重新排到前面，才一定挑得到
+  const pool = [...drawn.filter((q) => wrong.has(q.id)), ...drawn.filter((q) => !wrong.has(q.id))]
   const picked: T[] = []
   const seenPrompt = new Set<string>()
   for (const q of pool) {

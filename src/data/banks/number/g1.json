@@ -410,9 +410,9 @@
   {
     "id": "number-1-sub-35",
     "engine": "choice",
-    "prompt": "31－31＝？",
+    "prompt": "53－53＝？",
     "choices": [
-      "62",
+      "106",
       "10",
       "1",
       "0"
@@ -650,9 +650,9 @@
   {
     "id": "number-1-place-55",
     "engine": "choice",
-    "prompt": "67 的「十位」是幾？",
+    "prompt": "84 的「十位」是幾？",
     "choices": [
-      "6",
+      "8",
       "4",
       "1",
       "3"

@@ -2,7 +2,7 @@
   {
     "id": "safety-1-1",
     "engine": "scenario",
-    "prompt": "紅燈亮了，你要過马路時應該？",
+    "prompt": "紅燈亮了，你要過馬路時應該？",
     "choices": [
       "跟著大人衝",
       "閉眼走",
@@ -15,7 +15,7 @@
   {
     "id": "safety-1-2",
     "engine": "scenario",
-    "prompt": "過马路要走哪裡最安全？",
+    "prompt": "過馬路要走哪裡最安全？",
     "choices": [
       "圓環中央",
       "車縫中間",

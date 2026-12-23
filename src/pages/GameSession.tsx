@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CelebrationProvider,
   useCelebration,
@@ -8,14 +9,29 @@ import { useAuthProfile } from '../context/AuthProfileContext'
 import { getBank } from '../data/banks'
 import { getIsland } from '../data/islands'
 import { loadProgress, recordRoundResult } from '../lib/progress'
+import { answerText, explainText, reviewPrompt } from '../lib/questionText'
 import { playSfx } from '../lib/sfx'
 import { drawRound, drawRoundDiversePrompt } from '../lib/shuffle'
+import type { Reveal } from '../games/kplay/KPlayStage'
 
 const KPlayStage = lazy(() =>
   import('../games/kplay/KPlayStage').then((m) => ({ default: m.KPlayStage })),
 )
 
 const ROUND_SIZE = 8
+/** 答錯後亮正確答案的時間（點一下可以提早繼續） */
+const REVEAL_MS = 2600
+
+/** 結算頁收到的資料 */
+export type RoundSummary = {
+  correct: number
+  total: number
+  stars: number
+  /** 實際答了幾題（心用完會提早結束） */
+  answered: number
+  livesOut: boolean
+  wrong: { prompt: string; answer: string }[]
+}
 
 function GameSessionInner() {
   const { islandId = '' } = useParams()
@@ -63,9 +79,29 @@ function GameSessionInner() {
   const [wrongIds, setWrongIds] = useState<string[]>([])
   const [correctIds, setCorrectIds] = useState<string[]>([])
   const [lives, setLives] = useState(3)
+  const [reveal, setReveal] = useState<Reveal | null>(null)
+  const [leaveOpen, setLeaveOpen] = useState(false)
+  /** 答錯後等著要做的事（出下一題或結算）：時間到或點正確答案卡就執行 */
+  const pendingRef = useRef<{ timer: number; run: () => void } | null>(null)
+
+  const advance = useCallback(() => {
+    const p = pendingRef.current
+    if (!p) return
+    pendingRef.current = null
+    window.clearTimeout(p.timer)
+    setReveal(null)
+    p.run()
+  }, [])
+
+  useEffect(
+    () => () => {
+      if (pendingRef.current) window.clearTimeout(pendingRef.current.timer)
+    },
+    [],
+  )
 
   const finishRound = useCallback(
-    (nextCorrect: number, nextWrong: string[], nextOk: string[]) => {
+    (nextCorrect: number, nextWrong: string[], nextOk: string[], answered: number, livesOut: boolean) => {
       if (!island) return
       const { earned } = recordRoundResult({
         islandId: island.id,
@@ -75,12 +111,19 @@ function GameSessionInner() {
         correctQuestionIds: nextOk,
       })
       playSfx('success', 0.6)
-      navigate(`/island/${island.id}/result`, {
-        replace: true,
-        state: { correct: nextCorrect, total: questions.length, stars: earned },
-      })
+      const summary: RoundSummary = {
+        correct: nextCorrect,
+        total: questions.length,
+        stars: earned,
+        answered,
+        livesOut,
+        wrong: questions
+          .filter((x) => nextWrong.includes(x.id))
+          .map((x) => ({ prompt: reviewPrompt(x), answer: answerText(x) })),
+      }
+      navigate(`/island/${island.id}/result`, { replace: true, state: summary })
     },
-    [island, navigate, questions.length],
+    [island, navigate, questions],
   )
 
   const onResult = useCallback(
@@ -112,15 +155,17 @@ function GameSessionInner() {
         bumpLives()
       }
 
-      if (nextLives <= 0) {
-        finishRound(nextCorrect, nextWrong, nextOk)
+      const last = nextLives <= 0 || index + 1 >= questions.length
+      const run = last
+        ? () => finishRound(nextCorrect, nextWrong, nextOk, index + 1, nextLives <= 0)
+        : () => setIndex((i) => i + 1)
+      if (ok) {
+        run()
         return
       }
-      if (index + 1 >= questions.length) {
-        finishRound(nextCorrect, nextWrong, nextOk)
-        return
-      }
-      setIndex((i) => i + 1)
+      // 答錯：先亮出正確答案，孩子看清楚再往下
+      setReveal({ answer: answerText(q), explain: explainText(q) })
+      pendingRef.current = { run, timer: window.setTimeout(advance, REVEAL_MS) }
     },
     [
       island,
@@ -137,8 +182,18 @@ function GameSessionInner() {
       burstCorrect,
       burstStreak,
       finishRound,
+      advance,
     ],
   )
+
+  // 已經答過題才問一下；還沒開始就直接離開
+  const answeredAny = correctCount + wrongIds.length > 0
+  const leave = useCallback(() => {
+    if (!island) return
+    if (pendingRef.current) window.clearTimeout(pendingRef.current.timer)
+    pendingRef.current = null
+    navigate(`/island/${island.id}`)
+  }, [island, navigate])
 
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />
@@ -195,13 +250,17 @@ function GameSessionInner() {
           >
             得分 {correctCount}
           </span>
-          <Link
-            to={`/island/${island.id}`}
+          <button
+            type="button"
             className="app-btn soft"
-            onClick={() => playSfx('tap', 0.3)}
+            onClick={() => {
+              playSfx('tap', 0.3)
+              if (answeredAny) setLeaveOpen(true)
+              else leave()
+            }}
           >
             離開
-          </Link>
+          </button>
         </div>
       </header>
 
@@ -213,9 +272,21 @@ function GameSessionInner() {
           index={index}
           onResult={onResult}
           introCountdown={index === 0}
+          reveal={reveal}
+          onRevealTap={advance}
+          paused={leaveOpen}
         />
       </Suspense>
       <p className="play-help session-help">{island.howToPlay}</p>
+      <ConfirmDialog
+        open={leaveOpen}
+        title="要離開這一回合嗎？"
+        message={`已經答了 ${correctCount + wrongIds.length} 題，現在離開這回合不會記錄星星。`}
+        confirmLabel="離開"
+        cancelLabel="繼續玩"
+        onConfirm={leave}
+        onCancel={() => setLeaveOpen(false)}
+      />
     </div>
   )
 }

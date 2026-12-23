@@ -327,15 +327,15 @@
   {
     "id": "zhuyin-1-26",
     "engine": "choice",
-    "prompt": "「學」的注音是哪一個？",
+    "prompt": "「家」的注音是哪一個？",
     "choices": [
       "ㄇㄟˋ",
-      "ㄒㄩㄝˊ",
+      "ㄐㄧㄚ",
       "ㄉㄧˋ",
       "ㄇㄣˊ"
     ],
     "answerIndex": 1,
-    "explain": "學 讀作 ㄒㄩㄝˊ"
+    "explain": "家 讀作 ㄐㄧㄚ"
   },
   {
     "id": "zhuyin-1-27",
