@@ -18,11 +18,12 @@ export const createConveyor: GameFactory = (ctx) => {
   const stone = stoneTone(k, pal)
   const v = k.vec2
 
-  const BELT_Y = portrait ? Math.round(H * 0.48) : 168
+  /** 直式：輸送帶放在上方約三分之一，箱子就在下面，眼睛和手指都不用跑太遠 */
+  const BELT_Y = portrait ? Math.round(H * 0.36) : 168
   const CARD_W = portrait ? 200 : 168
   const CARD_H = portrait ? 84 : 66
   const GAP = portrait ? 40 : 36
-  const BOX = portrait ? { x: W / 2 - 79, y: H - 112, w: 140, h: 56 } : { x: W / 2 - 64, y: 286, w: 128, h: 50 }
+  const BOX = portrait ? { x: W / 2 - 79, y: BELT_Y + 120, w: 140, h: 56 } : { x: W / 2 - 64, y: 286, w: 128, h: 50 }
   /** 排順序的進度格放在輸送帶上方 */
   const SLOTS_Y = portrait ? Math.max(36, BELT_Y - CARD_H - 84) : 40
 
@@ -164,7 +165,7 @@ export const createConveyor: GameFactory = (ctx) => {
       if (op <= 0) continue
       const x = cardX(c)
       const y = cardY(c)
-      const size = portrait ? (c.label.length > 8 ? 18 : 23) : c.label.length > 8 ? 16 : 20
+      const size = portrait ? (c.label.length > 8 ? 20 : 26) : c.label.length > 8 ? 16 : 20
       drawSlab(k, { x, y, w: CARD_W, h: CARD_H, d: 8, tone: { top: pal.paper, left: pal.paper, right: pal.stone }, cut: 10, opacity: op })
       drawLabel(k, c.label, v(x + CARD_W / 2, y + CARD_H / 2), { color: pal.ink, width: CARD_W - 18, size, opacity: op })
       if (c.no) k.drawText({ text: String(c.no), pos: v(x + 14, y + 12), anchor: 'center', size: 14, font: FONT, color: pal.deep, opacity: op })

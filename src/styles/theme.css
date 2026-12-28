@@ -1361,7 +1361,7 @@ a {
     color-mix(in srgb, var(--accent) 45%, var(--deep)) 40% 100%
   );
   color: var(--ink);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 4px 5px 0 color-mix(in srgb, var(--mv-ink) 12%, transparent);
@@ -3610,4 +3610,74 @@ a {
   align-self: center;
   margin: 0 0 6px;
   flex: none;
+}
+
+/* ───────── 作答頁：題目字放大、題號改進度條、頂欄按鈕至少 44px ───────── */
+.session-progress {
+  display: flex;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+  width: clamp(6.5rem, 4rem + 10vw, 12rem);
+}
+
+.session-progress__seg {
+  flex: 1;
+  height: clamp(0.45rem, 0.3rem + 0.4vw, 0.7rem);
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  background: color-mix(in srgb, var(--mv-ink) 12%, transparent);
+}
+
+.session-progress__seg.is-done {
+  background: var(--accent);
+}
+
+.session-progress__seg.is-now {
+  background: var(--deep);
+}
+
+/* 題目字跟著畫面寬度放大：手機約 19px、平板直拿約 24px，最大 1.6rem */
+.app-shell--session .play-prompt {
+  font-size: clamp(1.15rem, 0.9rem + 1.2vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.app-shell--session .session-topbar .app-btn,
+.app-shell--session .session-topbar .app-btn.session-mute {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 480px) {
+  .app-shell--session .session-topbar .app-btn,
+  .app-shell--session .session-topbar .app-btn.session-mute {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .app-shell--session .session-topbar .app-btn:not(.session-mute) {
+    padding: 0 12px;
+  }
+}
+
+/* 橫拿手機：高度很省，題目字和按鈕維持精簡 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-shell--session .play-prompt {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .session-progress {
+    margin-top: 0;
+    width: 7rem;
+  }
+
+  .session-progress__seg {
+    height: 0.4rem;
+  }
+
+  .app-shell--session .session-topbar .app-btn,
+  .app-shell--session .session-topbar .app-btn.session-mute {
+    min-height: 40px;
+    min-width: 44px;
+  }
 }

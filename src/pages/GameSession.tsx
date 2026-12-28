@@ -66,7 +66,6 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
   const {
     streak,
     setStreak,
-    scorePulse,
     livesPulse,
     bumpScore,
     bumpLives,
@@ -304,9 +303,15 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
         <div>
           <p className="app-kicker">{island.short}</p>
           <h1 className="app-heading">{island.name}</h1>
-          <p className="app-sub">
-            {boss ? '魔王關 · ' : ''}第 {index + 1} / {total} 題
-          </p>
+          {boss ? <p className="app-sub">魔王關</p> : null}
+          <div className="session-progress" role="img" aria-label={`第 ${index + 1} / ${total} 題`}>
+            {Array.from({ length: total }, (_, i) => (
+              <span
+                key={i}
+                className={`session-progress__seg${i < index ? ' is-done' : i === index ? ' is-now' : ''}`}
+              />
+            ))}
+          </div>
         </div>
         <div className="app-chip-row">
           {streak >= 2 ? (
@@ -320,14 +325,6 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
           >
             ♥ {Math.max(0, lives)}
           </span>
-          {boss ? null : (
-            <span
-              className={`app-chip score${scorePulse ? ' is-pop' : ''}`}
-              key={`score-${scorePulse}`}
-            >
-              得分 {correctCount}
-            </span>
-          )}
           <button
             type="button"
             className={`app-btn soft session-mute${muted ? ' is-off' : ''}`}

@@ -199,7 +199,8 @@ export const createSling: GameFactory = (ctx) => {
       drawLabel(k, b.label, v(x, y + (BAL_H - 34) / 2), { color: pal.ink, width: BAL_W - 12, size: b.label.length > 7 ? 14 : 18, opacity: op })
     }
     if (active && !shot && !drag && t < 3) {
-      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, 30) : v(W / 2 + 40, H - 24), anchor: 'center', size: 14, font: FONT, color: pal.muted })
+      // 提示放在彈弓旁邊：直式在彈弓上方，橫向在彈弓右邊
+      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, SLING.y - 92) : v(SLING.x + 150, SLING.y - 20), anchor: 'center', size: 15, font: FONT, color: pal.muted })
     }
   })
 
