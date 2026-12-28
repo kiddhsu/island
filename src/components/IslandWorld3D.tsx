@@ -585,6 +585,12 @@ function LabelSync({
 
     for (const row of ranked) {
       const open = expanded.has(row.id)
+      // 標籤靠近左右邊緣時往內推，整張留在畫面裡
+      const half = (open ? row.el.offsetWidth || 150 : row.el.offsetWidth || 32) / 2
+      const margin = 6
+      if (size.width > half * 2 + margin * 2) {
+        row.sx = Math.min(Math.max(row.sx, half + margin), size.width - half - margin)
+      }
       row.el.style.visibility = 'visible'
       row.el.style.zIndex = String(
         (open ? 40 : 28) + Math.round((1 - row.z) * 12),

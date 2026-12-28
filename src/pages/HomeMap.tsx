@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { IslandWorld3D } from '../components/IslandWorld3D'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { ISLANDS } from '../data/islands'
-import { getIslandStars } from '../lib/progress'
+import { getIslandStars, isBossBeaten } from '../lib/progress'
 import { playSfx } from '../lib/sfx'
 
 export function HomeMap() {
@@ -17,6 +17,11 @@ export function HomeMap() {
     for (const island of ISLANDS) {
       m[island.id] = getIslandStars(island.id)
     }
+    return m
+  }, [activeProfile?.id, activeProfile?.grade])
+  const badgeMap = useMemo(() => {
+    const m: Record<string, boolean> = {}
+    for (const island of ISLANDS) m[island.id] = isBossBeaten(island.id)
     return m
   }, [activeProfile?.id, activeProfile?.grade])
 
@@ -96,6 +101,15 @@ export function HomeMap() {
                   </span>
                   <span className="map-list-stars">
                     ★{starsMap[island.id] ?? 0}
+                    {badgeMap[island.id] ? (
+                      <span
+                        className="map-list-badge"
+                        style={{ ['--badge' as string]: island.accent, ['--badge-deep' as string]: island.deep }}
+                        role="img"
+                        aria-label="已拿到破島徽章"
+                        title="破島徽章"
+                      />
+                    ) : null}
                   </span>
                 </Link>
               </li>

@@ -236,6 +236,13 @@ export function isBossBeaten(islandId: IslandId) {
   return (loadProgress().stars[bossKey(islandId, activeGrade())] ?? 0) > 0
 }
 
+/** 某位探險家（照他目前的年級）拿到幾枚破島徽章 */
+export function countBossBadges(profileId: string, islandIds: IslandId[]) {
+  const grade = profileGrade(profileId)
+  const stars = loadProgressForProfile(profileId).stars
+  return islandIds.filter((id) => (stars[bossKey(id, grade)] ?? 0) > 0).length
+}
+
 /** 魔王關的結果：不算星星、不算完成次數；錯題一樣記下來，下一回合先出 */
 export function recordBossResult(input: {
   islandId: IslandId

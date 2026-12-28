@@ -9,6 +9,10 @@ import {
 } from '../lib/profiles'
 import type { Grade } from '../types'
 import { playSfx } from '../lib/sfx'
+import { countBossBadges } from '../lib/progress'
+import { ISLANDS } from '../data/islands'
+
+const ISLAND_IDS = ISLANDS.map((i) => i.id)
 
 export function Profiles() {
   const navigate = useNavigate()
@@ -162,7 +166,9 @@ export function Profiles() {
                   {p.emoji}
                 </span>
                 <strong>{p.name}</strong>
-                <small>小{p.grade === 1 ? '一' : '二'}</small>
+                <small>
+                  小{p.grade === 1 ? '一' : '二'} · 徽章 {countBossBadges(p.id, ISLAND_IDS)}／{ISLAND_IDS.length}
+                </small>
               </button>
               <div className="profile-tools">
                 <button
