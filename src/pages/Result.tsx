@@ -5,6 +5,8 @@ import {
   useCelebration,
 } from '../context/CelebrationContext'
 import { useAuthProfile } from '../context/AuthProfileContext'
+import { BossFigure } from '../components/BossBar'
+import { BOSSES } from '../data/bosses'
 import { getIsland } from '../data/islands'
 import { resultTitle } from '../lib/celebrate'
 import { playSfx } from '../lib/sfx'
@@ -25,10 +27,12 @@ function ResultInner() {
   const [ctaReady, setCtaReady] = useState(false)
 
   const stars = state?.stars ?? 0
+  const bossResult = state?.boss ?? null
 
   useEffect(() => {
     if (state == null) return
-    burstResult(stars)
+    // 魔王關：打倒了放滿天彩帶，沒打倒就安靜一點
+    burstResult(bossResult ? (bossResult.won ? 3 : 0) : stars)
     setLitStars(0)
     setCtaReady(false)
 
@@ -42,7 +46,7 @@ function ResultInner() {
     return () => {
       for (const t of timers) window.clearTimeout(t)
     }
-  }, [islandId, stars, state, burstResult])
+  }, [islandId, stars, state, burstResult, bossResult])
 
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />
@@ -56,6 +60,8 @@ function ResultInner() {
   const newRecord = prevBest !== undefined && state.stars > prevBest
   const best = Math.max(prevBest ?? 0, state.stars)
   const title = livesOut ? '心用完了，休息一下再挑戰' : resultTitle(state.stars)
+  const boss = bossResult ? BOSSES[island.id] : null
+  const playPath = `/island/${island.id}/${boss ? 'boss' : 'play'}`
 
   return (
     <div
@@ -72,11 +78,31 @@ function ResultInner() {
       <div className="result-wrap">
         <header className="app-topbar">
           <div>
-            <p className="app-kicker">本回合結束</p>
+            <p className="app-kicker">{boss ? '魔王關結束' : '本回合結束'}</p>
             <h1 className="app-heading">{island.name}</h1>
           </div>
         </header>
         <div className="app-card result-card-fx">
+          {boss && bossResult ? (
+            <div className={`result-boss${bossResult.won ? ' is-won' : ''}`}>
+              <BossFigure boss={boss} size={96} className={bossResult.won ? 'is-down' : ''} />
+              <p className="result-title">
+                {bossResult.won ? `打倒${boss.name}了！` : `${boss.name}還站著`}
+              </p>
+              <p className="result-boss__line">
+                {bossResult.won ? `「${boss.defeated}」` : `還差 ${bossResult.hpLeft} 格血，再挑戰一次！`}
+              </p>
+              {bossResult.won ? (
+                <p className={`result-record${bossResult.firstWin ? ' is-new' : ''}`}>
+                  {bossResult.firstWin ? '拿到破島徽章！' : '破島徽章已經拿過了'}
+                </p>
+              ) : null}
+              <p>
+                答了 {answered} 題，答對 {state.correct} 題
+              </p>
+            </div>
+          ) : (
+          <>
           <p className="result-title">{title}</p>
           <p className="result-stars" aria-label={`${state.stars} 顆星`}>
             {Array.from({ length: 3 }, (_, i) => (
@@ -101,6 +127,8 @@ function ResultInner() {
               ? `答了 ${answered} 題，答對 ${state.correct} 題`
               : `答對 ${state.correct} / ${state.total}`}
           </p>
+          </>
+          )}
           {wrong.length > 0 ? (
             <section className="result-review" aria-label="這回合錯的題目">
               <h2>這回合錯的題目</h2>
@@ -128,10 +156,10 @@ function ResultInner() {
               onClick={() => {
                 playSfx('enter', 0.45)
                 // 取代結算頁：之後按返回回介紹頁，不會疊出一堆舊的結算頁
-                navigate(`/island/${island.id}/play`, { replace: true, state: { fromHub: state?.fromHub === true } })
+                navigate(playPath, { replace: true, state: { fromHub: state?.fromHub === true } })
               }}
             >
-              再玩一次
+              {boss ? (bossResult?.won ? '再打一次魔王' : '再挑戰魔王') : '再玩一次'}
             </button>
             <button
               type="button"

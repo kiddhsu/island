@@ -194,3 +194,36 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
     updatedAt: Math.max(a.updatedAt ?? 0, b.updatedAt ?? 0) || undefined,
   }
 }
+
+/* ───────── 魔王關 ───────── */
+
+/** 打倒魔王的紀錄也放在 stars 裡（值 1＝打倒過），key：g2:boss:number；雲端合併取大的，規則一樣 */
+export function bossKey(islandId: IslandId, grade: Grade) {
+  return `g${grade}:boss:${islandId}`
+}
+
+/** 這座島拿到幾顆星以上，魔王才會出現 */
+export const BOSS_UNLOCK_STARS = 2
+
+export function isBossBeaten(islandId: IslandId) {
+  return (loadProgress().stars[bossKey(islandId, activeGrade())] ?? 0) > 0
+}
+
+/** 魔王關的結果：不算星星、不算完成次數；錯題一樣記下來，下一回合先出 */
+export function recordBossResult(input: {
+  islandId: IslandId
+  won: boolean
+  wrongQuestionIds: string[]
+  correctQuestionIds: string[]
+}) {
+  const state = loadProgress()
+  const key = bossKey(input.islandId, activeGrade())
+  const firstWin = input.won && !(state.stars[key] > 0)
+  if (input.won) state.stars[key] = 1
+  const wrongSet = new Set(state.wrongIds)
+  for (const id of input.wrongQuestionIds) wrongSet.add(id)
+  for (const id of input.correctQuestionIds) wrongSet.delete(id)
+  state.wrongIds = [...wrongSet].slice(-80)
+  saveProgress(state)
+  return { firstWin }
+}

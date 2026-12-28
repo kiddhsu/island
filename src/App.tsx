@@ -44,6 +44,14 @@ export default function App() {
           }
         />
         <Route
+          path="/island/:islandId/boss"
+          element={
+            <Gate>
+              <GameSession boss />
+            </Gate>
+          }
+        />
+        <Route
           path="/island/:islandId/result"
           element={
             <Gate>

@@ -66,6 +66,10 @@ GameSession.tsx（React：抽題、心、分數、連擊、結算，介面不動
 - 不用圖片、不用像素風、不用大圓角和光暈；特效是小方塊碎片。
 - 字型用頁面已載入的 `Noto Sans TC`，開局前先 `document.fonts.load` 需要的字，避免字型還沒到就被快取成後備字。
 
+## 魔王關
+
+魔王關沿用同一個玩法，只是一回合最多 10 題、答對 8 題就結束（`GameSession` 的 `boss` 模式）。魔王列（`BossBar`）是 HTML，放在題目列上方，不畫進畫布，所以**玩法本身不用為魔王關改任何東西**。新增一座島時，記得在 `src/data/bosses.ts` 補一隻魔王（多邊形畫在 100×100 方格，面只能用 top / left / right，對應島色 soft / accent / deep）。
+
 ## 新增或修改一個玩法的步驟
 
 1. 在 `src/games/kplay/games/` 新增 `<玩法>.ts`，匯出 `create(ctx)`。

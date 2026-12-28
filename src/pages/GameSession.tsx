@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { BossBar } from '../components/BossBar'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CelebrationProvider,
@@ -7,8 +8,16 @@ import {
 } from '../context/CelebrationContext'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { getBank } from '../data/banks'
+import { BOSSES, BOSS_HP, BOSS_ROUND } from '../data/bosses'
 import { getIsland } from '../data/islands'
-import { getIslandStars, loadProgress, recordRoundResult } from '../lib/progress'
+import {
+  BOSS_UNLOCK_STARS,
+  getIslandStars,
+  isBossBeaten,
+  loadProgress,
+  recordBossResult,
+  recordRoundResult,
+} from '../lib/progress'
 import { answerText, explainText, reviewPrompt } from '../lib/questionText'
 import { isMuted, onMutedChange, playSfx, setMuted } from '../lib/sfx'
 import { drawRound, drawRoundDiversePrompt } from '../lib/shuffle'
@@ -35,9 +44,14 @@ export type RoundSummary = {
   prevBest: number
   /** 從介紹頁進來的（上一頁就是介紹頁） */
   fromHub: boolean
+  /** 魔王關才有：打倒了沒、剩幾格血、是不是第一次打倒 */
+  boss?: { won: boolean; hpLeft: number; firstWin: boolean }
 }
 
-function GameSessionInner() {
+/** 打倒魔王時，先讓最後一擊的動畫播完再結算 */
+const BOSS_DOWN_MS = 900
+
+function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
   const { islandId = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -46,6 +60,8 @@ function GameSessionInner() {
   const leavingRef = useRef(false)
   const { ready, activeProfile } = useAuthProfile()
   const island = getIsland(islandId)
+  const boss = bossMode && island ? BOSSES[island.id] : null
+  const roundSize = boss ? BOSS_ROUND : ROUND_SIZE
   const {
     streak,
     setStreak,
@@ -57,7 +73,7 @@ function GameSessionInner() {
     burstStreak,
   } = useCelebration()
 
-  const roundKey = `${island?.id ?? ''}:${activeProfile?.id ?? ''}:${activeProfile?.grade ?? ''}`
+  const roundKey = `${island?.id ?? ''}:${activeProfile?.id ?? ''}:${activeProfile?.grade ?? ''}:${roundSize}`
   const questions = useMemo(() => {
     if (!island || !activeProfile) return []
     const progress = loadProgress()
@@ -74,13 +90,13 @@ function GameSessionInner() {
       const orders = bank.filter((q) => q.engine === 'order')
       const others = bank.filter(isChoiceLike)
       const orderPick = drawRoundDiversePrompt(orders, Math.min(4, orders.length), opts)
-      const otherPick = drawRound(others, Math.max(0, ROUND_SIZE - orderPick.length), opts)
+      const otherPick = drawRound(others, Math.max(0, roundSize - orderPick.length), opts)
       return [...orderPick, ...otherPick].sort(() => Math.random() - 0.5)
     }
     const playable = bank.filter(isChoiceLike)
     const pool = playable.length ? playable : bank
-    return drawRoundDiversePrompt(pool, ROUND_SIZE, opts)
-  }, [roundKey, island, activeProfile])
+    return drawRoundDiversePrompt(pool, roundSize, opts)
+  }, [roundKey, island, activeProfile, roundSize])
 
   const [index, setIndex] = useState(0)
   const [correctCount, setCorrectCount] = useState(0)
@@ -113,6 +129,32 @@ function GameSessionInner() {
   const finishRound = useCallback(
     (nextCorrect: number, nextWrong: string[], nextOk: string[], answered: number, livesOut: boolean) => {
       if (!island) return
+      const wrongList = questions
+        .filter((x) => nextWrong.includes(x.id))
+        .map((x) => ({ prompt: reviewPrompt(x), answer: answerText(x) }))
+      if (boss) {
+        const won = nextCorrect >= BOSS_HP
+        const { firstWin } = recordBossResult({
+          islandId: island.id,
+          won,
+          wrongQuestionIds: nextWrong,
+          correctQuestionIds: nextOk,
+        })
+        playSfx(won ? 'success' : 'wrong', 0.6)
+        const summary: RoundSummary = {
+          correct: nextCorrect,
+          total: questions.length,
+          stars: 0,
+          prevBest: 0,
+          answered,
+          livesOut,
+          fromHub,
+          wrong: wrongList,
+          boss: { won, hpLeft: Math.max(0, BOSS_HP - nextCorrect), firstWin },
+        }
+        navigate(`/island/${island.id}/result`, { replace: true, state: summary })
+        return
+      }
       const prevBest = getIslandStars(island.id)
       const { earned } = recordRoundResult({
         islandId: island.id,
@@ -130,13 +172,11 @@ function GameSessionInner() {
         answered,
         livesOut,
         fromHub,
-        wrong: questions
-          .filter((x) => nextWrong.includes(x.id))
-          .map((x) => ({ prompt: reviewPrompt(x), answer: answerText(x) })),
+        wrong: wrongList,
       }
       navigate(`/island/${island.id}/result`, { replace: true, state: summary })
     },
-    [island, navigate, questions, fromHub],
+    [island, navigate, questions, fromHub, boss],
   )
 
   const onResult = useCallback(
@@ -171,9 +211,15 @@ function GameSessionInner() {
       const lastQuestion = index + 1 >= questions.length
       // 心用完「而且」還有題目沒答，才算提早結束（第 8 題剛好扣完最後一顆心，這回合其實答完了）
       const livesOut = nextLives <= 0 && !lastQuestion
-      const run = livesOut || lastQuestion
+      // 魔王關：血條打光就贏了，不用答完 10 題
+      const bossDown = boss !== null && nextCorrect >= BOSS_HP
+      const run = livesOut || lastQuestion || bossDown
         ? () => finishRound(nextCorrect, nextWrong, nextOk, index + 1, livesOut)
         : () => setIndex((i) => i + 1)
+      if (ok && bossDown) {
+        pendingRef.current = { run, timer: window.setTimeout(advance, BOSS_DOWN_MS) }
+        return
+      }
       if (ok) {
         run()
         return
@@ -198,6 +244,7 @@ function GameSessionInner() {
       burstStreak,
       finishRound,
       advance,
+      boss,
     ],
   )
 
@@ -222,6 +269,10 @@ function GameSessionInner() {
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />
   if (!island) return <Navigate to="/" replace />
+  // 魔王還沒出現（星星不夠）：回介紹頁
+  if (boss && getIslandStars(island.id) < BOSS_UNLOCK_STARS && !isBossBeaten(island.id)) {
+    return <Navigate to={`/island/${island.id}`} replace />
+  }
   if (questions.length === 0) {
     return (
       <div className="app-shell page center">
@@ -253,7 +304,7 @@ function GameSessionInner() {
           <p className="app-kicker">{island.short}</p>
           <h1 className="app-heading">{island.name}</h1>
           <p className="app-sub">
-            第 {index + 1} / {total} 題
+            {boss ? '魔王關 · ' : ''}第 {index + 1} / {total} 題
           </p>
         </div>
         <div className="app-chip-row">
@@ -268,12 +319,14 @@ function GameSessionInner() {
           >
             ♥ {Math.max(0, lives)}
           </span>
-          <span
-            className={`app-chip score${scorePulse ? ' is-pop' : ''}`}
-            key={`score-${scorePulse}`}
-          >
-            得分 {correctCount}
-          </span>
+          {boss ? null : (
+            <span
+              className={`app-chip score${scorePulse ? ' is-pop' : ''}`}
+              key={`score-${scorePulse}`}
+            >
+              得分 {correctCount}
+            </span>
+          )}
           <button
             type="button"
             className={`app-btn soft session-mute${muted ? ' is-off' : ''}`}
@@ -301,6 +354,9 @@ function GameSessionInner() {
         </div>
       </header>
 
+      {boss ? (
+        <BossBar boss={boss} hp={Math.max(0, BOSS_HP - correctCount)} maxHp={BOSS_HP} misses={wrongIds.length} />
+      ) : null}
       <Suspense fallback={<p className="play-help">關卡載入中…</p>}>
         <KPlayStage
           mode={island.playMode}
@@ -318,7 +374,11 @@ function GameSessionInner() {
       <ConfirmDialog
         open={asking}
         title="要離開這一回合嗎？"
-        message={`已經答了 ${correctCount + wrongIds.length} 題，現在離開這回合不會記錄星星。`}
+        message={
+          boss
+            ? `已經打掉 ${correctCount} 格血，現在離開這次挑戰不算。`
+            : `已經答了 ${correctCount + wrongIds.length} 題，現在離開這回合不會記錄星星。`
+        }
         confirmLabel="離開"
         cancelLabel="繼續玩"
         onConfirm={() => {
@@ -334,10 +394,10 @@ function GameSessionInner() {
   )
 }
 
-export function GameSession() {
+export function GameSession({ boss = false }: { boss?: boolean }) {
   return (
     <CelebrationProvider>
-      <GameSessionInner />
+      <GameSessionInner boss={boss} />
     </CelebrationProvider>
   )
 }
