@@ -37,15 +37,34 @@ export function answerText(q: Question) {
 
 /** 解說：題庫的 explain；只是「正確是「X」」的不顯示（跟答案重複）。時鐘題用指針位置當提示 */
 export function explainText(q: Question) {
-  const m = q.prompt.match(CLOCK_RE)
-  if (m) return `短針（時針）指 ${m[1]}，長針（分針）指 ${m[2]}`
+  const clock = describeClock(q.prompt)
+  if (clock) return clock
   const ex = 'explain' in q ? q.explain?.trim() : ''
   if (!ex || /^正確是/.test(ex)) return ''
   return ex
 }
 
-/** 結算頁錯題清單的題目：時鐘題用原本的指針描述，其他把換行壓成一行 */
+/**
+ * 時鐘題的指針說明，跟鐘塔畫的一樣：短針會跟著分鐘往下一個數字走
+ * 整點「短針指 1」、半點「短針在 1 和 2 中間」、15 分「短針剛過 3」、45 分「短針快到 4」
+ */
+function describeClock(prompt: string) {
+  const m = prompt.match(CLOCK_RE)
+  if (!m) return ''
+  const h = ((Number(m[1]) - 1 + 12) % 12) + 1
+  const next = (h % 12) + 1
+  const pos = Number(m[2]) % 12
+  const long = pos === 0 ? 12 : pos
+  const short =
+    pos === 0 ? `短針（時針）指 ${h}`
+    : pos === 6 ? `短針（時針）在 ${h} 和 ${next} 中間`
+    : pos < 6 ? `短針（時針）剛過 ${h}`
+    : `短針（時針）快到 ${next}`
+  return `${short}，長針（分針）指 ${long}`
+}
+
+/** 結算頁錯題清單的題目：時鐘題寫鐘塔上的樣子，其他把換行壓成一行 */
 export function reviewPrompt(q: Question) {
-  if (CLOCK_RE.test(q.prompt)) return q.prompt.replace(/，?現在幾點？?$/, '')
+  if (CLOCK_RE.test(q.prompt)) return `鐘塔：${describeClock(q.prompt)}`
   return q.prompt.replace(/\s*\n+\s*/g, ' ')
 }

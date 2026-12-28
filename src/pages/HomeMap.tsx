@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { IslandWorld3D } from '../components/IslandWorld3D'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { ISLANDS } from '../data/islands'
@@ -7,7 +7,8 @@ import { getIslandStars } from '../lib/progress'
 import { playSfx } from '../lib/sfx'
 
 export function HomeMap() {
-  const { ready, activeProfile, clearActiveProfile, user, cloudEnabled } =
+  const navigate = useNavigate()
+  const { ready, activeProfile, user, cloudEnabled } =
     useAuthProfile()
   const [listOpen, setListOpen] = useState(false)
 
@@ -55,7 +56,8 @@ export function HomeMap() {
             className="map-tool"
             onClick={() => {
               playSfx('tap', 0.3)
-              clearActiveProfile()
+              // 換人頁記得是誰來的：按返回或「回到〇〇的地圖」可以回來（地圖這一頁留在瀏覽紀錄裡）
+              if (activeProfile) navigate('/profiles', { state: { switchFrom: activeProfile.id } })
             }}
           >
             換人

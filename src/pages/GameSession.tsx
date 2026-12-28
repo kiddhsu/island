@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useBlocker, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import {
   CelebrationProvider,
@@ -33,11 +33,17 @@ export type RoundSummary = {
   wrong: { prompt: string; answer: string }[]
   /** 這回合之前的最佳星數（用來顯示「新紀錄！」或最佳紀錄） */
   prevBest: number
+  /** 從介紹頁進來的（上一頁就是介紹頁） */
+  fromHub: boolean
 }
 
 function GameSessionInner() {
   const { islandId = '' } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const fromHub = (location.state as { fromHub?: boolean } | null)?.fromHub === true
+  /** 正在離開：自己發出的「回上一頁」不要被返回鍵確認擋下來 */
+  const leavingRef = useRef(false)
   const { ready, activeProfile } = useAuthProfile()
   const island = getIsland(islandId)
   const {
@@ -123,13 +129,14 @@ function GameSessionInner() {
         prevBest,
         answered,
         livesOut,
+        fromHub,
         wrong: questions
           .filter((x) => nextWrong.includes(x.id))
           .map((x) => ({ prompt: reviewPrompt(x), answer: answerText(x) })),
       }
       navigate(`/island/${island.id}/result`, { replace: true, state: summary })
     },
-    [island, navigate, questions],
+    [island, navigate, questions, fromHub],
   )
 
   const onResult = useCallback(
@@ -199,15 +206,18 @@ function GameSessionInner() {
   // 手機「返回」鍵（瀏覽器上一頁）：答過題就先問；換題、結算、按「離開」不攔
   const blocker = useBlocker(
     ({ currentLocation, nextLocation, historyAction }) =>
-      answeredAny && historyAction === 'POP' && currentLocation.pathname !== nextLocation.pathname,
+      answeredAny && !leavingRef.current && historyAction === 'POP' && currentLocation.pathname !== nextLocation.pathname,
   )
   const asking = leaveOpen || blocker.state === 'blocked'
   const leave = useCallback(() => {
     if (!island) return
     if (pendingRef.current) window.clearTimeout(pendingRef.current.timer)
     pendingRef.current = null
-    navigate(`/island/${island.id}`)
-  }, [island, navigate])
+    leavingRef.current = true
+    // 上一頁就是介紹頁：回上一頁；不然（直接開網址）換成介紹頁
+    if (fromHub) navigate(-1)
+    else navigate(`/island/${island.id}`, { replace: true })
+  }, [island, navigate, fromHub])
 
   if (!ready) return <div className="page center">載入中…</div>
   if (!activeProfile) return <Navigate to="/profiles" replace />

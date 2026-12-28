@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   CelebrationProvider,
   useCelebration,
@@ -128,7 +128,7 @@ function ResultInner() {
               onClick={() => {
                 playSfx('enter', 0.45)
                 // 取代結算頁：之後按返回回介紹頁，不會疊出一堆舊的結算頁
-                navigate(`/island/${island.id}/play`, { replace: true })
+                navigate(`/island/${island.id}/play`, { replace: true, state: { fromHub: state?.fromHub === true } })
               }}
             >
               再玩一次
@@ -143,9 +143,18 @@ function ResultInner() {
             >
               回地圖
             </button>
-            <Link to={`/island/${island.id}`} replace className="app-btn ghost block">
+            <button
+              type="button"
+              className="app-btn ghost block"
+              onClick={() => {
+                playSfx('tap', 0.4)
+                // 上一頁就是介紹頁：回上一頁，按返回才會回地圖；不然換成介紹頁
+                if (state?.fromHub) navigate(-1)
+                else navigate(`/island/${island.id}`, { replace: true })
+              }}
+            >
               回關卡介紹
-            </Link>
+            </button>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import {
@@ -43,11 +43,16 @@ export function Profiles() {
     { id: string; name: string; color: string; emoji: string } | null
   >(null)
 
+  // 從地圖按「換人」進來：目前的探險家先不取消（選了別人才換），按返回或「回到〇〇的地圖」就回原本的地圖
+  const location = useLocation()
+  const switchFrom = (location.state as { switchFrom?: string } | null)?.switchFrom ?? null
+  const backTo = switchFrom ? profiles.find((p) => p.id === switchFrom) ?? null : null
+
   if (!ready) {
     return <div className="page center">載入中…</div>
   }
 
-  if (activeProfile) {
+  if (activeProfile && !backTo) {
     return <Navigate to="/" replace />
   }
 
@@ -88,6 +93,19 @@ export function Profiles() {
             <p className="app-kicker">學習島</p>
             <h1 className="app-heading">誰要去探險？</h1>
             <p className="app-sub">選探險家，年級會決定題庫</p>
+            {backTo ? (
+              <button
+                type="button"
+                className="app-btn soft profiles-back"
+                disabled={busy}
+                onClick={() => {
+                  playSfx('tap', 0.3)
+                  navigate(-1)
+                }}
+              >
+                ← 回到{backTo.name}的地圖
+              </button>
+            ) : null}
           </div>
           <div className="profiles-auth-inline">
             {cloudEnabled ? (

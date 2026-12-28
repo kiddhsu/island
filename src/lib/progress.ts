@@ -124,9 +124,12 @@ export function saveProgressForProfile(
   if (cloudSaveHandler) cloudSaveHandler(profileId, next)
 }
 
+/** 全對 3 星；答對五成以上（8 題對 5 題）2 星；有答對 1 星 */
 export function starsFromCorrect(correct: number, total: number) {
   if (total <= 0 || correct <= 0) return 0
-  return Math.min(3, Math.max(1, Math.round((correct / total) * 3)))
+  if (correct >= total) return 3
+  if (correct / total >= 0.625) return 2
+  return 1
 }
 
 export function recordRoundResult(input: {

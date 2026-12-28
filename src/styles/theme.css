@@ -3176,3 +3176,10 @@ a {
 .profile-edit .swatches {
   flex-wrap: wrap;
 }
+
+/* 換人頁：回到原本探險家的地圖 */
+.profiles-back {
+  margin-top: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+}

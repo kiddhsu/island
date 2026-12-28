@@ -78,7 +78,8 @@ export function IslandHub() {
               if (starting.current) return
               starting.current = true
               playSfx('enter', 0.5)
-              navigate(`/island/${island.id}/play`)
+              // fromHub：上一頁就是介紹頁，離開或回介紹頁時直接回上一頁，瀏覽紀錄不會疊出兩個介紹頁
+              navigate(`/island/${island.id}/play`, { state: { fromHub: true } })
             }}
           >
             開始探險
