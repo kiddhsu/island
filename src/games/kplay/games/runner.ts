@@ -7,6 +7,7 @@ import {
 /**
  * 石台快跑：角色在三條浮空石道上一直往前跑，前方出現寫著答案的門
  * 換跑道穿過正確答案的門；路上可以撿寶石
+ * 每題開始時角色站在兩條石道中間的縫上（前面沒有門），一定要自己選一條石道，不選就從門縫空過去算錯過
  * 橫向：往右跑，三條石道上下排，點上／中／下或上下滑換道
  * 直式：往上跑，三條石道左右排，門從上方迎面過來，點左／中／右或左右滑換道
  */
@@ -35,8 +36,11 @@ export const createRunner: GameFactory = (ctx) => {
   /** 前進方向的距離 a、換道方向的座標 c → 畫面座標 */
   const at = (a: number, c: number): Vec2 => (portrait ? v(c, hero - a) : v(hero + a, c))
 
-  let lane = 1
-  let heroC: number = lanes[1]!
+  /** null：站在兩條石道中間的縫上，還沒選 */
+  let lane: number | null = null
+  /** 縫的位置：第 1、2 條石道中間，前面沒有門 */
+  const gapC = (lanes[0]! + lanes[1]!) / 2
+  let heroC: number = gapC
   let t = 0
   let speed = 0
   let scroll = 0
@@ -44,8 +48,6 @@ export const createRunner: GameFactory = (ctx) => {
   let gems: Gem[] = []
   let jump = 0
   let stumble = 0
-  /** 這一題有沒有碰過畫面：沒碰過，穿過的門不算數（不會因為剛好站在正確跑道就自動答對） */
-  let touched = false
 
   const laneAt = (c: number) => {
     let best = 0
@@ -60,12 +62,13 @@ export const createRunner: GameFactory = (ctx) => {
   let press: number | null = null
   k.onMousePress(() => {
     press = coord(k.mousePos())
-    if (waves.some((w) => !w.judged)) touched = true
   })
   k.onMouseRelease(() => {
     const c = coord(k.mousePos())
     if (press !== null && Math.abs(c - press) > 28) {
-      lane = Math.max(0, Math.min(2, lane + (c > press ? 1 : -1)))
+      // 從縫上滑：往右到第 2 條、往左到第 1 條
+      if (lane === null) lane = c > press ? 1 : 0
+      else lane = Math.max(0, Math.min(2, lane + (c > press ? 1 : -1)))
     } else {
       lane = laneAt(c)
     }
@@ -77,7 +80,7 @@ export const createRunner: GameFactory = (ctx) => {
     const dt = k.dt()
     t += dt
     scroll += speed * dt
-    heroC += (lanes[lane]! - heroC) * Math.min(1, dt * 14)
+    heroC += ((lane === null ? gapC : lanes[lane]!) - heroC) * Math.min(1, dt * 14)
     jump = Math.max(0, jump - dt * 2.2)
     stumble = Math.max(0, stumble - dt * 2)
 
@@ -86,10 +89,10 @@ export const createRunner: GameFactory = (ctx) => {
       // 門的中線經過角色：判定
       if (!w.judged && w.a <= 0) {
         w.judged = true
-        const g = w.gates.find((x) => x.lane === lane)!
+        const g = w.gates.find((x) => x.lane === lane)
         const p = portrait ? v(heroC, hero - 24) : v(hero, heroC - 30)
-        if (!touched) {
-          // 沒選跑道：門從角色身邊穿過去，算錯過
+        if (!g) {
+          // 沒選石道：從門縫空過去，算錯過
           ctx.sfx('wrong', 0.3)
           ctx.report(false)
           continue
@@ -129,6 +132,10 @@ export const createRunner: GameFactory = (ctx) => {
       const x = ((i * 170 - scroll * 0.15) % 680 + 680) % 680 - 100
       drawSlab(k, { x, y: 70 + (i % 2) * 18, w: 70, h: 40, d: 18, tone: farTone, cut: 10, shadow: false, opacity: 0.7 })
     }
+    // 石道中間的縫：一小塊一小塊的踏腳石（角色每題從這裡出發）
+    for (let i = -1; i < Math.ceil(W / 80) + 1; i++) {
+      drawSlab(k, { x: i * 80 + 26 - (scroll % 80), y: gapC, w: 18, h: 8, d: 4, tone: stone, cut: 2, shadow: false, opacity: 0.7 })
+    }
     // 三條石道：一段一段的浮空石台
     for (const ly of lanes) {
       for (let i = -1; i < Math.ceil(W / 80) + 1; i++) {
@@ -142,6 +149,10 @@ export const createRunner: GameFactory = (ctx) => {
     for (let i = 0; i < 3; i++) {
       const y = ((i * 230 + scroll * 0.15) % (H + 200) + H + 200) % (H + 200) - 120
       drawSlab(k, { x: [14, W / 2 - 30, W - 90][i]!, y, w: 64, h: 40, d: 16, tone: farTone, cut: 10, shadow: false, opacity: 0.55 })
+    }
+    // 石道中間的縫：一小塊一小塊的踏腳石（角色每題從這裡出發）
+    for (let j = -1; j < Math.ceil(H / 64) + 1; j++) {
+      drawSlab(k, { x: gapC - 9, y: j * 64 + 20 + (scroll % 64), w: 18, h: 18, d: 4, tone: stone, cut: 3, shadow: false, opacity: 0.7 })
     }
     // 三條直向石道：一塊一塊的石台往下流
     for (const lx of lanes) {
@@ -177,11 +188,9 @@ export const createRunner: GameFactory = (ctx) => {
     const bob = Math.sin(t * 16) * 1.5 - Math.sin(jump * Math.PI) * 22
     const wob = stumble ? Math.sin(t * 60) * 3 : 0
     const heroAt = portrait ? v(heroC + wob, hero + 24) : v(hero + wob, heroC - 2)
-    // 這一題還沒碰過畫面：角色變淡，表示現在穿過門不算數
-    const idle = !touched && waves.some((w) => !w.judged)
-    drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1, opacity: idle ? 0.45 : 1 })
-    if (idle) {
-      k.drawText({ text: '點一下石道，選你的答案', pos: portrait ? v(W / 2, hero - 70) : v(W / 2, H - 18), anchor: 'center', size: 15, font: FONT, color: pal.muted })
+    drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1 })
+    if (lane === null && waves.some((w) => !w.judged)) {
+      k.drawText({ text: '點一條石道，選你的答案', pos: portrait ? v(W / 2, hero - 70) : v(W / 2, H - 18), anchor: 'center', size: 15, font: FONT, color: pal.muted })
     } else if (!waves.length && speed === 0) {
       k.drawText({ text: portrait ? '點左、中、右的石道換跑道' : '點上、中、下的石道換跑道', pos: v(W / 2, H - 18), anchor: 'center', size: 16, font: FONT, color: pal.muted })
     }
@@ -202,7 +211,8 @@ export const createRunner: GameFactory = (ctx) => {
     setQuestion(q, n) {
       // 直式的路比較長：速度照比例放大，到門的時間跟橫向一樣
       speed = 150 * speedFor(n, slow) * travelScale
-      touched = false
+      // 回到石道中間的縫上，重新選
+      lane = null
       const targets = targetsOf(q, 3)
       // 閱讀島：門放遠一點，多留時間讀題
       waves.push({ gates: targets.map((tg, i) => ({ ...tg, lane: i })), a: spawnA + (slow ? 200 * travelScale : 0), judged: false })
