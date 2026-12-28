@@ -353,7 +353,7 @@ export function Profiles() {
         message={
           ask?.kind === 'delete'
             ? '這位探險家的星星和進度都會清掉，刪了就找不回來。'
-            : `會改用小${ask?.grade === 1 ? '二' : '一'}題庫，星星從小${ask?.grade === 1 ? '二' : '一'}的紀錄開始算。小${ask?.grade === 1 ? '一' : '二'}的星星會留著，改回來就看得到。`
+            : `會改用小${ask?.grade === 1 ? '二' : '一'}題庫，星星從小${ask?.grade === 1 ? '二' : '一'}的紀錄開始算。小${ask?.grade === 1 ? '一' : '二'}的星星會留著，改回來就看得到。圍棋島不分年級，星星不受影響。`
         }
         confirmLabel={ask?.kind === 'delete' ? '刪除' : `改成小${ask?.grade === 1 ? '二' : '一'}`}
         danger={ask?.kind === 'delete'}

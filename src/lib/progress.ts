@@ -20,12 +20,18 @@ function activeProgressKey() {
 
 /** 星星的 key：g2:island:number（舊版不分年級是 island:number） */
 export function starKey(islandId: IslandId, grade: Grade) {
-  return `g${grade}:island:${islandId}`
+  return `${gradeTag(islandId, grade)}:island:${islandId}`
+}
+
+/** 圍棋島不分年級，key 用 all:（例如 all:island:go） */
+const GRADELESS: IslandId[] = ['go']
+function gradeTag(islandId: IslandId, grade: Grade) {
+  return GRADELESS.includes(islandId) ? 'all' : `g${grade}`
 }
 
 /** 完成次數的 key：g2:number（舊版不分年級是 number） */
 export function clearKey(islandId: IslandId, grade: Grade) {
-  return `g${grade}:${islandId}`
+  return `${gradeTag(islandId, grade)}:${islandId}`
 }
 
 const LEGACY_STAR = /^island:([a-z]+)$/
@@ -53,6 +59,27 @@ export function migrateGradeless(state: ProgressState, grade: Grade) {
     clears[nk] = Math.max(clears[nk] ?? 0, v)
     delete clears[k]
     changed = true
+  }
+  // 圍棋島改成不分年級：小一、小二各自的紀錄併成一份（取大的，跟雲端合併的規則一樣）
+  for (const id of GRADELESS) {
+    for (const g of [1, 2] as Grade[]) {
+      for (const [old, nk] of [
+        [`g${g}:island:${id}`, starKey(id, g)],
+        [`g${g}:boss:${id}`, bossKey(id, g)],
+      ] as const) {
+        if (!(old in stars)) continue
+        stars[nk] = Math.max(stars[nk] ?? 0, stars[old]!)
+        delete stars[old]
+        changed = true
+      }
+      const oc = `g${g}:${id}`
+      if (oc in clears) {
+        const nk = clearKey(id, g)
+        clears[nk] = Math.max(clears[nk] ?? 0, clears[oc]!)
+        delete clears[oc]
+        changed = true
+      }
+    }
   }
   return { state: changed ? { ...state, stars, clears } : state, changed }
 }
@@ -199,7 +226,7 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
 
 /** 打倒魔王的紀錄也放在 stars 裡（值 1＝打倒過），key：g2:boss:number；雲端合併取大的，規則一樣 */
 export function bossKey(islandId: IslandId, grade: Grade) {
-  return `g${grade}:boss:${islandId}`
+  return `${gradeTag(islandId, grade)}:boss:${islandId}`
 }
 
 /** 這座島拿到幾顆星以上，魔王才會出現 */

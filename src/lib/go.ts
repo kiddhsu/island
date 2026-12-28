@@ -162,6 +162,8 @@ export function atariStones(s: GoState): Set<number> {
 const NOISE: Record<GoLevel, number> = { easy: 70, normal: 14, hard: 3, boss: 1 }
 /** 往後多看一步（對方能不能馬上吃回來）要檢查幾個候選 */
 const LOOKAHEAD: Record<GoLevel, number> = { easy: 0, normal: 0, hard: 8, boss: 14 }
+/** 隨手亂下的機率：越低越認真 */
+const CARELESS: Record<GoLevel, number> = { easy: 0.85, normal: 0.65, hard: 0, boss: 0 }
 
 function groupsOf(cells: Stone[], size: number, color: Color): Group[] {
   const seen = new Set<number>()
@@ -269,8 +271,13 @@ export function chooseMove(s: GoState, level: GoLevel, rand: () => number = Math
     top.sort((a, b) => b.v - a.v)
     return worthPlaying(s, top[0]!.v) ? top[0]!.i : -1
   }
-  // 簡單：常常不挑最好的那手，給孩子機會
-  if (level === 'easy' && rand() < 0.45) return scored[Math.floor(rand() * Math.min(10, scored.length))]!.i
+  // 簡單、普通：常常沒看到好棋，隨手下一步，給孩子機會（但不會填自己的眼）
+  const careless = CARELESS[level]
+  if (careless > 0 && rand() < careless) {
+    const pool = scored.filter((m) => !(m.r.captured === 0 && neighbors(s.size, m.i).every((n) => s.cells[n] === color)))
+    const pick = pool.length ? pool : scored
+    return pick[Math.floor(rand() * pick.length)]!.i
+  }
   return worthPlaying(s, scored[0]!.v) ? scored[0]!.i : -1
 }
 

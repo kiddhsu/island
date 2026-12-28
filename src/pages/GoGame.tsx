@@ -95,9 +95,16 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
   const aiTurn = vsComputer && game.turn === 2 && game.winner === null
   const atari = useMemo(() => atariStones(game), [game])
 
-  // 電腦下棋
+  const started = moves > 0 && game.winner === null
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation, historyAction }) =>
+      started && !leavingRef.current && historyAction === 'POP' && currentLocation.pathname !== nextLocation.pathname,
+  )
+  const asking = leaveOpen || blocker.state === 'blocked'
+
+  // 電腦下棋（確認框打開時暫停）
   useEffect(() => {
-    if (!aiTurn || leaveOpen) return
+    if (!aiTurn || asking) return
     // 輪到電腦時孩子不能下，所以這裡的 game 就是最新的局面
     const t = window.setTimeout(() => {
       const m = chooseMove(game, aiLevel)
@@ -114,7 +121,7 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
       setGame(next)
     }, THINK_MS)
     return () => window.clearTimeout(t)
-  }, [aiTurn, aiLevel, leaveOpen, game, bossMode])
+  }, [aiTurn, aiLevel, asking, game, bossMode])
 
   // 輪到人卻沒有地方下：自動停一手
   useEffect(() => {
@@ -181,12 +188,6 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
     setGame(newGame(settings.size))
   }
 
-  const started = moves > 0 && game.winner === null
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation, historyAction }) =>
-      started && !leavingRef.current && historyAction === 'POP' && currentLocation.pathname !== nextLocation.pathname,
-  )
-  const asking = leaveOpen || blocker.state === 'blocked'
   const leave = useCallback(() => {
     leavingRef.current = true
     if (fromHub) navigate(-1)
@@ -220,8 +221,9 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
     else status = `輪到${game.turn === 1 ? '黑棋' : '白棋'}。`
   }
 
-  // 對方剛停一手：可以跟著停一手結束這盤
-  const canPass = game.last === -1 && game.winner === null && !aiTurn
+  // 兩人對下隨時可以停一手；對電腦時，電腦剛停一手才能跟著停（結束這盤）
+  const canPass = game.winner === null && !aiTurn && (!vsComputer || game.last === -1)
+  const passLabel = game.last === -1 ? '停一手（結束這盤）' : '停一手'
 
   const endTitle = (() => {
     if (!ending) return ''
@@ -286,7 +288,12 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
       </header>
 
       {boss ? (
-        <BossBar boss={boss} hp={Math.max(0, game.target - game.caps[1])} maxHp={game.target} misses={game.caps[2]} />
+        <BossBar
+          boss={boss}
+          hp={game.winner === 1 ? 0 : Math.max(0, game.target - game.caps[1])}
+          maxHp={game.target}
+          misses={game.caps[2]}
+        />
       ) : null}
       <p className="play-prompt go-status" aria-live="polite">
         {status}
@@ -299,11 +306,15 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
           onClick={() => {
             playSfx('tap', 0.3)
             setGhost(null)
-            setNote('')
+            setNote(
+              vsComputer || game.last === -1
+                ? ''
+                : `${game.turn === 1 ? '黑棋' : '白棋'}停一手。${game.turn === 1 ? '白棋' : '黑棋'}也停一手的話，這盤就照吃子數決定輸贏。`,
+            )
             setGame((g) => applyMove(g, -1))
           }}
         >
-          停一手（結束這盤）
+          {passLabel}
         </button>
       ) : null}
       <div className="go-stage">
@@ -313,6 +324,7 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
             <p className="result-title">{endTitle}</p>
             {boss && ending.winner === 1 ? (
               <>
+                {game.caps[1] < game.target ? <p className="app-muted">石龍沒有好位置可以下，認輸了。</p> : null}
                 <p className="result-boss__line">「{boss.defeated}」</p>
                 <p className={`result-record${ending.firstWin ? ' is-new' : ''}`}>
                   {ending.firstWin ? '拿到破島徽章！' : '破島徽章已經拿過了'}
