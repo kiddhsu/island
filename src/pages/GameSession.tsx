@@ -10,6 +10,7 @@ import { useAuthProfile } from '../context/AuthProfileContext'
 import { getBank } from '../data/banks'
 import { BOSSES, BOSS_HP, BOSS_ROUND } from '../data/bosses'
 import { getIsland } from '../data/islands'
+import { GoGame } from './GoGame'
 import {
   BOSS_UNLOCK_STARS,
   getIslandStars,
@@ -359,7 +360,7 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
       ) : null}
       <Suspense fallback={<p className="play-help">關卡載入中…</p>}>
         <KPlayStage
-          mode={island.playMode}
+          mode={island.playMode ?? 'runner'}
           slow={island.slow}
           question={q}
           index={index}
@@ -395,6 +396,9 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
 }
 
 export function GameSession({ boss = false }: { boss?: boolean }) {
+  const { islandId = '' } = useParams()
+  // 圍棋島不出題，改成下棋
+  if (getIsland(islandId)?.kind === 'go') return <GoGame boss={boss} />
   return (
     <CelebrationProvider>
       <GameSessionInner boss={boss} />

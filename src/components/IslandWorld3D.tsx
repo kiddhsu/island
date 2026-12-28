@@ -180,6 +180,28 @@ function ThemeDecor({
       />
     )
   }
+  if (id === 'go') {
+    return (
+      <>
+        <ThreeToneBox
+          args={[0.4, 0.07, 0.4]}
+          position={[0, 0.98, 0]}
+          rotation={[0, Math.PI / 6, 0]}
+          top={top}
+          left={left}
+          right={left}
+        />
+        <mesh position={[-0.07, 1.05, 0.04]}>
+          <cylinderGeometry args={[0.07, 0.07, 0.04, 8]} />
+          <ToneMat color="#3a3f4a" />
+        </mesh>
+        <mesh position={[0.09, 1.05, -0.05]}>
+          <cylinderGeometry args={[0.07, 0.07, 0.04, 8]} />
+          <ToneMat color="#f4f1ea" />
+        </mesh>
+      </>
+    )
+  }
   return (
     <ThreeToneBox
       args={[0.22, 0.22, 0.22]}

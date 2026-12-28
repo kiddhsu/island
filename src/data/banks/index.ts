@@ -20,7 +20,8 @@ import selfcareG2 from './selfcare/g2.json'
 import zhuyinG1 from './zhuyin/g1.json'
 import zhuyinG2 from './zhuyin/g2.json'
 
-const BANKS: Record<IslandId, Record<Grade, Question[]>> = {
+/** 圍棋島不出題，沒有題庫 */
+const BANKS: Partial<Record<IslandId, Record<Grade, Question[]>>> = {
   zhuyin: { 1: zhuyinG1 as Question[], 2: zhuyinG2 as Question[] },
   chars: { 1: charsG1 as Question[], 2: charsG2 as Question[] },
   reading: { 1: readingG1 as Question[], 2: readingG2 as Question[] },
@@ -34,7 +35,7 @@ const BANKS: Record<IslandId, Record<Grade, Question[]>> = {
 }
 
 export function getBank(islandId: IslandId, grade: Grade): Question[] {
-  const bank = BANKS[islandId][grade] ?? []
+  const bank = BANKS[islandId]?.[grade] ?? []
   // 時鐘島只抽時間題（錢幣／形狀已併入加減島題庫）
   if (islandId === 'measure') {
     return bank.filter((q) => q.id.includes('-time-'))

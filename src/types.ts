@@ -11,6 +11,7 @@ export type IslandId =
   | 'health'
   | 'selfcare'
   | 'mood'
+  | 'go'
 
 /** 每座島一種玩法（題庫內容融進操作） */
 export type PlayMode =

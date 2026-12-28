@@ -227,3 +227,30 @@ export function recordBossResult(input: {
   saveProgress(state)
   return { firstWin }
 }
+
+/* ───────── 圍棋島 ───────── */
+
+export type GoStarLevel = 'easy' | 'normal' | 'hard'
+/** 贏了電腦拿幾顆星：簡單 1、普通 2、困難 3 */
+export const GO_LEVEL_STARS: Record<GoStarLevel, number> = { easy: 1, normal: 2, hard: 3 }
+
+/** 跟電腦下完一盤（兩人對下不記）：贏了照難度給星星，下完就算完成一次 */
+export function recordGoResult(input: { level: GoStarLevel | 'boss'; won: boolean }) {
+  const state = loadProgress()
+  const grade = activeGrade()
+  let earned = 0
+  let firstWin = false
+  if (input.level === 'boss') {
+    const key = bossKey('go', grade)
+    firstWin = input.won && !(state.stars[key] > 0)
+    if (input.won) state.stars[key] = 1
+  } else {
+    const key = starKey('go', grade)
+    earned = input.won ? GO_LEVEL_STARS[input.level] : 0
+    state.stars[key] = Math.max(state.stars[key] ?? 0, earned)
+    const ck = clearKey('go', grade)
+    state.clears[ck] = (state.clears[ck] ?? 0) + 1
+  }
+  saveProgress(state)
+  return { earned, firstWin }
+}
