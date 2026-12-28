@@ -225,7 +225,15 @@ export function KPlayStage({
   return (
     <div className="play-wrap">
       <p className="play-prompt" key={question.id}>
-        {promptText}
+        {promptText.includes('\n\n') ? (
+          <>
+            {/* 閱讀題：短文和問題分段，問題用深色粗體，不用整行空行 */}
+            <span className="play-prompt__story">{promptText.split('\n\n')[0]}</span>
+            <span className="play-prompt__ask">{promptText.split('\n\n').slice(1).join('\n')}</span>
+          </>
+        ) : (
+          promptText
+        )}
       </p>
       <div className="play-stage kplay-stage" ref={hostRef}>
         {!ready && <PlayCountdown resetKey="kplay-intro" onReady={onReady} />}

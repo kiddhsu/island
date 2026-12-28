@@ -108,7 +108,7 @@ export const createCatcher: GameFactory = (ctx) => {
       const x = d.x + Math.sin(t * 3 + d.wobble) * 4 - DROP_W / 2
       const op = d.done ? 0.35 : 1
       drawSlab(k, { x, y: d.y - DROP_H / 2, w: DROP_W, h: DROP_H, d: 9, tone, cut: 9, opacity: op })
-      drawLabel(k, d.label, v(x + DROP_W / 2, d.y), { color: pal.paper, opacity: op, width: DROP_W - 8 })
+      drawLabel(k, d.label, v(x + DROP_W / 2, d.y), { color: pal.ink, opacity: op, width: DROP_W - 8 })
     }
     // 石籃：梯形量體，接到時壓扁一下
     const sq = Math.sin(squash * Math.PI) * 6
@@ -134,12 +134,20 @@ export const createCatcher: GameFactory = (ctx) => {
         if (Math.abs(x - basketX) < Math.abs(SLOTS[home]! - basketX)) home = i
       })
       targetX = SLOTS[home]!
-      const slots = SLOTS.filter((_, i) => i !== home).sort(() => Math.random() - 0.5)
+      // 掉落順序避開「相鄰落點接連掉下來」：直式畫布窄，相鄰字卡會疊在一起
+      const free = SLOTS.map((_, i) => i).filter((i) => i !== home)
+      let order = free
+      for (let tries = 0; tries < 40; tries++) {
+        order = [...free].sort(() => Math.random() - 0.5)
+        if (order.every((s, i) => i === 0 || Math.abs(s - order[i - 1]!) > 1)) break
+      }
+      const slots = order.map((i) => SLOTS[i]!)
       drops = targets.map((tg, i) => ({
         ...tg,
         x: slots[i]!,
         y: -DROP_H,
-        vy: (62 + Math.random() * 16) * sp,
+        // 速度幾乎一樣，後面的字卡不會追上前面的
+        vy: (68 + Math.random() * 3) * sp,
         delay: i * 0.75 + Math.random() * 0.3,
         wobble: Math.random() * 6,
         done: false,
