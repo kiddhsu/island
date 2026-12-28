@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { BossMeta } from '../data/bosses'
 
-const FILL = { top: 'var(--soft)', left: 'var(--accent)', right: 'var(--deep)' } as const
+const FILL = {
+  top: 'var(--soft)',
+  left: 'var(--accent)',
+  right: 'var(--deep)',
+  ink: 'var(--mv-ink)',
+  paper: 'var(--mv-paper)',
+} as const
 
 /** 幾何魔王本體（地圖、介紹頁、魔王關共用） */
 export function BossFigure({ boss, size = 64, className = '' }: { boss: BossMeta; size?: number; className?: string }) {
@@ -14,7 +20,15 @@ export function BossFigure({ boss, size = 64, className = '' }: { boss: BossMeta
       aria-hidden
     >
       {boss.body.map(([face, pts], i) => (
-        <polygon key={i} points={pts} fill={FILL[face]} />
+        <polygon
+          key={i}
+          points={pts}
+          fill={FILL[face]}
+          {...(face === 'paper' ? { stroke: 'var(--mv-ink)', strokeOpacity: 0.35, strokeWidth: 1 } : {})}
+        />
+      ))}
+      {boss.lines?.map(([x1, y1, x2, y2], i) => (
+        <line key={`l${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--mv-ink)" strokeOpacity={0.5} strokeWidth={1.2} />
       ))}
       {boss.eyes.map(([x, y], i) => (
         <polygon
