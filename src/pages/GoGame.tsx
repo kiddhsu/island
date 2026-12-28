@@ -85,6 +85,8 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
   const [ghost, setGhost] = useState<number | null>(null)
   const [note, setNote] = useState('')
   const [ending, setEnding] = useState<Ending | null>(null)
+  /** 下完後收起結果卡片，看看最後的盤面 */
+  const [peekBoard, setPeekBoard] = useState(false)
   const [leaveOpen, setLeaveOpen] = useState(false)
   const [muted, setMutedState] = useState(isMuted)
   useEffect(() => onMutedChange(setMutedState), [])
@@ -183,6 +185,7 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
     playSfx('enter', 0.4)
     recordedRef.current = false
     setEnding(null)
+    setPeekBoard(false)
     setGhost(null)
     setNote('')
     setGame(newGame(settings.size))
@@ -255,10 +258,10 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
           </p>
         </div>
         <div className="app-chip-row">
-          <span className={`app-chip go-cap go-cap--b${game.turn === 1 && !game.winner ? ' is-turn' : ''}`}>
+          <span className={`app-chip go-cap go-cap--b${game.turn === 1 && game.winner === null ? ' is-turn' : ''}`}>
             ● {me} {game.caps[1]}/{game.target}
           </span>
-          <span className={`app-chip go-cap go-cap--w${game.turn === 2 && !game.winner ? ' is-turn' : ''}`}>
+          <span className={`app-chip go-cap go-cap--w${game.turn === 2 && game.winner === null ? ' is-turn' : ''}`}>
             ○ {them} {game.caps[2]}/{game.target}
           </span>
           <button
@@ -296,7 +299,7 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
         />
       ) : null}
       <p className="play-prompt go-status" aria-live="polite">
-        {status}
+        {ending ? `這盤結束：${endTitle.replace(/！$/, "")}（吃子 ${me} ${game.caps[1]}：${them} ${game.caps[2]}）` : status}
       </p>
 
       {canPass ? (
@@ -319,7 +322,7 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
       ) : null}
       <div className="go-stage">
         <GoBoard game={game} ghost={ghost} atari={atari} disabled={aiTurn || game.winner !== null} onTap={onTap} />
-        {ending ? (
+        {ending && !peekBoard ? (
           <div className="go-end app-card" role="dialog" aria-label={endTitle}>
             <p className="result-title">{endTitle}</p>
             {boss && ending.winner === 1 ? (
@@ -354,6 +357,16 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
               吃子 {me} {game.caps[1]} ： {them} {game.caps[2]}
             </p>
             <div className="go-end__actions">
+              <button
+                type="button"
+                className="app-btn ghost block"
+                onClick={() => {
+                  playSfx('tap', 0.3)
+                  setPeekBoard(true)
+                }}
+              >
+                看看棋盤
+              </button>
               <button type="button" className="app-btn block" onClick={restart}>
                 {boss ? (ending.winner === 1 ? '再打一次石龍' : '再挑戰石龍') : '再下一盤'}
               </button>
@@ -382,6 +395,23 @@ export function GoGame({ boss: bossMode }: { boss: boolean }) {
           </div>
         ) : null}
       </div>
+      {ending && peekBoard ? (
+        <div className="go-peekbar">
+          <button
+            type="button"
+            className="app-btn soft"
+            onClick={() => {
+              playSfx('tap', 0.3)
+              setPeekBoard(false)
+            }}
+          >
+            看結果
+          </button>
+          <button type="button" className="app-btn" onClick={restart}>
+            {boss ? (ending.winner === 1 ? '再打一次石龍' : '再挑戰石龍') : '再下一盤'}
+          </button>
+        </div>
+      ) : null}
 
       <ConfirmDialog
         open={asking}

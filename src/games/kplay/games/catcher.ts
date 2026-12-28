@@ -119,7 +119,7 @@ export const createCatcher: GameFactory = (ctx) => {
     k.drawPolygon({ pts: [v(bx + BASKET_W / 2, by), v(bx + BASKET_W, by), v(bx + BASKET_W - 14, by + 28), v(bx + BASKET_W / 2, by + 28)], color: tone.right })
     k.drawRect({ pos: v(bx - 4, by - 6), width: BASKET_W + 8, height: 8, color: tone.top })
     if (!drops.length) {
-      k.drawText({ text: '按住畫面左右拖，移動石籃', pos: v(W / 2, 40), anchor: 'center', size: 16, font: FONT, color: pal.muted })
+      k.drawText({ text: '按住畫面左右拖，移動石籃', pos: v(W / 2, 40), anchor: 'center', size: 18, font: FONT, color: pal.muted })
     }
   })
 

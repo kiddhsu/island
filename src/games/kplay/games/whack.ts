@@ -164,7 +164,7 @@ export const createWhack: GameFactory = (ctx) => {
       k.drawRect({ pos: v(40, 36), width: (W - 80) * r, height: 10, color: r < 0.3 ? pal.coral : pal.deep })
     }
     if (!moles.length && !active) {
-      k.drawText({ text: '字冒出來時，點正確的那一個', pos: v(W / 2, 80), anchor: 'center', size: 16, font: FONT, color: pal.muted })
+      k.drawText({ text: '字冒出來時，點正確的那一個', pos: v(W / 2, 80), anchor: 'center', size: 18, font: FONT, color: pal.muted })
     }
   })
 

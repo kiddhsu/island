@@ -23,7 +23,11 @@ export const createSling: GameFactory = (ctx) => {
   const v = k.vec2
 
   const SLING = portrait ? { x: W / 2, y: H - 64 } : { x: 62, y: 300 }
-  const BAL_W = portrait ? 104 : 124
+  /** 橫向：彈弓右邊的空間平均切三格，氣球放在格子中間；格子窄時氣球跟著縮小，不超出舞台也不重疊 */
+  const LAND_LO = 140
+  const LAND_CELL = (W - LAND_LO - 12) / 3
+  const BAL_W = portrait ? 104 : Math.min(124, Math.floor(LAND_CELL - 10))
+  const LAND_XS = [0, 1, 2].map((i) => LAND_LO + LAND_CELL * (i + 0.5))
   /** 直式比較高：氣球上升與石子力道照高度放大，飛到頂的時間跟橫向差不多 */
   const rise = portrait ? (H / 360) * 0.9 : 1
   const power = 5.2 * Math.sqrt(H / 360)
@@ -200,7 +204,7 @@ export const createSling: GameFactory = (ctx) => {
     }
     if (active && !shot && !drag && t < 3) {
       // 提示放在彈弓旁邊：直式在彈弓上方，橫向在彈弓右邊
-      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, SLING.y - 92) : v(SLING.x + 150, SLING.y - 20), anchor: 'center', size: 15, font: FONT, color: pal.muted })
+      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, SLING.y - 92) : v(SLING.x + 150, SLING.y - 20), anchor: 'center', size: 18, font: FONT, color: pal.muted })
     }
   })
 
@@ -209,7 +213,7 @@ export const createSling: GameFactory = (ctx) => {
     setQuestion(q, n) {
       speed = speedFor(n)
       const ts = targetsOf(q, 3)
-      const xs = shuffle(portrait ? [W * 0.2, W * 0.5, W * 0.8] : [W * 0.417, W * 0.658, W * 0.883])
+      const xs = shuffle(portrait ? [W * 0.2, W * 0.5, W * 0.8] : LAND_XS)
       const gap = portrait ? 90 : 60
       balloons = ts.map((tg, i) => ({ ...tg, x: xs[i]!, y: H + 20 + i * gap, state: 'up', t: 0, sway: Math.random() * 6 }))
       shot = null

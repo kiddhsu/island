@@ -3561,6 +3561,19 @@ a {
   margin-top: 10px;
 }
 
+/* 收起結果卡片後，棋盤下方留一排按鈕 */
+.go-peekbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+
+.go-peekbar .app-btn {
+  min-width: 132px;
+}
+
 /* 介紹頁：棋盤大小、對手 */
 .go-pick {
   display: flex;
