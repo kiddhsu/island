@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { IslandWorld3D } from '../components/IslandWorld3D'
+import { useVersionPeek } from '../components/VersionPeek'
 import { useAuthProfile } from '../context/AuthProfileContext'
 import { ISLANDS } from '../data/islands'
 import { getIslandStars, isBossBeaten } from '../lib/progress'
@@ -11,6 +12,7 @@ export function HomeMap() {
   const { ready, activeProfile, user, cloudEnabled } =
     useAuthProfile()
   const [listOpen, setListOpen] = useState(false)
+  const versionPeek = useVersionPeek()
 
   const starsMap = useMemo(() => {
     const m: Record<string, number> = {}
@@ -35,7 +37,10 @@ export function HomeMap() {
       <header className="map-topbar map-topbar--float">
         <div>
           <p className="map-kicker">ISLAND QUEST</p>
-          <h1 className="map-heading">今天想去哪一座？</h1>
+          <h1 className="map-heading" {...versionPeek.bind}>
+            今天想去哪一座？
+          </h1>
+          {versionPeek.peek}
           <p className="map-sub">
             <span className="map-profile-mark" aria-hidden>
               {activeProfile.emoji}

@@ -2,8 +2,26 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+/** 建置時間（台灣時間，例如 12.28 21:05），長按首頁標題會浮出，給大人確認目前是哪一版 */
+const buildParts = Object.fromEntries(
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Taipei',
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+    .formatToParts(new Date())
+    .map((p) => [p.type, p.value]),
+)
+const buildDate = `${buildParts.month}.${buildParts.day} ${buildParts.hour}:${buildParts.minute}`
+
 export default defineConfig({
   base: '/island/',
+  define: {
+    __BUILD_DATE__: JSON.stringify(buildDate),
+  },
   plugins: [
     react(),
     VitePWA({

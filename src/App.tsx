@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProfileProvider, useAuthProfile } from './context/AuthProfileContext'
+import { DeferredReload } from './lib/swUpdate'
 import { GameSession } from './pages/GameSession'
 import { HomeMap } from './pages/HomeMap'
 import { IslandHub } from './pages/IslandHub'
@@ -17,6 +18,7 @@ function Gate({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <AuthProfileProvider>
+      <DeferredReload />
       <Routes>
         <Route path="/profiles" element={<Profiles />} />
         <Route
