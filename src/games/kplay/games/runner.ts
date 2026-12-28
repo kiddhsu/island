@@ -192,7 +192,7 @@ export const createRunner: GameFactory = (ctx) => {
     if (lane === null && waves.some((w) => !w.judged)) {
       k.drawText({ text: '點一條石道，選你的答案', pos: portrait ? v(W / 2, hero - 70) : v(W / 2, H - 18), anchor: 'center', size: 15, font: FONT, color: pal.muted })
     } else if (!waves.length && speed === 0) {
-      k.drawText({ text: portrait ? '點左、中、右的石道換跑道' : '點上、中、下的石道換跑道', pos: v(W / 2, H - 18), anchor: 'center', size: 16, font: FONT, color: pal.muted })
+      k.drawText({ text: '點一條石道，選你的答案', pos: v(W / 2, H - 18), anchor: 'center', size: 16, font: FONT, color: pal.muted })
     }
   })
 

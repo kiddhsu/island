@@ -199,7 +199,13 @@ export function drawLabel(
   center: Vec2,
   o: { size?: number; width?: number; color: Color; opacity?: number },
 ) {
-  const size = o.size ?? (text.length >= 10 ? 17 : text.length >= 5 ? 20 : 26)
+  let size = o.size ?? (text.length >= 10 ? 17 : text.length >= 5 ? 20 : 26)
+  // 有限寬度時，短的字先縮小排成一行，不要折成兩行被切掉；太長的才折行
+  if (o.width) {
+    const units = [...text].reduce((n, ch) => n + (/[\x00-\xff]/.test(ch) ? 0.56 : 1), 0)
+    const fit = Math.floor(o.width / (units * 1.04))
+    if (fit < size && fit >= 14) size = fit
+  }
   k.drawText({
     text,
     pos: center,

@@ -304,14 +304,17 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
           <p className="app-kicker">{island.short}</p>
           <h1 className="app-heading">{island.name}</h1>
           {boss ? <p className="app-sub">魔王關</p> : null}
-          <div className="session-progress" role="img" aria-label={`第 ${index + 1} / ${total} 題`}>
-            {Array.from({ length: total }, (_, i) => (
-              <span
-                key={i}
-                className={`session-progress__seg${i < index ? ' is-done' : i === index ? ' is-now' : ''}`}
-              />
-            ))}
-          </div>
+          {/* 魔王關的目標只有把血條打光，不另外顯示題目進度，免得兩條進度搞混 */}
+          {boss ? null : (
+            <div className="session-progress" role="img" aria-label={`第 ${index + 1} / ${total} 題`}>
+              {Array.from({ length: total }, (_, i) => (
+                <span
+                  key={i}
+                  className={`session-progress__seg${i < index ? ' is-done' : i === index ? ' is-now' : ''}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
         <div className="app-chip-row">
           {streak >= 2 ? (
@@ -368,7 +371,8 @@ function GameSessionInner({ boss: bossMode }: { boss: boolean }) {
           paused={asking}
         />
       </Suspense>
-      <p className="play-help session-help">{island.howToPlay}</p>
+      {/* 其他玩法在舞台裡已經有操作提示，舞台下方不再重複；只有輸送帶沒有，保留說明 */}
+      {(island.playMode ?? 'runner') === 'conveyor' ? <p className="play-help session-help">{island.howToPlay}</p> : null}
       <ConfirmDialog
         open={asking}
         title="要離開這一回合嗎？"

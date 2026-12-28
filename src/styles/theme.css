@@ -1648,7 +1648,7 @@ a {
   font-size: 0.85rem;
 }
 
-.profiles-wrap .field {
+:is(.profiles-wrap, .profile-edit) .field {
   display: grid;
   gap: 8px;
   margin: 12px 0;
@@ -1657,7 +1657,7 @@ a {
   max-width: 100%;
 }
 
-.profiles-wrap .field input {
+:is(.profiles-wrap, .profile-edit) .field input {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -1676,17 +1676,19 @@ a {
   color: var(--ink);
 }
 
-.profiles-wrap .seg {
+:is(.profiles-wrap, .profile-edit) .seg {
   display: flex;
   gap: 8px;
 }
 
-.profiles-wrap .seg button,
-.profiles-wrap .mark-pick {
+:is(.profiles-wrap, .profile-edit) .seg button,
+:is(.profiles-wrap, .profile-edit) .mark-pick {
   min-height: 44px;
   min-width: 64px;
-  border-radius: var(--radius-cut);
-  border: 1px solid color-mix(in srgb, var(--mv-stone) 90%, var(--ink));
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mv-stone) 70%, var(--ink));
   background: color-mix(in srgb, var(--mv-paper) 96%, white);
   cursor: pointer;
   font-weight: 800;
@@ -1694,23 +1696,33 @@ a {
   font-size: 1.15rem;
 }
 
-.profiles-wrap .seg button.is-on,
-.profiles-wrap .mark-pick.is-on,
-.profiles-wrap .swatch.is-on {
-  outline: 3px solid var(--mv-coral);
+/* 選取：深色切角底加白字（不用圓形外框） */
+:is(.profiles-wrap, .profile-edit) .seg button.is-on,
+:is(.profiles-wrap, .profile-edit) .mark-pick.is-on {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--deep) 78%, var(--accent)), var(--deep));
+  box-shadow: none;
+  color: #fff;
 }
 
-.profiles-wrap .swatches {
+/* 色塊選取：切角內留一圈白，再框一圈深色 */
+:is(.profiles-wrap, .profile-edit) .swatch.is-on {
+  box-shadow:
+    inset 0 0 0 3px var(--mv-paper),
+    inset 0 0 0 5px var(--mv-ink);
+}
+
+:is(.profiles-wrap, .profile-edit) .swatches {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   max-width: 100%;
 }
 
-.profiles-wrap .swatch {
+:is(.profiles-wrap, .profile-edit) .swatch {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-cut);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
   border: 0;
   cursor: pointer;
 }
@@ -2539,7 +2551,7 @@ a {
     font-size: 1.05rem;
   }
 
-  .profiles-wrap .swatch {
+  :is(.profiles-wrap, .profile-edit) .swatch {
     width: 44px;
     height: 44px;
   }
@@ -2891,6 +2903,10 @@ a {
 
 .confirm-body {
   padding: 20px 18px 18px;
+  /* 橫拿手機時內容可能比畫面高（例如編輯探險家），讓對話框自己捲動，按鈕才按得到 */
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
   background: linear-gradient(
     145deg,
