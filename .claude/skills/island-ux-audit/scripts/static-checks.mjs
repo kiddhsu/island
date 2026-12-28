@@ -1,0 +1,80 @@
+// 靜態檢查：不用開瀏覽器，在 repo 根目錄執行 node .claude/skills/island-ux-audit/scripts/static-checks.mjs
+// 輸出「待確認」清單：不是每一條都是錯，要人看過再決定
+import fs from 'node:fs'
+import path from 'node:path'
+
+const root = process.cwd()
+const rd = (p) => fs.readFileSync(path.join(root, p), 'utf8')
+const out = []
+const note = (cat, where, msg) => out.push({ cat, where, msg })
+
+/* ── 1. CSS：柔霧幾何規則 ── */
+for (const f of fs.readdirSync(path.join(root, 'src/styles'))) {
+  if (!f.endsWith('.css') || f === 'tokens.css') continue
+  rd('src/styles/' + f).split('\n').forEach((line, i) => {
+    const at = `src/styles/${f}:${i + 1}`
+    if (/^\s*(\/\*|\*)/.test(line)) return
+    const hex = line.match(/#[0-9a-fA-F]{3,8}\b/g)
+    if (hex) note('色票', at, `寫死的色碼 ${hex.join(' ')}（應改用 --mv-* 或島色）`)
+    const r = line.match(/border-radius:\s*([^;]+)/)
+    if (r && /(50%|999|[1-9]\d+px|\d+(\.\d+)?rem)/.test(r[1]) && !/\b0\b/.test(r[1].trim())) {
+      const px = Math.max(...[...r[1].matchAll(/(\d+(?:\.\d+)?)(px|rem|%)/g)].map(([, n, u]) => (u === 'rem' ? n * 16 : u === '%' ? 99 : +n)))
+      if (px >= 12) note('形狀', at, `大圓角 ${r[1].trim()}（柔霧幾何用切角）`)
+    }
+    if (/box-shadow:[^;]*0\s+0\s+\d+px/.test(line) || /filter:[^;]*drop-shadow\(\s*0\s+0\s/.test(line)) note('陰影', at, '疑似 glow（柔霧幾何用短位移陰影）')
+  })
+}
+
+/* ── 2. 用字一致性 ── */
+const islands = rd('src/data/islands.ts')
+const how = [...islands.matchAll(/id: "(\w+)",[\s\S]*?howToPlay: "([^"]+)"/g)].map((m) => [m[1], m[2]])
+const hints = []
+for (const f of fs.readdirSync(path.join(root, 'src/games/kplay/games'))) {
+  const s = rd('src/games/kplay/games/' + f)
+  for (const m of s.matchAll(/text: '([^']{6,})'/g)) if (/點|拖|拉|按|放/.test(m[1])) hints.push([f, m[1]])
+}
+const words = {}
+for (const f of ['src/pages/Result.tsx', 'src/pages/IslandHub.tsx', 'src/pages/GameSession.tsx', 'src/pages/GoGame.tsx', 'src/components/ConfirmDialog.tsx']) {
+  if (!fs.existsSync(path.join(root, f))) continue
+  for (const m of rd(f).matchAll(/>\s*([^<>{}\n]*(?:回|再|離開|繼續|開始)[^<>{}\n]*?)\s*</g)) {
+    const w = m[1].trim()
+    if (w && w.length <= 10) (words[w] ??= new Set()).add(path.basename(f))
+  }
+}
+
+/* ── 3. 題庫長度 ── */
+const bankDir = path.join(root, 'src/data/banks')
+const longQ = []
+const longC = []
+for (const d of fs.readdirSync(bankDir).filter((x) => fs.statSync(path.join(bankDir, x)).isDirectory())) {
+  for (const g of ['g1', 'g2']) {
+    const p = path.join(bankDir, d, g + '.json')
+    if (!fs.existsSync(p)) continue
+    for (const q of JSON.parse(fs.readFileSync(p, 'utf8'))) {
+      const len = [...(q.prompt ?? '').replace(/\n/g, '')].length
+      if (len > 40) longQ.push(`${d}/${g} ${q.id} ${len} 字`)
+      for (const c of [...(q.choices ?? []), ...(q.items ?? [])]) if ([...c].length > 10) longC.push(`${d}/${g} ${q.id}「${c}」${[...c].length} 字`)
+    }
+  }
+}
+
+/* ── 輸出 ── */
+const by = (c) => out.filter((o) => o.cat === c)
+console.log('# 靜態檢查（待確認）\n')
+for (const c of ['色票', '形狀', '陰影']) {
+  console.log(`## ${c}：${by(c).length} 處`)
+  by(c).slice(0, 30).forEach((o) => console.log(`- ${o.where} ${o.msg}`))
+  if (by(c).length > 30) console.log(`- …另 ${by(c).length - 30} 處`)
+  console.log()
+}
+console.log('## 玩法說明（介紹頁） vs 舞台提示：請對照說法是否一致')
+how.forEach(([id, t]) => console.log(`- ${id}：${t}`))
+console.log('舞台提示：')
+hints.forEach(([f, t]) => console.log(`- ${f}：${t}`))
+console.log('\n## 按鈕／動作用字（同一件事是否有不同說法）')
+Object.entries(words).forEach(([w, fs_]) => console.log(`- 「${w}」：${[...fs_].join('、')}`))
+console.log(`\n## 題目超過 40 字：${longQ.length} 題（手機橫拿時題目列會變高）`)
+longQ.forEach((x) => console.log('- ' + x))
+console.log(`\n## 選項超過 10 字：${longC.length} 個（遊戲字卡可能折行）`)
+longC.slice(0, 40).forEach((x) => console.log('- ' + x))
+if (longC.length > 40) console.log(`- …另 ${longC.length - 40} 個`)
