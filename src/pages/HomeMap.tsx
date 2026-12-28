@@ -30,7 +30,7 @@ export function HomeMap() {
 
   return (
     <div className="app-shell map-shell map-shell--bleed">
-      <IslandWorld3D starsMap={starsMap} />
+      <IslandWorld3D starsMap={starsMap} badgeMap={badgeMap} />
 
       <header className="map-topbar map-topbar--float">
         <div>

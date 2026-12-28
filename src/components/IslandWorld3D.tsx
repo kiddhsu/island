@@ -12,6 +12,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { ISLANDS, islandPosition, type IslandMeta } from '../data/islands'
 import { playSfx } from '../lib/sfx'
+import { BOSS_UNLOCK_STARS } from '../lib/progress'
 import { ThreeToneBox } from './ThreeToneMaterial'
 import * as THREE from 'three'
 
@@ -616,7 +617,13 @@ function timeFromLocalClock(date = new Date()): TimeMode {
   return 'night'
 }
 
-export function IslandWorld3D({ starsMap }: { starsMap: Record<string, number> }) {
+export function IslandWorld3D({
+  starsMap,
+  badgeMap = {},
+}: {
+  starsMap: Record<string, number>
+  badgeMap?: Record<string, boolean>
+}) {
   const navigate = useNavigate()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [focusGen, setFocusGen] = useState(0)
@@ -785,7 +792,12 @@ export function IslandWorld3D({ starsMap }: { starsMap: Record<string, number> }
           </div>
           <p className="map-detail-meta">
             {selected.howToPlay}
-            <br />★{starsMap[selected.id] ?? 0}/3
+            <br />★{starsMap[selected.id] ?? 0}/3 ·{' '}
+            {badgeMap[selected.id]
+              ? '破島徽章 ✓'
+              : (starsMap[selected.id] ?? 0) >= BOSS_UNLOCK_STARS
+                ? '魔王出現了！'
+                : `魔王：還差 ${BOSS_UNLOCK_STARS - (starsMap[selected.id] ?? 0)} 顆星`}
           </p>
           <button
             type="button"

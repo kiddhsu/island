@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { useAuthProfile } from '../context/AuthProfileContext'
@@ -36,6 +36,15 @@ export function Profiles() {
   const [color, setColor] = useState<string>(PROFILE_COLORS[0])
   const [emoji, setEmoji] = useState<string>(PROFILE_MARKS[0])
   const [grade, setGrade] = useState<Grade>(1)
+  /** 孩子自己點過顏色／記號後，就不再自動換 */
+  const pickedRef = useRef({ color: false, emoji: false })
+  // 新增表單預設選還沒有人用的顏色和記號，兩張卡片才不會長得一樣
+  useEffect(() => {
+    const usedColors = new Set(profiles.map((p) => p.color))
+    const usedMarks = new Set(profiles.map((p) => p.emoji))
+    if (!pickedRef.current.color) setColor(PROFILE_COLORS.find((c) => !usedColors.has(c)) ?? PROFILE_COLORS[0])
+    if (!pickedRef.current.emoji) setEmoji(PROFILE_MARKS.find((m) => !usedMarks.has(m)) ?? PROFILE_MARKS[0])
+  }, [profiles])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   /** 要確認的動作：刪除探險家、或改年級 */
@@ -170,7 +179,7 @@ export function Profiles() {
                   小{p.grade === 1 ? '一' : '二'} · 徽章 {countBossBadges(p.id, ISLAND_IDS)}／{ISLAND_IDS.length}
                 </small>
               </button>
-              <div className="profile-tools">
+              <div className={`profile-tools${isDefaultProfile(p) ? '' : ' has-delete'}`}>
                 <button
                   type="button"
                   onClick={() => setEdit({ id: p.id, name: p.name, color: p.color, emoji: p.emoji })}
@@ -186,6 +195,7 @@ export function Profiles() {
                 {!isDefaultProfile(p) ? (
                   <button
                     type="button"
+                    className="profile-tools__delete"
                     onClick={() => setAsk({ kind: 'delete', id: p.id, name: p.name, grade: p.grade })}
                   >
                     刪除
@@ -235,7 +245,7 @@ export function Profiles() {
                   type="button"
                   className={`swatch ${color === c ? 'is-on' : ''}`}
                   style={{ background: c }}
-                  onClick={() => setColor(c)}
+                  onClick={() => { pickedRef.current.color = true; setColor(c) }}
                   aria-label={c}
                 />
               ))}
@@ -249,7 +259,7 @@ export function Profiles() {
                   key={mark}
                   type="button"
                   className={`mark-pick ${emoji === mark ? 'is-on' : ''}`}
-                  onClick={() => setEmoji(mark)}
+                  onClick={() => { pickedRef.current.emoji = true; setEmoji(mark) }}
                   aria-label={`記號 ${mark}`}
                 >
                   {mark}

@@ -1630,6 +1630,23 @@ a {
   cursor: pointer;
   font-weight: 700;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 有「刪除」時：編輯、改年級一排，刪除單獨一排靠右，避免誤按 */
+.profiles-wrap .profile-tools.has-delete {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.profiles-wrap .profile-tools .profile-tools__delete {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 34px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--mv-coral);
+  font-size: 0.85rem;
 }
 
 .profiles-wrap .field {
