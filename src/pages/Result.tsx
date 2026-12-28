@@ -82,7 +82,8 @@ function ResultInner() {
             <h1 className="app-heading">{island.name}</h1>
           </div>
         </header>
-        <div className="app-card result-card-fx">
+        <div className={`app-card result-card-fx${wrong.length > 0 ? ' has-review' : ''}`}>
+          <div className="result-summary">
           {boss && bossResult ? (
             <div className={`result-boss${bossResult.won ? ' is-won' : ''}`}>
               <BossFigure boss={boss} size={96} className={bossResult.won ? 'is-down' : ''} />
@@ -129,6 +130,7 @@ function ResultInner() {
           </p>
           </>
           )}
+          </div>
           {wrong.length > 0 ? (
             <section className="result-review" aria-label="這回合錯的題目">
               <h2>這回合錯的題目</h2>

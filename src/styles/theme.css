@@ -3726,3 +3726,70 @@ a {
     font-size: 0.78rem;
   }
 }
+
+/* 結算頁：橫拿手機高度不夠，改成左右兩欄，按鈕一打開就看得到，錯題清單在右邊自己捲 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .result-card-fx.has-review {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "sum review"
+      "act review";
+    grid-template-rows: auto 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .result-card-fx.has-review .result-summary {
+    grid-area: sum;
+  }
+
+  .result-card-fx.has-review .result-review {
+    grid-area: review;
+    margin-top: 0;
+    max-height: calc(100dvh - 130px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .result-card-fx.has-review .result-actions {
+    grid-area: act;
+  }
+
+  /* 橫拿時整頁壓縮：標題一行、星星小一點、三顆按鈕排成一排 */
+  .result-wrap .app-topbar {
+    margin-bottom: 6px;
+  }
+
+  .result-wrap .app-kicker {
+    display: none;
+  }
+
+  .result-wrap .app-heading {
+    font-size: 1.25rem;
+  }
+
+  .result-wrap .app-card {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .result-wrap .result-title {
+    font-size: 1.15rem;
+  }
+
+  .result-wrap .result-stars {
+    font-size: 1.45rem;
+    margin: 2px 0;
+  }
+
+  .result-wrap .result-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 10px !important;
+  }
+
+  .result-wrap .result-actions .app-btn {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+}
