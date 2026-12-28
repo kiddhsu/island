@@ -197,11 +197,10 @@ a {
 }
 
 .app-btn.ghost {
-  background: transparent;
-  box-shadow: none;
+  background: color-mix(in srgb, var(--mv-paper) 55%, transparent);
+  /* 用內陰影畫框線：outline 會被切角的 clip-path 剪斷；淡底色讓斜角也看得出形狀 */
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 22%, transparent);
   color: var(--ink);
-  outline: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  outline-offset: -1px;
 }
 
 .app-btn.block {
@@ -2920,12 +2919,17 @@ a {
   gap: 10px;
 }
 
-.app-btn.confirm-danger {
+/* 確認框：安全的「先不要／繼續玩」是主按鈕，危險的動作用淡色次按鈕 */
+.app-btn.confirm-safe {
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--mv-coral) 72%, white),
-    color-mix(in srgb, var(--mv-coral) 82%, var(--mv-ink))
+    color-mix(in srgb, var(--deep) 78%, var(--accent)),
+    var(--deep)
   );
+}
+
+.app-btn.soft.confirm-danger {
+  color: color-mix(in srgb, var(--mv-coral) 70%, var(--mv-ink));
 }
 
 /* ───────── 答錯時亮出正確答案 ───────── */
@@ -3420,7 +3424,8 @@ a {
   display: block;
   width: 100%;
   height: 100%;
-  max-width: 640px;
+  /* 依舞台的寬、高取較小的一邊（svg 會等比例縮放），平板上棋盤可以放大 */
+  max-width: 920px;
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -3679,5 +3684,16 @@ a {
   .app-shell--session .session-topbar .app-btn.session-mute {
     min-height: 40px;
     min-width: 44px;
+  }
+}
+
+/* 圍棋島頂欄：副標題不折行，手機上字小一點 */
+.go-shell .session-topbar .app-sub {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .go-shell .session-topbar .app-sub {
+    font-size: 0.78rem;
   }
 }

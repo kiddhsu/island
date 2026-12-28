@@ -802,7 +802,7 @@ export function IslandWorld3D({
           <button
             type="button"
             className="app-btn block"
-            style={{ background: selected.accent }}
+            style={{ background: selected.deep }}
             onClick={() => {
               playSfx('enter', 0.45)
               navigate(`/island/${selected.id}`)

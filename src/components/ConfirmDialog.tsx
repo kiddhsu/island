@@ -58,7 +58,7 @@ export function ConfirmDialog({
             <button
               ref={cancelRef}
               type="button"
-              className="app-btn soft block"
+              className="app-btn block confirm-safe"
               onClick={() => {
                 playSfx('tap', 0.3)
                 onCancel()
@@ -68,7 +68,7 @@ export function ConfirmDialog({
             </button>
             <button
               type="button"
-              className={`app-btn block${danger ? ' confirm-danger' : ''}`}
+              className={`app-btn soft block${danger ? ' confirm-danger' : ''}`}
               onClick={() => {
                 playSfx('tap', 0.3)
                 onConfirm()
