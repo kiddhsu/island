@@ -1,6 +1,6 @@
 import type { Vec2 } from 'kaplay'
 import {
-  FONT, drawHero, drawLabel, drawSky, drawSlab, islandTone, speedFor, stoneTone, targetsOf,
+  drawHero, drawHint, drawLabel, drawSky, drawSlab, islandTone, speedFor, stoneTone, targetsOf,
   type GameFactory, type Target,
 } from '../shared'
 
@@ -189,10 +189,9 @@ export const createRunner: GameFactory = (ctx) => {
     const wob = stumble ? Math.sin(t * 60) * 3 : 0
     const heroAt = portrait ? v(heroC + wob, hero + 24) : v(hero + wob, heroC - 2)
     drawHero(k, pal, heroAt, { bob, scale: portrait ? 1.1 : 1 })
-    if (lane === null && waves.some((w) => !w.judged)) {
-      k.drawText({ text: '點一條石道，選你的答案', pos: portrait ? v(W / 2, hero - 70) : v(W / 2, H - 18), anchor: 'center', size: 18, font: FONT, color: pal.muted })
-    } else if (!waves.length && speed === 0) {
-      k.drawText({ text: '點一條石道，選你的答案', pos: v(W / 2, H - 18), anchor: 'center', size: 18, font: FONT, color: pal.muted })
+    // 提示放在舞台最下緣（直式在角色腳下），答案門不會從字上面經過；點過石道就收起來
+    if ((lane === null && waves.some((w) => !w.judged)) || (!waves.length && speed === 0)) {
+      drawHint(k, pal, '點一條石道，選你的答案', v(W / 2, H - 20))
     }
   })
 

@@ -289,7 +289,7 @@ export function Profiles() {
             if (e.key === 'Escape') setEdit(null)
           }}
         >
-          <div className="confirm-card" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+          <div className="confirm-card confirm-card--edit" role="dialog" aria-modal="true" aria-labelledby="edit-title">
             <div className="confirm-body profile-edit">
               <h2 id="edit-title">編輯探險家</h2>
               <label className="field">

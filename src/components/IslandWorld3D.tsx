@@ -524,9 +524,12 @@ function FocusCam({
 /** 把 3D 座標投影到 DOM；只展開近鏡頭／選中標籤，其餘縮成點 */
 function LabelSync({
   labelRefs,
+  stemRefs,
   selectedRef,
 }: {
   labelRefs: RefObject<Record<string, HTMLButtonElement | null>>
+  /** 展開的標籤底下畫一條細線連到島上，遠一點也看得出是哪座島的標籤 */
+  stemRefs: RefObject<Record<string, HTMLSpanElement | null>>
   selectedRef: RefObject<string | null>
 }) {
   const { camera, size, gl } = useThree()
@@ -545,8 +548,9 @@ function LabelSync({
     const refs = labelRefs.current
     if (!refs) return
     const selectedId = selectedRef.current
-    const ranked: { id: string; dist: number; el: HTMLButtonElement; sx: number; sy: number; z: number }[] =
+    const ranked: { id: string; dist: number; el: HTMLButtonElement; sx: number; sy: number; z: number; ax: number; by: number }[] =
       []
+    const stems = stemRefs.current
 
     for (const island of ISLANDS) {
       const el = refs[island.id]
@@ -568,14 +572,21 @@ function LabelSync({
         sy - 48 > reserved.current.bottom
 
       el.style.transform = `translate(-50%, -100%) translate(${sx}px, ${sy}px)`
+      const labelZ = tmp.z
+      // 細線的下端：島頂面中央
+      world.set(x, y + 0.35, z)
+      tmp.copy(world).project(camera)
+      const by = (-tmp.y * 0.5 + 0.5) * size.height
       if (!onScreen) {
+        const stem = stems?.[island.id]
+        if (stem) stem.style.visibility = 'hidden'
         el.style.visibility = 'hidden'
         el.style.zIndex = '0'
         el.classList.add('is-dot')
         el.classList.remove('is-expanded')
         continue
       }
-      ranked.push({ id: island.id, dist, el, sx, sy, z: tmp.z })
+      ranked.push({ id: island.id, dist, el, sx, sy, z: labelZ, ax: sx, by })
     }
 
     ranked.sort((a, b) => a.dist - b.dist)
@@ -602,6 +613,18 @@ function LabelSync({
         row.el.style.transform = `translate(-50%, -100%) translate(${row.sx}px, ${row.sy}px)`
       } else {
         row.el.style.transform = `translate(-50%, -50%) translate(${row.sx}px, ${row.sy}px)`
+      }
+      const stem = stems?.[row.id]
+      if (stem) {
+        const len = row.by - row.sy
+        if (open && len > 4) {
+          stem.style.visibility = 'visible'
+          stem.style.zIndex = String(Number(row.el.style.zIndex) - 1)
+          stem.style.height = `${len}px`
+          stem.style.transform = `translate(${row.ax - 1}px, ${row.sy}px)`
+        } else {
+          stem.style.visibility = 'hidden'
+        }
       }
     }
   })
@@ -631,6 +654,7 @@ export function IslandWorld3D({
   const [time, setTime] = useState<TimeMode>(() => timeFromLocalClock())
   const controlsRef = useRef<ControlsApi | null>(null)
   const labelRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const stemRefs = useRef<Record<string, HTMLSpanElement | null>>({})
   const selectedRef = useRef<string | null>(null)
   selectedRef.current = selectedId
   const selected = ISLANDS.find((i) => i.id === selectedId) ?? null
@@ -717,10 +741,21 @@ export function IslandWorld3D({
           focusGen={focusGen}
         />
         <ViewDriftWatch controlsRef={controlsRef} onDriftChange={setShowReset} />
-        <LabelSync labelRefs={labelRefs} selectedRef={selectedRef} />
+        <LabelSync labelRefs={labelRefs} stemRefs={stemRefs} selectedRef={selectedRef} />
       </Canvas>
 
       <div className="map-label-layer" aria-hidden={false}>
+        {ISLANDS.map((island) => (
+          <span
+            key={`stem-${island.id}`}
+            className="map-pill-stem"
+            ref={(el) => {
+              stemRefs.current[island.id] = el
+            }}
+            style={{ visibility: 'hidden', background: island.accent }}
+            aria-hidden
+          />
+        ))}
         {ISLANDS.map((island) => (
           <button
             key={island.id}

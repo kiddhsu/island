@@ -46,6 +46,8 @@ page.on('console', (m) => {
 page.on('response', (r) => r.status() >= 400 && errors.push(`HTTP ${r.status()}: ${r.url()}`))
 page.on('requestfailed', (r) => {
   const u = r.url()
+  // 換頁時瀏覽器會中斷還沒下載完的字型、圖片，這不是錯
+  if (r.failure()?.errorText === 'net::ERR_ABORTED') return
   // 斷網檢查時，外部網域（字型、Firebase 等）失敗是預期的，只記本站的
   if (!process.env.UX_OFFLINE || u.startsWith(new URL(base).origin)) errors.push(`載入失敗 ${r.failure()?.errorText ?? ''}: ${u}`)
 })

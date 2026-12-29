@@ -21,8 +21,30 @@ for (const f of fs.readdirSync(path.join(root, 'src/styles'))) {
       const px = Math.max(...[...r[1].matchAll(/(\d+(?:\.\d+)?)(px|rem|%)/g)].map(([, n, u]) => (u === 'rem' ? n * 16 : u === '%' ? 99 : +n)))
       if (px >= 12) note('形狀', at, `大圓角 ${r[1].trim()}（柔霧幾何用切角）`)
     }
-    if (/box-shadow:[^;]*0\s+0\s+\d+px/.test(line) || /filter:[^;]*drop-shadow\(\s*0\s+0\s/.test(line)) note('陰影', at, '疑似 glow（柔霧幾何用短位移陰影）')
+    // glow：x、y 都是 0、模糊大於 0（0 0 0 2px 這種是外框線，不算）
+    const sh = line.match(/(?:box-shadow|drop-shadow)[:(]\s*([^;]+)/)
+    if (sh && sh[1].split(/,(?![^(]*\))/).some((one) => {
+      const n = [...one.replace(/\b(inset)\b/, '').matchAll(/(-?\d*\.?\d+)(px|rem)?/g)].map((m) => +m[1])
+      return n.length >= 3 && n[0] === 0 && n[1] === 0 && n[2] > 0
+    })) note('陰影', at, '疑似 glow（柔霧幾何用短位移陰影）')
   })
+}
+
+/* ── 1b. 沒在用的樣式（舊玩法留下的 class） ── */
+const code = []
+const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|html)$/.test(f)) code.push(fs.readFileSync(p, 'utf8')) } }
+walk(path.join(root, 'src')); code.push(rd('index.html'))
+const all = code.join('\n')
+const unused = {}
+for (const f of fs.readdirSync(path.join(root, 'src/styles'))) {
+  if (!f.endsWith('.css')) continue
+  const css = rd('src/styles/' + f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\([^)]*\)/g, '')
+  for (const [, c] of css.matchAll(/\.([a-z][\w-]*)/g)) {
+    const stem = c.split(/--|__/)[0]
+    // 樣板字串組出來的 class（如 fx-gem--${kind}）用前綴判斷
+    if (all.includes(c) || all.includes(stem + '--${') || all.includes(stem + '__${') || all.includes(stem + '-${')) continue
+    ;(unused[f] ??= new Set()).add(c)
+  }
 }
 
 /* ── 2. 用字一致性 ── */
@@ -67,6 +89,10 @@ for (const c of ['色票', '形狀', '陰影']) {
   if (by(c).length > 30) console.log(`- …另 ${by(c).length - 30} 處`)
   console.log()
 }
+const nUnused = Object.values(unused).reduce((n, x) => n + x.size, 0)
+console.log(`## 沒在用的樣式：${nUnused} 個 class（上面標出的色票、形狀問題若都在這裡，刪掉即可）`)
+for (const [f, set] of Object.entries(unused)) console.log(`- ${f}（${set.size}）：${[...set].slice(0, 25).join(' ')}${set.size > 25 ? ' …' : ''}`)
+console.log()
 console.log('## 玩法說明（介紹頁） vs 舞台提示：請對照說法是否一致')
 how.forEach(([id, t]) => console.log(`- ${id}：${t}`))
 console.log('舞台提示：')

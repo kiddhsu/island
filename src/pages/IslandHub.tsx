@@ -82,16 +82,20 @@ export function IslandHub() {
           </Link>
         </header>
 
-        <div className="app-card hub-card-body">
+        <div className={`app-card hub-card-body${isGo ? ' hub-card-body--go' : ''}`}>
           <div className="hub-diamond" aria-hidden />
-          <p className="hub-blurb">{island.blurb}</p>
           {isGo ? (
             <>
-              <p className="app-muted">
-                玩法：吃子圍棋
-                <br />
-                {island.howToPlay}先吃到 {CAPTURE_TARGET} 顆子的人贏，黑棋先下。
-              </p>
+              {/* 橫拿手機時左右兩欄：左邊介紹，右邊選棋盤、對手和開始鈕，一打開就看得到 */}
+              <div className="go-intro__info">
+                <p className="hub-blurb">{island.blurb}</p>
+                <p className="app-muted">
+                  玩法：吃子圍棋
+                  <br />
+                  {island.howToPlay}先吃到 {CAPTURE_TARGET} 顆子的人贏，黑棋先下。
+                </p>
+              </div>
+              <div className="go-intro__pick">
               <div className="go-pick" role="radiogroup" aria-label="棋盤大小">
                 <span className="go-pick__label">棋盤</span>
                 {([9, 13] as const).map((n) => (
@@ -136,9 +140,11 @@ export function IslandHub() {
               >
                 開始下棋
               </button>
+              </div>
             </>
           ) : (
             <>
+              <p className="hub-blurb">{island.blurb}</p>
               <p className="app-muted">
                 玩法：{island.playMode ? MODE_LABEL[island.playMode] : ''}
                 <br />

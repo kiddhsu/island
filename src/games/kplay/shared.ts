@@ -220,6 +220,21 @@ export function drawLabel(
   })
 }
 
+/**
+ * 舞台提示字：底下墊一塊淺色切角石板，畫在所有物件之後
+ * 就算有東西經過，字也不會和物件疊在一起看不清
+ */
+export function drawHint(k: KAPLAYCtx, pal: Palette, text: string, center: Vec2, size = 18) {
+  const w = [...text].length * size + 28
+  const h = size + 16
+  const x = center.x - w / 2
+  const y = center.y - h / 2
+  const cut = 8
+  const v = k.vec2
+  k.drawPolygon({ pts: [v(x + cut, y), v(x + w, y), v(x + w, y + h), v(x, y + h), v(x, y + cut)], color: pal.paper, opacity: 0.9 })
+  k.drawText({ text, pos: center, anchor: 'center', size, font: FONT, color: pal.muted })
+}
+
 /** 主角：切角身體＋方形頭＋小三角帽，用島色 */
 export function drawHero(k: KAPLAYCtx, pal: Palette, at: Vec2, o: { bob?: number; tilt?: number; scale?: number; opacity?: number } = {}) {
   const s = o.scale ?? 1

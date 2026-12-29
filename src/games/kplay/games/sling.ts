@@ -1,5 +1,5 @@
 import {
-  FONT, drawLabel, drawSky, drawSlab, islandTone, shuffle, speedFor, stoneTone, targetsOf,
+  drawHint, drawLabel, drawSky, drawSlab, islandTone, shuffle, speedFor, stoneTone, targetsOf,
   type GameFactory, type Target,
 } from '../shared'
 
@@ -203,8 +203,8 @@ export const createSling: GameFactory = (ctx) => {
       drawLabel(k, b.label, v(x, y + (BAL_H - 34) / 2), { color: pal.ink, width: BAL_W - 12, size: b.label.length > 7 ? 14 : 18, opacity: op })
     }
     if (active && !shot && !drag && t < 3) {
-      // 提示放在彈弓旁邊：直式在彈弓上方，橫向在彈弓右邊
-      k.drawText({ text: '往後拉再放開，或直接點氣球', pos: portrait ? v(W / 2, SLING.y - 92) : v(SLING.x + 150, SLING.y - 20), anchor: 'center', size: 18, font: FONT, color: pal.muted })
+      // 提示放在舞台最上緣：開局 3 秒內氣球還在下半部，不會從字上面飄過
+      drawHint(k, pal, '往後拉再放開，或直接點氣球', v(W / 2, 26))
     }
   })
 

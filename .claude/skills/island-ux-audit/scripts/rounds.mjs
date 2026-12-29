@@ -6,7 +6,11 @@ const PLAN = ['ok', 'wrong', 'miss', 'ok', 'ok', 'ok', 'ok', 'ok']
 
 export default async ({ page, shot, base, record }) => {
   const ids = (process.env.ISLS ?? GAME_IDS.join(',')).split(',')
-  const head = async () => (await txt(page, '.session-topbar')).replace(/\s+/g, ' ')
+  // 換題判斷：頂欄文字（心、連擊）＋題目文字＋進度條的狀態（進度條沒有文字，要看 class）
+  const head = async () =>
+    (await txt(page, '.session-topbar')).replace(/\s+/g, ' ') +
+    '|' + (await txt(page, '.play-prompt')) +
+    '|' + (await page.locator('.session-progress').innerHTML().catch(() => ''))
   const revealOn = () => page.locator('.kplay-reveal').isVisible().catch(() => false)
   await enter(page, base)
   for (const id of ids) {

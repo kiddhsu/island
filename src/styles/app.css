@@ -35,107 +35,10 @@ h2 {
   font-weight: 700;
 }
 
-/* BigButton 已改用 app-btn；此區僅備援 */
-.big-btn {
-  min-height: var(--touch);
-  padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--deep) 22%, transparent);
-  border-radius: var(--radius-cut);
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: var(--mv-shadow);
-  background: var(--accent);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.big-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.big-btn-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-.big-btn-soft {
-  background: color-mix(in srgb, var(--mv-paper) 94%, white);
-  color: var(--deep);
-  border-color: color-mix(in srgb, var(--mv-stone) 90%, var(--deep));
-}
-
-.big-btn-ghost {
-  background: transparent;
-  box-shadow: none;
-  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  color: var(--ink);
-}
-
-.back-link,
-.text-link {
-  display: inline-block;
-  font-weight: 700;
-  text-decoration: none;
-  margin-bottom: 12px;
-}
-
-.map-top,
-.game-top,
-.auth-row {
+.map-top {
   display: flex;
   gap: 12px;
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-}
-
-.map-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.game-top-right,
-.hub-top,
-.profiles-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.game-top-right {
-  margin-left: auto;
-}
-
-.card-block {
-  margin-top: 14px;
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: var(--mv-shadow);
-  border: 1px solid color-mix(in srgb, var(--mv-stone) 80%, white);
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--deep);
-  font-weight: 800;
-}
-
-.hub-meta {
-  color: var(--muted);
-}
-
-.progress-pill {
-  background: color-mix(in srgb, var(--mv-paper) 94%, white);
-  border-radius: var(--radius-cut);
-  border: 1px solid color-mix(in srgb, var(--mv-stone) 80%, white);
-  padding: 8px 14px;
-  font-weight: 800;
 }
