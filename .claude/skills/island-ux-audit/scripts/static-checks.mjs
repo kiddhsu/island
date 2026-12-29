@@ -69,6 +69,7 @@ for (const f of ['src/pages/Result.tsx', 'src/pages/IslandHub.tsx', 'src/pages/G
 const bankDir = path.join(root, 'src/data/banks')
 const longQ = []
 const longC = []
+const bigG1 = []
 for (const d of fs.readdirSync(bankDir).filter((x) => fs.statSync(path.join(bankDir, x)).isDirectory())) {
   for (const g of ['g1', 'g2']) {
     const p = path.join(bankDir, d, g + '.json')
@@ -76,6 +77,12 @@ for (const d of fs.readdirSync(bankDir).filter((x) => fs.statSync(path.join(bank
     for (const q of JSON.parse(fs.readFileSync(p, 'utf8'))) {
       const len = [...(q.prompt ?? '').replace(/\n/g, '')].length
       if (len > 40) longQ.push(`${d}/${g} ${q.id} ${len} 字`)
+      // 小一的數學題：題目或正確答案出現大於 100 的數（錯誤選項故意放的陷阱不算）
+      if (g === 'g1' && d === 'number') {
+        const ans = q.choices?.[q.answerIndex] ?? ''
+        const nums = `${q.prompt ?? ''} ${ans}`.match(/\d+/g) ?? []
+        if (nums.some((n) => Number(n) > 100)) bigG1.push(`${d}/${g} ${q.id}：${q.prompt}（答案 ${ans}）`)
+      }
       for (const c of [...(q.choices ?? []), ...(q.items ?? [])]) if ([...c].length > 10) longC.push(`${d}/${g} ${q.id}「${c}」${[...c].length} 字`)
     }
   }
@@ -105,3 +112,5 @@ longQ.forEach((x) => console.log('- ' + x))
 console.log(`\n## 選項超過 10 字：${longC.length} 個（遊戲字卡可能折行）`)
 longC.slice(0, 40).forEach((x) => console.log('- ' + x))
 if (longC.length > 40) console.log(`- …另 ${longC.length - 40} 個`)
+console.log(`\n## 小一數學題超過 100：${bigG1.length} 題（題目或正確答案；錯誤選項不算）`)
+bigG1.forEach((x) => console.log('- ' + x))
