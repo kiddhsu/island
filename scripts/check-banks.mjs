@@ -66,7 +66,9 @@ function checkClock(q) {
   const min = (Number(m[2]) % 12) * 5
   const label = min === 0 ? `${h} 點整` : `${h} 點 ${min} 分`
   const ans = q.choices?.[q.answerIndex]
-  return ans === label ? [] : [`時針指 ${m[1]}、分針指 ${m[2]} 應該是「${label}」，現在標的是「${ans}」`]
+  // 半點也可以寫「H 點半」（小一課本的說法）
+  if (ans === label || (min === 30 && ans === `${h} 點半`)) return []
+  return [`時針指 ${m[1]}、分針指 ${m[2]} 應該是「${label}」，現在標的是「${ans}」`]
 }
 
 for (const island of readdirSync(root)) {
