@@ -537,6 +537,8 @@ function LabelSync({
   const world = useMemo(() => new THREE.Vector3(), [])
   /** 頂欄（標題、清單、換人）佔掉的高度：標籤要避開，不然會滑到按鈕底下 */
   const reserved = useRef({ bottom: 0, at: -1 })
+  /** 島嶼詳細卡的範圍（相對地圖畫布）：被卡片蓋住的標籤先藏起來，畫面才不會亂 */
+  const card = useRef<{ l: number; r: number; t: number; b: number } | null>(null)
   /** 每座島展開標籤的實際寬高（展開過才量得到），用來判斷會不會跟別的標籤疊在一起 */
   const openSize = useRef<Record<string, { w: number; h: number }>>({})
 
@@ -546,6 +548,14 @@ function LabelSync({
       const bar = document.querySelector('.map-topbar--float')
       const top = gl.domElement.getBoundingClientRect().top
       reserved.current = { bottom: bar ? bar.getBoundingClientRect().bottom - top + 6 : 0, at: now }
+    }
+    // 詳細卡剛打開或關上時要馬上反應，其餘時間每 0.5 秒量一次
+    const panel = document.querySelector('.map-detail')
+    if (!panel) card.current = null
+    else if (!card.current || reserved.current.at === now) {
+      const host = gl.domElement.getBoundingClientRect()
+      const r = panel.getBoundingClientRect()
+      card.current = { l: r.left - host.left, r: r.right - host.left, t: r.top - host.top, b: r.bottom - host.top }
     }
     const refs = labelRefs.current
     if (!refs) return
@@ -617,7 +627,13 @@ function LabelSync({
       if (size.width > half * 2 + margin * 2) {
         row.sx = Math.min(Math.max(row.sx, half + margin), size.width - half - margin)
       }
-      row.el.style.visibility = 'visible'
+      // 標籤（或縮成的編號）被詳細卡蓋住就先藏起來
+      const w = row.el.offsetWidth || (open ? 150 : 44)
+      const h = row.el.offsetHeight || (open ? 52 : 44)
+      const top = open ? row.sy - h : row.sy - h / 2
+      const c = card.current
+      const underCard = !!c && row.sx + w / 2 > c.l && row.sx - w / 2 < c.r && top + h > c.t && top < c.b
+      row.el.style.visibility = underCard ? 'hidden' : 'visible'
       row.el.style.zIndex = String(
         (open ? 40 : 28) + Math.round((1 - row.z) * 12),
       )
@@ -632,7 +648,7 @@ function LabelSync({
       const stem = stems?.[row.id]
       if (stem) {
         const len = row.by - row.sy
-        if (open && len > 4) {
+        if (open && len > 4 && !underCard) {
           stem.style.visibility = 'visible'
           stem.style.zIndex = String(Number(row.el.style.zIndex) - 1)
           stem.style.height = `${len}px`

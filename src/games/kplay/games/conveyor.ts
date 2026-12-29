@@ -197,15 +197,16 @@ export const createConveyor: GameFactory = (ctx) => {
     peek: () => cards.filter((c) => c.state === 'ride' && c.x > -CARD_W / 2 && c.x < W - CARD_W / 2).map((c) => ({ label: c.label, correct: loop ? c.label === need[step] : c.correct, x: c.x + CARD_W / 2, y: BELT_Y - CARD_H / 2 })),
     setQuestion(q, n) {
       // 橫向畫布變寬時，輸送帶跟著加快，卡片走完一趟的時間不變
-      speed = speedFor(n) * (isOrder(q) ? 0.8 : 1) * (portrait ? 0.8 : W / 480)
+      // 排順序題橫向放慢一點；直拿本來就慢，不再額外放慢，免得孩子等太久
+      speed = speedFor(n) * (isOrder(q) && !portrait ? 0.8 : 1) * (portrait ? 0.8 : W / 480)
       step = 0
       if (isOrder(q)) {
         loop = true
         need = q.correctOrder.slice()
         cards = shuffle(q.items).map((label, i) => ({ label, correct: true, x: START_X + i * (CARD_W + GAP), state: 'ride', t: 0, fx: 0, fy: 0 }))
-        // 每一步的時間：卡片繞一圈要多久再多一點，下一張再遠都等得到
         const lap = Math.max(cards.length * (CARD_W + GAP), W + CARD_W) / (52 * speed)
-        total = lap * 1.15 + 4 / speed
+        // 每一步的時間：夠卡片繞一圈，但不作答時最多約 20 秒（卡片繞一圈比較久時，至少給一圈）
+        total = Math.min(lap * 1.15 + 4 / speed, Math.max(20, lap + 1))
         left = total
       } else {
         loop = false

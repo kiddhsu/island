@@ -626,7 +626,7 @@
   {
     "id": "number-1-place-49",
     "engine": "choice",
-    "prompt": "26 元是幾個十元，加 6 個一元？",
+    "prompt": "26 元可以換成幾個十元，再加 6 個一元？",
     "choices": [
       "7",
       "0",

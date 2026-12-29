@@ -67,7 +67,7 @@ export const ISLANDS: IslandMeta[] = [
   {
     id: "number",
     name: "加減島",
-    short: "加減位值",
+    short: "加減與形狀",
     blurb: "用生活情境練加減、認識位值、買東西算錢，也認形狀和長度。",
     howToPlay: "點一條石道（或滑一下），穿過寫著正確答案的門。",
     angle: 308.2,
