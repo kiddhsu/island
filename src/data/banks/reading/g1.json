@@ -9,7 +9,8 @@
       "超市",
       "公園"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "短文說他「背上書包去上學」。"
   },
   {
     "id": "reading-1-2",
@@ -21,7 +22,8 @@
       "小鳥",
       "老鼠"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「貓咪在陽光下睡覺」，老鼠是輕輕走過。"
   },
   {
     "id": "reading-1-3",
@@ -33,7 +35,8 @@
       "下雨",
       "下雪"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "「下雨了」，所以媽媽打開雨傘。"
   },
   {
     "id": "reading-1-4",
@@ -45,7 +48,8 @@
       "不見了",
       "飛走了"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "積木堆很高，「一下子倒下來」。"
   },
   {
     "id": "reading-1-5",
@@ -57,7 +61,8 @@
       "坐下睡覺",
       "大叫"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "老師說「排隊要安靜」。"
   },
   {
     "id": "reading-1-x1",
@@ -69,7 +74,8 @@
       "廚房",
       "車站"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "「阿明在公園放風箏」。"
   },
   {
     "id": "reading-1-x2",
@@ -81,7 +87,8 @@
       "畫畫",
       "掃地"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「妹妹種下一顆豆子」，天天澆水。"
   },
   {
     "id": "reading-1-x3",
@@ -93,7 +100,8 @@
       "跑步搶",
       "不排隊"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「大家排隊上車」。"
   },
   {
     "id": "reading-1-x4",
@@ -105,7 +113,8 @@
       "晚上",
       "放學"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "星星一閃一閃、躺在床上，是晚上。"
   },
   {
     "id": "reading-1-x5",
@@ -117,7 +126,8 @@
       "跑步",
       "丟書"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「圖書館裡要安靜」，所以小美輕輕走路。"
   },
   {
     "id": "reading-1-x6",
@@ -129,7 +139,8 @@
       "沒興趣",
       "忘記"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "颱風天出門很危險，所以全家待在家裡。"
   },
   {
     "id": "reading-1-x7",
@@ -141,7 +152,8 @@
       "丟掉",
       "不說話走掉"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「小朋友說謝謝老師」。"
   },
   {
     "id": "reading-1-x8",
@@ -153,7 +165,8 @@
       "小狗",
       "兔子"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "「小狗把球叼回來給主人」。"
   },
   {
     "id": "reading-1-x9",
@@ -165,7 +178,8 @@
       "看電視",
       "澆花"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "「奶奶包水餃」，香味飄到客廳。"
   },
   {
     "id": "reading-1-x10",
@@ -177,7 +191,8 @@
       "操場門",
       "廁所"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "升旗時「大家面向國旗敬禮」。"
   },
   {
     "id": "reading-1-x11",
@@ -189,7 +204,8 @@
       "睡著了",
       "丟東西"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「小德跌倒擦傷膝蓋」，所以要貼 OK 繃。"
   },
   {
     "id": "reading-1-x12",
@@ -201,7 +217,8 @@
       "下雨",
       "下雪"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「夏天好熱」，樹蔭下比較涼。"
   },
   {
     "id": "reading-1-x13",
@@ -213,7 +230,8 @@
       "老師",
       "鄰居"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「姐姐教弟弟綁鞋帶」，弟弟是在學的人。"
   },
   {
     "id": "reading-1-x14",
@@ -225,7 +243,8 @@
       "超市",
       "醫院"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "有大象、長頸鹿和猴子，是動物園。"
   },
   {
     "id": "reading-1-x15",
@@ -235,9 +254,10 @@
       "上課",
       "下課",
       "睡覺",
-      "午睡"
+      "吃飯"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "短文說「下課鐘響了」，大家準備回家。"
   },
   {
     "id": "reading-1-x16",
@@ -249,7 +269,8 @@
       "開車",
       "買菜"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "「小華幫媽媽擦桌子」。"
   },
   {
     "id": "reading-1-x17",
@@ -261,7 +282,8 @@
       "書包",
       "雨傘"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "月亮「像一個大燈籠掛在天上」。"
   },
   {
     "id": "reading-1-x18",
@@ -273,7 +295,8 @@
       "考試",
       "遲到"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "值日生「負責擦黑板和關門窗」。"
   },
   {
     "id": "reading-1-x19",
@@ -285,7 +308,8 @@
       "樹上",
       "山洞"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「小魚在清澈的河裡游來游去」。"
   },
   {
     "id": "reading-1-x20",
@@ -297,6 +321,7 @@
       "清明",
       "教師節"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "貼春聯是過年的習俗。"
   }
 ]

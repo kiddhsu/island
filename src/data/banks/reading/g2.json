@@ -7,9 +7,10 @@
       "打球",
       "看書",
       "睡覺",
-      "畫畫考試"
+      "畫畫"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "小明「選了一本橋梁書，坐在窗邊慢慢讀」。"
   },
   {
     "id": "reading-2-2",
@@ -21,7 +22,8 @@
       "丟掉球",
       "不去玩"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "他們「決定輪流玩，每人五分鐘」。"
   },
   {
     "id": "reading-2-3",
@@ -33,7 +35,8 @@
       "冬天很冷",
       "晚上很黑"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "新葉、小花和蜜蜂，說的都是春天的校園。"
   },
   {
     "id": "reading-2-fill-我每天___刷牙。-0",
@@ -45,7 +48,8 @@
       "都要",
       "從來不"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "我每天都要刷牙，牙齒才會健康。"
   },
   {
     "id": "reading-2-fill-請___把門關上。-0",
@@ -57,7 +61,8 @@
       "用力踢",
       "用跑的"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "請輕輕把門關上，才不會吵到別人。"
   },
   {
     "id": "reading-2-fill-弟弟比我___。-0",
@@ -69,7 +74,8 @@
       "教室",
       "雨傘"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "弟弟年紀比我小。其他選項是東西，不能拿來比。"
   },
   {
     "id": "reading-2-fill-媽媽做的菜很___。-0",
@@ -81,7 +87,8 @@
       "注音",
       "跑步"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「好吃」是在說菜的味道。"
   },
   {
     "id": "reading-2-fill-我們要___等紅燈。-0",
@@ -93,7 +100,8 @@
       "丟掉",
       "耐心"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "紅燈要停下來，耐心等綠燈。"
   },
   {
     "id": "reading-2-x1",
@@ -105,7 +113,8 @@
       "搬家",
       "下雨"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "他緊張是因為「第一次演奏會」快到了。"
   },
   {
     "id": "reading-2-x2",
@@ -117,19 +126,21 @@
       "背包",
       "口袋"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "推車壞了，「爸爸改用籃子裝」。"
   },
   {
     "id": "reading-2-x3",
     "engine": "choice",
-    "prompt": "社區舉辦淨灘活動，志工撿起塑膠瓶與菸蒂。\n\n問：活動目的比較接近？",
+    "prompt": "社區舉辦淨灘活動，志工撿起塑膠瓶與菸蒂。\n\n問：這個活動要做什麼？",
     "choices": [
       "比賽跑步",
       "清理海灘垃圾",
       "賣飲料",
       "釣魚"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "志工撿塑膠瓶和菸蒂，是在清理海灘垃圾。"
   },
   {
     "id": "reading-2-x4",
@@ -141,7 +152,8 @@
       "唱歌",
       "午睡"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "他們「觀察豆子發芽，記錄每天高度」。"
   },
   {
     "id": "reading-2-x5",
@@ -153,7 +165,8 @@
       "校外教學",
       "補考"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「颱風警報發布後」學校才宣布停課。"
   },
   {
     "id": "reading-2-x6",
@@ -165,7 +178,8 @@
       "藏起來",
       "燒掉"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "小美把舊玩具「捐給社福單位」。"
   },
   {
     "id": "reading-2-x7",
@@ -177,7 +191,8 @@
       "隨便丟地上",
       "大聲討論"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "借書要「在期限內歸還」。"
   },
   {
     "id": "reading-2-x8",
@@ -189,7 +204,8 @@
       "不掃地",
       "關窗戶"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "班會「最後決定自備環保杯」。"
   },
   {
     "id": "reading-2-x9",
@@ -201,7 +217,8 @@
       "廣告",
       "包裝圖案"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "媽媽教他「先看保存期限再購買」。"
   },
   {
     "id": "reading-2-x10",
@@ -213,19 +230,21 @@
       "遊樂場",
       "車站"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "「校外教學到農場」。"
   },
   {
     "id": "reading-2-x11",
     "engine": "choice",
     "prompt": "弟弟發燒了，爸爸帶他看醫生並多休息。\n\n問：弟弟怎麼了？",
     "choices": [
-      "肚餓",
+      "肚子餓",
       "發燒",
       "開心",
       "遲到"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「弟弟發燒了」，所以去看醫生。"
   },
   {
     "id": "reading-2-x12",
@@ -237,7 +256,8 @@
       "恐龍",
       "魔法"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "作文題目是「我的家鄉」。"
   },
   {
     "id": "reading-2-x13",
@@ -245,11 +265,12 @@
     "prompt": "消防演習時，大家依指示用濕毛巾、彎腰低姿前進。\n\n問：這是什麼演習？",
     "choices": [
       "地震",
-      "消防／火災",
+      "火災",
       "運動會",
       "歌唱"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "用濕毛巾、彎腰低姿前進，是火災逃生的方法。"
   },
   {
     "id": "reading-2-x14",
@@ -258,10 +279,11 @@
     "choices": [
       "吵架",
       "投票",
-      "老師獨斷不聽",
+      "老師直接決定",
       "擲筊"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "短文說「最後用投票決定」。"
   },
   {
     "id": "reading-2-x15",
@@ -273,7 +295,8 @@
       "沒興趣",
       "忘了"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "「雲層太厚看不見星星」，所以取消。"
   },
   {
     "id": "reading-2-x16",
@@ -285,7 +308,8 @@
       "收據",
       "菜單"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "「小華用日記寫下」今天的事。"
   },
   {
     "id": "reading-2-x17",
@@ -297,7 +321,8 @@
       "埋起來",
       "拿去玩"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "青菜洗乾淨後「送給社區長者」。"
   },
   {
     "id": "reading-2-x18",
@@ -309,7 +334,8 @@
       "愈大聲愈好",
       "不張嘴"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "合唱「要聽指揮手勢才能整齊」。"
   },
   {
     "id": "reading-2-x19",
@@ -319,9 +345,10 @@
       "自己收起",
       "送失物招領",
       "丟掉",
-      "喊沒人管"
+      "放在原地"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "他「把撿到的錢包送過去」失物招領處。"
   },
   {
     "id": "reading-2-x20",
@@ -333,6 +360,7 @@
       "離開座位亂跑",
       "吃東西"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "公約寫著「說話前先舉手」。"
   }
 ]

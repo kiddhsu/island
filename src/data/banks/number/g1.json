@@ -392,15 +392,15 @@
   {
     "id": "number-1-sub-31",
     "engine": "choice",
-    "prompt": "停車場有 31 輛車，開走 31 輛，還剩幾輛？",
+    "prompt": "停車場有 31 輛車，開走 13 輛，還剩幾輛？",
     "choices": [
-      "10",
-      "-1",
-      "62",
-      "0"
+      "8",
+      "44",
+      "19",
+      "18"
     ],
     "answerIndex": 3,
-    "explain": "列式：31－31＝0"
+    "explain": "列式：31－13＝18"
   },
   {
     "id": "number-1-sub-32",
@@ -587,7 +587,7 @@
   {
     "id": "number-1-place-46",
     "engine": "choice",
-    "prompt": "67 元是幾個十元，加 7 個一元？",
+    "prompt": "67 元可以換成幾個十元，再加 7 個一元？",
     "choices": [
       "2",
       "6",
@@ -600,7 +600,7 @@
   {
     "id": "number-1-place-47",
     "engine": "choice",
-    "prompt": "48 元是幾個十元，加 8 個一元？",
+    "prompt": "48 元可以換成幾個十元，再加 8 個一元？",
     "choices": [
       "4",
       "5",
@@ -613,7 +613,7 @@
   {
     "id": "number-1-place-48",
     "engine": "choice",
-    "prompt": "83 元是幾個十元，加 3 個一元？",
+    "prompt": "83 元可以換成幾個十元，再加 3 個一元？",
     "choices": [
       "1",
       "0",
@@ -639,7 +639,7 @@
   {
     "id": "number-1-place-50",
     "engine": "choice",
-    "prompt": "24 元是幾個十元，加 4 個一元？",
+    "prompt": "24 元可以換成幾個十元，再加 4 個一元？",
     "choices": [
       "9",
       "2",
@@ -652,7 +652,7 @@
   {
     "id": "number-1-place-51",
     "engine": "choice",
-    "prompt": "37 元是幾個十元，加 7 個一元？",
+    "prompt": "37 元可以換成幾個十元，再加 7 個一元？",
     "choices": [
       "4",
       "6",
@@ -665,7 +665,7 @@
   {
     "id": "number-1-place-52",
     "engine": "choice",
-    "prompt": "22 元是幾個十元，加 2 個一元？",
+    "prompt": "22 元可以換成幾個十元，再加 2 個一元？",
     "choices": [
       "5",
       "3",
@@ -678,7 +678,7 @@
   {
     "id": "number-1-place-53",
     "engine": "choice",
-    "prompt": "76 元是幾個十元，加 6 個一元？",
+    "prompt": "76 元可以換成幾個十元，再加 6 個一元？",
     "choices": [
       "3",
       "0",
@@ -704,7 +704,7 @@
   {
     "id": "number-1-place-55",
     "engine": "choice",
-    "prompt": "84 元是幾個十元，加 4 個一元？",
+    "prompt": "84 元可以換成幾個十元，再加 4 個一元？",
     "choices": [
       "8",
       "4",
