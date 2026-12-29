@@ -1663,7 +1663,7 @@ a {
   }
 
   .go-end__actions {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     margin-top: 6px;
   }
 }
@@ -1916,9 +1916,10 @@ a {
   }
 }
 
-/* ───────── 平板橫拿、電腦：介紹頁內容垂直置中，不要全擠在上半部 ───────── */
+/* ───────── 平板橫拿、電腦：介紹頁和選人頁內容垂直置中，不要全擠在上半部 ───────── */
 @media (min-width: 900px) and (min-height: 640px) {
-  .app-shell--hub {
+  .app-shell--hub,
+  .app-shell--center {
     display: flex;
     flex-direction: column;
     justify-content: center;

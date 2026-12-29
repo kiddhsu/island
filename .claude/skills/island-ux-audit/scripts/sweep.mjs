@@ -1,6 +1,6 @@
 // 單一尺寸的畫面巡檢：選人頁、地圖、11 座島介紹頁、10 種作答畫面＋答錯卡、結算頁、魔王關、圍棋
 // 用法：node drive.mjs sweep.mjs <尺寸名>（尺寸由 VW / VH 決定；每種尺寸用全新的 UX_PROFILE）
-import { ISLAND_IDS, GAME_IDS, pathOf, enter, seedStars, peek, tapAt, sampleOverlap, measure, ctaInView, axe } from './lib.mjs'
+import { ISLAND_IDS, GAME_IDS, pathOf, enter, seedStars, peek, tapAt, sampleOverlap, measure, ctaInView, axe, mapLabelOverlap } from './lib.mjs'
 
 const waitFor = async (page, fn, ms) => {
   const t0 = Date.now()
@@ -38,6 +38,7 @@ export default async ({ page, shot, base, record, tools }) => {
   await page.waitForTimeout(2500)
   await shot('map')
   await measure(page, record, '地圖')
+  await mapLabelOverlap(page, record, '地圖')
   await axe(page, record, '地圖', tools)
   await page.getByRole('button', { name: '清單' }).click()
   await page.waitForTimeout(700)

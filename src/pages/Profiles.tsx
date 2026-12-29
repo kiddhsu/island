@@ -99,7 +99,7 @@ export function Profiles() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell app-shell--center">
       <div className="profiles-wrap">
         <header className="app-topbar profiles-topbar">
           <div>

@@ -537,6 +537,8 @@ function LabelSync({
   const world = useMemo(() => new THREE.Vector3(), [])
   /** 頂欄（標題、清單、換人）佔掉的高度：標籤要避開，不然會滑到按鈕底下 */
   const reserved = useRef({ bottom: 0, at: -1 })
+  /** 每座島展開標籤的實際寬高（展開過才量得到），用來判斷會不會跟別的標籤疊在一起 */
+  const openSize = useRef<Record<string, { w: number; h: number }>>({})
 
   useFrame(() => {
     const now = performance.now()
@@ -590,10 +592,22 @@ function LabelSync({
     }
 
     ranked.sort((a, b) => a.dist - b.dist)
-    const expanded = new Set(
-      ranked.slice(0, MAX_EXPANDED_LABELS).map((r) => r.id),
-    )
-    if (selectedId) expanded.add(selectedId)
+    // 由近到遠展開標籤；會蓋到已展開標籤的那座島只顯示編號，選中的島優先
+    const expanded = new Set<string>()
+    const boxes: { l: number; r: number; t: number; b: number }[] = []
+    const gap = 4
+    const order = selectedId ? [...ranked.filter((r) => r.id === selectedId), ...ranked.filter((r) => r.id !== selectedId)] : ranked
+    for (const row of order) {
+      const isSel = row.id === selectedId
+      if (!isSel && expanded.size >= MAX_EXPANDED_LABELS + (selectedId ? 1 : 0)) break
+      const { w, h } = openSize.current[row.id] ?? { w: 150, h: 52 }
+      const cx = size.width > w + 12 ? Math.min(Math.max(row.sx, w / 2 + 6), size.width - w / 2 - 6) : row.sx
+      const box = { l: cx - w / 2, r: cx + w / 2, t: row.sy - h, b: row.sy }
+      const hit = boxes.some((o) => box.l < o.r + gap && box.r > o.l - gap && box.t < o.b + gap && box.b > o.t - gap)
+      if (hit && !isSel) continue
+      expanded.add(row.id)
+      boxes.push(box)
+    }
 
     for (const row of ranked) {
       const open = expanded.has(row.id)
@@ -609,6 +623,7 @@ function LabelSync({
       )
       row.el.classList.toggle('is-dot', !open)
       row.el.classList.toggle('is-expanded', open)
+      if (open && row.el.offsetWidth > 60) openSize.current[row.id] = { w: row.el.offsetWidth, h: row.el.offsetHeight }
       if (open) {
         row.el.style.transform = `translate(-50%, -100%) translate(${row.sx}px, ${row.sy}px)`
       } else {

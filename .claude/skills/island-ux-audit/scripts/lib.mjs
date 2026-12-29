@@ -167,3 +167,30 @@ export async function axe(page, record, where, tools) {
   for (const v of res) record('standard', where, `axe：${v.id} ${v.n} 處`, v.nodes)
   return res
 }
+
+/** 地圖標籤互相蓋住：展開的標籤彼此重疊算錯；展開的標籤蓋住別座島的編號只記資訊 */
+export async function mapLabelOverlap(page, record, where) {
+  const r = await page.evaluate(() => {
+    const vis = (el) => getComputedStyle(el).visibility !== 'hidden'
+    const box = (el) => {
+      const b = el.getBoundingClientRect()
+      return { name: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 8), l: b.left, r: b.right, t: b.top, b: b.bottom }
+    }
+    const open = [...document.querySelectorAll('.map-pill-float.is-expanded')].filter(vis).map(box)
+    const dots = [...document.querySelectorAll('.map-pill-float.is-dot')].filter(vis).map(box)
+    const cross = (a, c) => Math.max(0, Math.min(a.r, c.r) - Math.max(a.l, c.l)) * Math.max(0, Math.min(a.b, c.b) - Math.max(a.t, c.t))
+    const pairs = []
+    for (let i = 0; i < open.length; i++)
+      for (let j = i + 1; j < open.length; j++) if (cross(open[i], open[j]) > 4) pairs.push(`${open[i].name} ↔ ${open[j].name}`)
+    const covered = []
+    for (const d of dots)
+      for (const o of open) {
+        const cx = (d.l + d.r) / 2, cy = (d.t + d.b) / 2
+        if (cx > o.l && cx < o.r && cy > o.t && cy < o.b) covered.push(`${o.name} 蓋住 ${d.name}`)
+      }
+    return { pairs, covered, open: open.length }
+  })
+  if (r.pairs.length) record('error', where, `展開的地圖標籤互相蓋住：${r.pairs.join('、')}`)
+  if (r.covered.length) record('info', where, `展開的標籤蓋住別座島的編號：${r.covered.join('、')}`)
+  return r
+}
