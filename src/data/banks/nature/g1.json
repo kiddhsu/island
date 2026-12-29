@@ -388,24 +388,5 @@
     ],
     "answerIndex": 0,
     "explain": "蝴蝶有六隻腳，身體分成三段，是昆蟲。"
-  },
-  {
-    "id": "nature-1-match-0",
-    "engine": "match",
-    "prompt": "把左邊和右邊配成一組",
-    "pairs": [
-      {
-        "left": "上",
-        "right": "下"
-      },
-      {
-        "left": "大",
-        "right": "小"
-      },
-      {
-        "left": "左",
-        "right": "右"
-      }
-    ]
   }
 ]

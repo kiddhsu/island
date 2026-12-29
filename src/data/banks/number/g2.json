@@ -739,5 +739,109 @@
     ],
     "answerIndex": 0,
     "explain": "48＋35＝83 元"
+  },
+  {
+    "id": "number-2-len-5",
+    "engine": "choice",
+    "prompt": "一支新鉛筆大約多長？",
+    "choices": [
+      "18 公分",
+      "2 公分",
+      "1 公尺",
+      "10 公尺"
+    ],
+    "answerIndex": 0,
+    "explain": "新鉛筆大約跟一個手掌加手指差不多長，大約 18 公分。"
+  },
+  {
+    "id": "number-2-len-10",
+    "engine": "choice",
+    "prompt": "一塊橡皮擦大約多長？",
+    "choices": [
+      "40 公分",
+      "4 公分",
+      "1 公尺",
+      "1 公分"
+    ],
+    "answerIndex": 1,
+    "explain": "橡皮擦很小，大約 4 公分。"
+  },
+  {
+    "id": "number-2-len-15",
+    "engine": "choice",
+    "prompt": "國語課本的長邊大約多長？",
+    "choices": [
+      "3 公分",
+      "2 公尺",
+      "26 公分",
+      "90 公分"
+    ],
+    "answerIndex": 2,
+    "explain": "課本長邊大約 26 公分，比一把 30 公分的尺短一點。"
+  },
+  {
+    "id": "number-2-len-20",
+    "engine": "choice",
+    "prompt": "教室的門大約多高？",
+    "choices": [
+      "20 公分",
+      "50 公分",
+      "10 公尺",
+      "2 公尺"
+    ],
+    "answerIndex": 3,
+    "explain": "門要讓大人走過去，大約 2 公尺高。"
+  },
+  {
+    "id": "number-2-len-25",
+    "engine": "choice",
+    "prompt": "一根手指大約多長？",
+    "choices": [
+      "6 公分",
+      "60 公分",
+      "1 公尺",
+      "1 公分"
+    ],
+    "answerIndex": 0,
+    "explain": "手指比橡皮擦長一點，大約 6 公分。"
+  },
+  {
+    "id": "number-2-len-30",
+    "engine": "choice",
+    "prompt": "一張書桌大約多高？",
+    "choices": [
+      "7 公分",
+      "70 公分",
+      "3 公尺",
+      "10 公分"
+    ],
+    "answerIndex": 1,
+    "explain": "書桌大約到你的肚子，大約 70 公分。"
+  },
+  {
+    "id": "number-2-len-35",
+    "engine": "choice",
+    "prompt": "一把直尺常見的長度是？",
+    "choices": [
+      "3 公分",
+      "3 公尺",
+      "30 公分",
+      "300 公尺"
+    ],
+    "answerIndex": 2,
+    "explain": "學校常用的直尺是 30 公分。"
+  },
+  {
+    "id": "number-2-len-40",
+    "engine": "choice",
+    "prompt": "一個手掌大約多寬？",
+    "choices": [
+      "80 公分",
+      "1 公尺",
+      "1 公分",
+      "8 公分"
+    ],
+    "answerIndex": 3,
+    "explain": "手掌比一把 30 公分的尺短很多，大約 8 公分寬。"
   }
 ]

@@ -30,6 +30,7 @@ test -d node_modules/axe-core || (npm init -y >/dev/null && npm i playwright-cor
 | `VW` `VH` | 視窗大小 |
 | `BASE` | 預設 `http://localhost:5181/island` |
 | `ISLS` | rounds.mjs 要跑的島，逗號分隔 |
+| `UX_GRADE` | rounds.mjs 設 2 就改玩小二題庫（預設小一）。小一、小二題目不同，兩個年級都要各跑一次 |
 | `UX_OFFLINE` | 斷網檢查時設 1，外部網域的載入失敗不算錯 |
 
 ## 1. 靜態檢查（不用開瀏覽器）

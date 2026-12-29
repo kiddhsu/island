@@ -1,5 +1,5 @@
 // 完整回合：每座島照「對、錯、不作答、對…」玩一輪，檢查答錯卡的答案、結算頁的答對數與錯題數
-// 用法：node drive.mjs rounds.mjs <尺寸名>；ISLS 可指定島（逗號分隔），預設 10 座答題島
+// 用法：node drive.mjs rounds.mjs <尺寸名>；ISLS 可指定島（逗號分隔），預設 10 座答題島；UX_GRADE=2 改玩小二題庫
 import { GAME_IDS, pathOf, txt, enter, peek, tapAt } from './lib.mjs'
 
 const PLAN = ['ok', 'wrong', 'miss', 'ok', 'ok', 'ok', 'ok', 'ok']
@@ -14,6 +14,15 @@ export default async ({ page, shot, base, record }) => {
     '|' + (await page.locator('.session-progress').innerHTML({ timeout: 1000 }).catch(() => ''))
   const revealOn = () => page.locator('.kplay-reveal').isVisible().catch(() => false)
   await enter(page, base)
+  if (process.env.UX_GRADE === '2') {
+    // 把這台瀏覽器裡的探險家都切成小二
+    await page.evaluate(() => {
+      const key = 'island-profiles-v1'
+      const store = JSON.parse(localStorage.getItem(key) ?? '{}')
+      for (const p of store.profiles ?? []) p.grade = 2
+      localStorage.setItem(key, JSON.stringify(store))
+    })
+  }
   for (const id of ids) {
     await page.goto(base + '/island/' + id + '/play')
     await page.waitForTimeout(4500)

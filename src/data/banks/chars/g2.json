@@ -2,587 +2,587 @@
   {
     "id": "chars-2-1",
     "engine": "choice",
-    "prompt": "哪一個字「像人張開雙手」？",
+    "prompt": "填一填：我和好朋（　）一起玩。",
     "choices": [
-      "雲",
-      "晚",
-      "大",
-      "足"
+      "友",
+      "有",
+      "又",
+      "右"
     ],
-    "answerIndex": 2,
-    "explain": "「大」像一個人張開雙手雙腳站著。"
+    "answerIndex": 0,
+    "explain": "「朋友」的友，和「有」同音，但「有」是有沒有。"
   },
   {
     "id": "chars-2-2",
     "engine": "choice",
-    "prompt": "哪一個字「中間一豎兩點」？",
+    "prompt": "填一填：（　）天是星期六，不用上學。",
     "choices": [
-      "雨",
-      "目",
-      "小",
-      "下"
+      "朋",
+      "明",
+      "名",
+      "鳴"
     ],
-    "answerIndex": 2,
-    "explain": "「小」中間一豎鉤，左右兩邊各有一點。"
+    "answerIndex": 1,
+    "explain": "今天過去就是「明天」，明有日也有月。"
   },
   {
     "id": "chars-2-3",
     "engine": "choice",
-    "prompt": "填一填：公園裡的人好（　），要排隊溜滑梯。",
+    "prompt": "填一填：請你（　）我一起去。",
     "choices": [
-      "多",
-      "山",
-      "雨",
-      "月"
+      "河",
+      "合",
+      "和",
+      "何"
     ],
-    "answerIndex": 0,
-    "explain": "人很多才需要排隊，所以填「多」。"
+    "answerIndex": 2,
+    "explain": "「和」表示跟誰一起，河是有水的河。"
   },
   {
     "id": "chars-2-4",
     "engine": "choice",
-    "prompt": "填一填：杯子裡的水很（　），快喝完了。",
+    "prompt": "填一填：哥哥每天早上都去（　）步。",
     "choices": [
-      "月",
-      "花",
-      "目",
-      "少"
+      "包",
+      "抱",
+      "泡",
+      "跑"
     ],
     "answerIndex": 3,
-    "explain": "水快喝完了，表示剩下很「少」。"
+    "explain": "跑步要用腳，所以是足字旁的「跑」。"
   },
   {
     "id": "chars-2-5",
     "engine": "choice",
-    "prompt": "填一填：（　）課鐘響了，快回座位坐好。",
+    "prompt": "填一填：我（　）天都會刷牙。",
     "choices": [
-      "上",
-      "魚",
-      "火",
-      "山"
+      "每",
+      "海",
+      "梅",
+      "悔"
     ],
     "answerIndex": 0,
-    "explain": "鐘響了要開始上課，說「上課」。"
+    "explain": "「每天」就是天天，海要加三點水才是大海。"
   },
   {
     "id": "chars-2-6",
     "engine": "choice",
-    "prompt": "填一填：外面（　）雨了，記得帶雨傘。",
+    "prompt": "填一填：天氣好冷，要多（　）一件衣服。",
     "choices": [
-      "手",
-      "木",
-      "下",
-      "目"
+      "船",
+      "穿",
+      "川",
+      "串"
     ],
-    "answerIndex": 2,
-    "explain": "雨從天上落下來，我們說「下雨」。"
+    "answerIndex": 1,
+    "explain": "衣服是用「穿」的，船是在水上開的。"
   },
   {
     "id": "chars-2-7",
     "engine": "choice",
-    "prompt": "填一填：八月十五是（　）秋節，大家吃月餅。",
+    "prompt": "填一填：我們一起（　）歌給媽媽聽。",
     "choices": [
-      "口",
-      "水",
-      "中",
-      "鳥"
+      "長",
+      "常",
+      "唱",
+      "場"
     ],
     "answerIndex": 2,
-    "explain": "農曆八月十五月亮最圓，是「中秋節」。"
+    "explain": "唱歌要用嘴巴，所以是口字旁的「唱」。"
   },
   {
     "id": "chars-2-8",
     "engine": "choice",
-    "prompt": "填一填：右手拿筷子，（　）手扶著碗。",
+    "prompt": "填一填：過馬路要看（　）綠燈。",
     "choices": [
-      "日",
-      "雲",
-      "左",
-      "山"
+      "江",
+      "工",
+      "功",
+      "紅"
     ],
-    "answerIndex": 2,
-    "explain": "右手拿筷子，另一隻扶碗的是「左」手。"
+    "answerIndex": 3,
+    "explain": "紅綠燈的紅是一種顏色，左邊是糸字旁。"
   },
   {
     "id": "chars-2-9",
     "engine": "choice",
-    "prompt": "填一填：左手扶著碗，（　）手拿筷子。",
+    "prompt": "填一填：我把玩具（　）回箱子裡。",
     "choices": [
-      "右",
-      "月",
-      "花",
-      "魚"
+      "放",
+      "方",
+      "房",
+      "防"
     ],
     "answerIndex": 0,
-    "explain": "左手扶碗，另一隻拿筷子的是「右」手。"
+    "explain": "把東西擺好是「放」，房是房間的房。"
   },
   {
     "id": "chars-2-10",
     "engine": "choice",
-    "prompt": "填一填：春天（　）了，花都開了。",
+    "prompt": "填一填：上課要專心（　）老師說話。",
     "choices": [
-      "目",
-      "土",
-      "來",
-      "山"
+      "停",
+      "聽",
+      "亭",
+      "庭"
     ],
-    "answerIndex": 2,
-    "explain": "春天到了，也可以說春天「來」了。"
+    "answerIndex": 1,
+    "explain": "聽要用耳朵，「聽」的左邊就有一個耳。"
   },
   {
     "id": "chars-2-11",
     "engine": "choice",
-    "prompt": "填一填：我們搭車（　）動物園看大象。",
+    "prompt": "選一選：我（　）經寫完功課了。",
     "choices": [
-      "木",
-      "雲",
-      "月",
-      "去"
+      "己",
+      "以",
+      "已",
+      "乙"
     ],
-    "answerIndex": 3,
-    "explain": "從家裡到動物園，要說「去」動物園。"
+    "answerIndex": 2,
+    "explain": "「已經」的已，左上角封住一半；「自己」的己是開口的。"
   },
   {
     "id": "chars-2-12",
     "engine": "choice",
-    "prompt": "填一填：太陽從山後面（　）來了。",
+    "prompt": "選一選：請你（　）說一次，我沒聽清楚。",
     "choices": [
-      "口",
-      "花",
-      "出",
-      "紙"
+      "在",
+      "載",
+      "才",
+      "再"
     ],
-    "answerIndex": 2,
-    "explain": "太陽從山後面升上來，是「出」來了。"
+    "answerIndex": 3,
+    "explain": "又做一次要用「再」，在是說在哪裡。"
   },
   {
     "id": "chars-2-13",
     "engine": "choice",
-    "prompt": "填一填：進去的地方叫「（　）口」。",
+    "prompt": "選一選：媽媽在廚房（　）飯。",
     "choices": [
-      "手",
-      "入",
-      "花",
-      "雨"
+      "做",
+      "作",
+      "坐",
+      "座"
     ],
-    "answerIndex": 1,
-    "explain": "進去的地方叫「入口」，出去的叫「出口」。"
+    "answerIndex": 0,
+    "explain": "動手煮飯是在做事，所以用「做」。"
   },
   {
     "id": "chars-2-14",
     "engine": "choice",
-    "prompt": "填一填：太陽剛出來，見面說「（　）安」。",
+    "prompt": "選一選：妹妹畫（　）很漂亮。",
     "choices": [
-      "手",
-      "早",
-      "魚",
-      "山"
+      "的",
+      "得",
+      "地",
+      "德"
     ],
     "answerIndex": 1,
-    "explain": "早上見面打招呼，要說「早安」。"
+    "explain": "動作後面說做得怎麼樣，要用「得」。"
   },
   {
     "id": "chars-2-15",
     "engine": "choice",
-    "prompt": "填一填：睡覺前跟爸媽說「（　）安」。",
+    "prompt": "選一選：姐姐說（　）想吃蛋糕。",
     "choices": [
-      "口",
-      "木",
-      "雨",
-      "晚"
+      "他",
+      "它",
+      "她",
+      "地"
     ],
-    "answerIndex": 3,
-    "explain": "晚上睡覺前道別，要說「晚安」。"
+    "answerIndex": 2,
+    "explain": "姐姐是女生，所以用女字旁的「她」。"
   },
   {
     "id": "chars-2-16",
     "engine": "choice",
-    "prompt": "填一填：八月八日是（　）親節，送爸爸卡片。",
+    "prompt": "選一選：今天天氣很（　），可以出去玩。",
     "choices": [
-      "山",
-      "花",
-      "父",
-      "目"
+      "睛",
+      "清",
+      "請",
+      "晴"
     ],
-    "answerIndex": 2,
-    "explain": "八月八日是爸爸的節日「父親節」。"
+    "answerIndex": 3,
+    "explain": "天晴看得到太陽，所以是日字旁的「晴」。"
   },
   {
     "id": "chars-2-17",
     "engine": "choice",
-    "prompt": "填一填：五月有（　）親節，送媽媽一朵花。",
+    "prompt": "選一選：中（　）我們在學校吃飯。",
     "choices": [
-      "土",
-      "雨",
-      "山",
-      "母"
+      "午",
+      "牛",
+      "千",
+      "年"
     ],
-    "answerIndex": 3,
-    "explain": "五月第二個星期日是媽媽的節日「母親節」。"
+    "answerIndex": 0,
+    "explain": "「中午」的午中間不出頭，出頭就變成牛。"
   },
   {
     "id": "chars-2-18",
     "engine": "choice",
-    "prompt": "填一填：桌（　）上放著一本書。",
+    "prompt": "選一選：我（　）己會綁鞋帶。",
     "choices": [
-      "雲",
-      "火",
-      "子",
-      "口"
+      "白",
+      "自",
+      "目",
+      "百"
     ],
-    "answerIndex": 2,
-    "explain": "放書、寫字用的家具叫「桌子」。"
+    "answerIndex": 1,
+    "explain": "「自」裡面有兩橫，「白」裡面只有一橫。"
   },
   {
     "id": "chars-2-19",
     "engine": "choice",
-    "prompt": "填一填：妹妹是（　）生。",
+    "prompt": "選一選：一隻（　）鴉在樹上叫。",
     "choices": [
-      "女",
-      "口",
-      "山",
-      "雨"
+      "鳥",
+      "馬",
+      "烏",
+      "島"
     ],
-    "answerIndex": 0,
-    "explain": "妹妹是女孩子，所以是「女」生。"
+    "answerIndex": 2,
+    "explain": "烏鴉全身黑黑的，看不見眼睛，所以烏比鳥少一橫。"
   },
   {
     "id": "chars-2-20",
     "engine": "choice",
-    "prompt": "哪一個字「四筆，像手掌」？",
+    "prompt": "選一選：夏天的（　）陽好熱。",
     "choices": [
-      "溝",
-      "長",
-      "手",
-      "故"
+      "大",
+      "犬",
+      "天",
+      "太"
     ],
-    "answerIndex": 2,
-    "explain": "「手」只有四筆，像張開的手掌和手指。"
+    "answerIndex": 3,
+    "explain": "「太陽」的太，是大字下面多一點。"
   },
   {
     "id": "chars-2-21",
     "engine": "choice",
-    "prompt": "填一填：下課到操場踢（　）球。",
+    "prompt": "量詞：一（　）書",
     "choices": [
-      "雲",
-      "目",
-      "山",
-      "足"
+      "本",
+      "隻",
+      "條",
+      "張"
     ],
-    "answerIndex": 3,
-    "explain": "用腳踢的球叫「足球」，足就是腳。"
+    "answerIndex": 0,
+    "explain": "書是一頁一頁訂在一起的，要說一本。"
   },
   {
     "id": "chars-2-22",
     "engine": "choice",
-    "prompt": "哪一個字「正方形的嘴巴」？",
+    "prompt": "量詞：一（　）魚",
     "choices": [
-      "左",
-      "口",
-      "溝",
-      "步"
+      "張",
+      "條",
+      "頭",
+      "朵"
     ],
     "answerIndex": 1,
-    "explain": "「口」四四方方，像張開的嘴巴。"
+    "explain": "魚的身體長長的，所以說一條魚。"
   },
   {
     "id": "chars-2-23",
     "engine": "choice",
-    "prompt": "填一填：用（　）朵聽聲音。",
+    "prompt": "量詞：一（　）紙",
     "choices": [
-      "火",
-      "雨",
-      "耳",
-      "木"
+      "本",
+      "顆",
+      "張",
+      "枝"
     ],
     "answerIndex": 2,
-    "explain": "「耳」朵長在頭的兩邊，用來聽聲音。"
+    "explain": "紙薄薄平平的，要說一張紙。"
   },
   {
     "id": "chars-2-24",
     "engine": "choice",
-    "prompt": "哪一個字「像眼睛」？",
+    "prompt": "量詞：一（　）樹",
     "choices": [
-      "朋",
-      "動",
-      "目",
-      "鳥"
+      "顆",
+      "根",
+      "枝",
+      "棵"
     ],
-    "answerIndex": 2,
-    "explain": "「目」像一隻直立的眼睛，裡面有眼珠。"
+    "answerIndex": 3,
+    "explain": "樹是木頭長成的，用木字旁的「棵」。"
   },
   {
     "id": "chars-2-25",
     "engine": "choice",
-    "prompt": "哪一個字「像三座山峰」？",
+    "prompt": "量詞：一（　）衣服",
     "choices": [
-      "多",
-      "山",
-      "步",
-      "水"
+      "件",
+      "雙",
+      "條",
+      "本"
     ],
-    "answerIndex": 1,
-    "explain": "「山」的三豎，像三座高高的山峰。"
+    "answerIndex": 0,
+    "explain": "上衣、外套都說「一件」，雙是成對的。"
   },
   {
     "id": "chars-2-26",
     "engine": "choice",
-    "prompt": "哪一個字「中間一豎有水紋」？",
+    "prompt": "量詞：一（　）雨傘",
     "choices": [
-      "師",
-      "早",
-      "水",
-      "筆"
+      "張",
+      "把",
+      "條",
+      "本"
     ],
-    "answerIndex": 2,
-    "explain": "「水」中間像水流，兩邊像濺起的水花。"
+    "answerIndex": 1,
+    "explain": "雨傘有握把可以拿，所以說一把傘。"
   },
   {
     "id": "chars-2-27",
     "engine": "choice",
-    "prompt": "哪一個字「像火焰往上」？",
+    "prompt": "「湖」的部首是哪一個？",
     "choices": [
-      "遊",
-      "山",
-      "少",
-      "火"
+      "月",
+      "古",
+      "氵",
+      "十"
     ],
-    "answerIndex": 3,
-    "explain": "「火」像燒起來的火苗，往上冒。"
+    "answerIndex": 2,
+    "explain": "湖裡裝滿了水，所以部首是三點水。"
   },
   {
     "id": "chars-2-28",
     "engine": "choice",
-    "prompt": "哪一個字「有樹幹與樹枝」？",
+    "prompt": "「媽」的部首是哪一個？",
     "choices": [
-      "女",
-      "溝",
-      "吃",
-      "木"
+      "馬",
+      "人",
+      "口",
+      "女"
     ],
     "answerIndex": 3,
-    "explain": "「木」上面像樹枝，中間是樹幹，下面像樹根。"
+    "explain": "媽媽是女生，部首是「女」，馬表示讀音。"
   },
   {
     "id": "chars-2-29",
     "engine": "choice",
-    "prompt": "填一填：種花要先挖鬆泥（　）。",
+    "prompt": "「想」的部首是哪一個？",
     "choices": [
-      "月",
+      "心",
+      "木",
       "目",
-      "口",
-      "土"
+      "相"
     ],
-    "answerIndex": 3,
-    "explain": "花要種在泥「土」裡，才能長大。"
+    "answerIndex": 0,
+    "explain": "想事情要用心，所以部首在下面的「心」。"
   },
   {
     "id": "chars-2-30",
     "engine": "choice",
-    "prompt": "哪一個字「像圓圓的太陽」？",
+    "prompt": "「打」的部首是哪一個？",
     "choices": [
-      "日",
-      "上",
-      "教",
-      "父"
+      "丁",
+      "扌",
+      "一",
+      "木"
     ],
-    "answerIndex": 0,
-    "explain": "「日」是照著圓圓的太陽畫出來的字。"
+    "answerIndex": 1,
+    "explain": "打要用手，所以部首是提手旁「扌」。"
   },
   {
     "id": "chars-2-31",
     "engine": "choice",
-    "prompt": "哪一個字「像彎彎的月亮」？",
+    "prompt": "「草」的部首是哪一個？",
     "choices": [
-      "朋",
-      "雨",
-      "紙",
-      "月"
+      "早",
+      "日",
+      "艹",
+      "十"
     ],
-    "answerIndex": 3,
-    "explain": "「月」是照著彎彎的月亮畫出來的字。"
+    "answerIndex": 2,
+    "explain": "草是植物，部首是上面的草字頭。"
   },
   {
     "id": "chars-2-32",
     "engine": "choice",
-    "prompt": "填一填：晚上抬頭看，天上有好多（　）星。",
+    "prompt": "「時」的部首是哪一個？",
     "choices": [
-      "手",
-      "口",
-      "月",
-      "星"
+      "寸",
+      "土",
+      "寺",
+      "日"
     ],
     "answerIndex": 3,
-    "explain": "晚上天上一閃一閃的是「星星」。"
+    "explain": "時間跟太陽升起落下有關，部首是日。"
   },
   {
     "id": "chars-2-33",
     "engine": "choice",
-    "prompt": "填一填：颱（　）來了，不要出門。",
+    "prompt": "「話」的部首是哪一個？",
     "choices": [
-      "目",
-      "魚",
-      "風",
-      "口"
+      "言",
+      "口",
+      "舌",
+      "千"
     ],
-    "answerIndex": 2,
-    "explain": "颱風是很強很大的「風」，出門很危險。"
+    "answerIndex": 0,
+    "explain": "說話要用言語，所以部首是「言」。"
   },
   {
     "id": "chars-2-34",
     "engine": "choice",
-    "prompt": "填一填：烏雲來了，快要下（　）了。",
+    "prompt": "「高」的相反是哪一個？",
     "choices": [
-      "雨",
-      "目",
-      "足",
-      "山"
+      "長",
+      "矮",
+      "胖",
+      "短"
     ],
-    "answerIndex": 0,
-    "explain": "烏雲出現，就是快要下「雨」了。"
+    "answerIndex": 1,
+    "explain": "高個子的相反是矮個子，短是長的相反。"
   },
   {
     "id": "chars-2-35",
     "engine": "choice",
-    "prompt": "填一填：藍藍的天上飄著白（　）。",
+    "prompt": "「快」的相反是哪一個？",
     "choices": [
-      "雲",
-      "足",
-      "口",
-      "手"
+      "停",
+      "忙",
+      "慢",
+      "晚"
     ],
-    "answerIndex": 0,
-    "explain": "天上白白一團一團飄著的是「雲」。"
+    "answerIndex": 2,
+    "explain": "走得快的相反是走得慢，停是不動了。"
   },
   {
     "id": "chars-2-36",
     "engine": "choice",
-    "prompt": "填一填：春天到了，公園開滿了（　）。",
+    "prompt": "「冷」的相反是哪一個？",
     "choices": [
-      "口",
-      "花",
-      "足",
-      "月"
+      "冰",
+      "涼",
+      "凍",
+      "熱"
     ],
-    "answerIndex": 1,
-    "explain": "春天花都開了，公園開滿了「花」。"
+    "answerIndex": 3,
+    "explain": "冰、涼、凍都跟冷很像，熱才是相反。"
   },
   {
     "id": "chars-2-37",
     "engine": "choice",
-    "prompt": "填一填：小（　）在樹上唱歌。",
+    "prompt": "「開」的相反是哪一個？",
     "choices": [
-      "鳥",
-      "口",
-      "土",
-      "火"
+      "關",
+      "問",
+      "間",
+      "閃"
     ],
     "answerIndex": 0,
-    "explain": "會在樹上唱歌的是小「鳥」。"
+    "explain": "開門的相反是關門，開和關都有門字框。"
   },
   {
     "id": "chars-2-38",
     "engine": "choice",
-    "prompt": "填一填：小（　）在水裡游來游去。",
+    "prompt": "「哭」的相反是哪一個？",
     "choices": [
-      "火",
-      "土",
-      "山",
-      "魚"
+      "叫",
+      "笑",
+      "喊",
+      "吵"
     ],
-    "answerIndex": 3,
-    "explain": "在水裡游來游去的是小「魚」。"
+    "answerIndex": 1,
+    "explain": "難過會哭，開心會笑，兩個剛好相反。"
   },
   {
     "id": "chars-2-39",
     "engine": "choice",
-    "prompt": "填一填：蝴蝶和螞蟻都是昆（　）。",
+    "prompt": "哪一個詞和「高興」意思最像？",
     "choices": [
-      "口",
-      "蟲",
-      "雨",
-      "木"
+      "生氣",
+      "難過",
+      "快樂",
+      "害怕"
     ],
-    "answerIndex": 1,
-    "explain": "蝴蝶、螞蟻都有六隻腳，是「昆蟲」。"
+    "answerIndex": 2,
+    "explain": "高興和快樂都是心裡很開心的感覺。"
   },
   {
     "id": "chars-2-40",
     "engine": "choice",
-    "prompt": "哪一個字「像有車輪的車子」？",
+    "prompt": "哪一個詞和「美麗」意思最像？",
     "choices": [
-      "車",
-      "音",
-      "樂",
-      "溝"
+      "可愛",
+      "乾淨",
+      "聰明",
+      "漂亮"
     ],
-    "answerIndex": 0,
-    "explain": "「車」中間像車身，上下兩橫像車輪。"
+    "answerIndex": 3,
+    "explain": "美麗和漂亮都是說很好看的樣子。"
   },
   {
     "id": "chars-2-41",
     "engine": "choice",
-    "prompt": "哪一個字「像兩扇門」？",
+    "prompt": "紅紅圓圓的水果，哪一個寫對了？",
     "choices": [
-      "教",
-      "待",
-      "門",
-      "公"
+      "蘋果",
+      "平果",
+      "頻果",
+      "瓶果"
     ],
-    "answerIndex": 2,
-    "explain": "「門」左右各一扇，像兩扇打開的門。"
+    "answerIndex": 0,
+    "explain": "蘋果是植物的果子，所以有草字頭。"
   },
   {
     "id": "chars-2-42",
     "engine": "choice",
-    "prompt": "填一填：打開（　）戶，讓風吹進來。",
+    "prompt": "上課專心聽講，哪一個寫對了？",
     "choices": [
-      "山",
-      "月",
-      "魚",
-      "窗"
+      "忍真",
+      "認真",
+      "認直",
+      "任真"
     ],
-    "answerIndex": 3,
-    "explain": "打開「窗」戶，風才能吹進屋子裡。"
+    "answerIndex": 1,
+    "explain": "認真的「認」有言字旁，「真」不要寫成「直」。"
   },
   {
     "id": "chars-2-43",
     "engine": "choice",
-    "prompt": "填一填：睡前我喜歡看故事（　）。",
+    "prompt": "在水裡划水前進，哪一個寫對了？",
     "choices": [
-      "口",
-      "月",
-      "書",
-      "足"
+      "遊泳",
+      "游永",
+      "游泳",
+      "油泳"
     ],
     "answerIndex": 2,
-    "explain": "故事寫在「書」裡，睡前可以看。"
+    "explain": "在水裡游泳，兩個字都要有三點水。"
   },
   {
     "id": "chars-2-44",
     "engine": "choice",
-    "prompt": "填一填：寫作業要用鉛（　）。",
+    "prompt": "放學後要做什麼？哪一個寫對了？",
     "choices": [
-      "山",
-      "花",
-      "筆",
-      "魚"
+      "回加",
+      "回佳",
+      "會家",
+      "回家"
     ],
-    "answerIndex": 2,
-    "explain": "寫作業用的筆是「鉛筆」。"
+    "answerIndex": 3,
+    "explain": "家是住的房子，所以上面有寶蓋頭。"
   },
   {
     "id": "chars-2-45",
     "engine": "choice",
-    "prompt": "填一填：拿一張白（　）來畫畫。",
+    "prompt": "每年出生的那一天，哪一個寫對了？",
     "choices": [
-      "口",
-      "紙",
-      "足",
-      "魚"
+      "生日",
+      "生曰",
+      "星日",
+      "牲日"
     ],
-    "answerIndex": 1,
-    "explain": "畫畫要畫在白白的「紙」上。"
+    "answerIndex": 0,
+    "explain": "生日的日是太陽，瘦長的；曰比較扁。"
   },
   {
     "id": "chars-2-46",
@@ -648,24 +648,5 @@
     ],
     "answerIndex": 3,
     "explain": "能拿第一名，表示跑得很「快」。"
-  },
-  {
-    "id": "chars-2-match-0",
-    "engine": "match",
-    "prompt": "把左邊和右邊配成一組",
-    "pairs": [
-      {
-        "left": "上",
-        "right": "下"
-      },
-      {
-        "left": "大",
-        "right": "小"
-      },
-      {
-        "left": "左",
-        "right": "右"
-      }
-    ]
   }
 ]

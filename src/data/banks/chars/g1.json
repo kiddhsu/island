@@ -648,24 +648,5 @@
     ],
     "answerIndex": 3,
     "explain": "一天開始是「早」，天黑是「晚」，剛好相反。"
-  },
-  {
-    "id": "chars-1-match-0",
-    "engine": "match",
-    "prompt": "把左邊和右邊配成一組",
-    "pairs": [
-      {
-        "left": "上",
-        "right": "下"
-      },
-      {
-        "left": "大",
-        "right": "小"
-      },
-      {
-        "left": "左",
-        "right": "右"
-      }
-    ]
   }
 ]
