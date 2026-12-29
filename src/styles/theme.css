@@ -165,7 +165,7 @@ a {
     color-mix(in srgb, var(--accent) 55%, white),
     color-mix(in srgb, var(--deep) 55%, var(--accent))
   );
-  color: #fff;
+  color: var(--mv-paper);
   font-weight: 800;
   box-shadow: 4px 5px 0 color-mix(in srgb, var(--mv-ink) 12%, transparent);
   cursor: pointer;
@@ -488,7 +488,7 @@ a {
   display: grid;
   place-items: center;
   font-size: 1.55rem;
-  color: #fff;
+  color: var(--mv-paper);
   box-shadow: var(--mv-shadow);
 }
 
@@ -577,7 +577,7 @@ a {
 :is(.profiles-wrap, .profile-edit) .mark-pick.is-on {
   background: linear-gradient(145deg, color-mix(in srgb, var(--deep) 78%, var(--accent)), var(--deep));
   box-shadow: none;
-  color: #fff;
+  color: var(--mv-paper);
 }
 
 /* 色塊選取：切角內留一圈白，再框一圈深色 */
@@ -743,7 +743,7 @@ a {
   width: 48%;
   background: linear-gradient(
     135deg,
-    #f7f2ea,
+    var(--mv-paper),
     var(--mv-mint) 40%,
     var(--mv-plum)
   );
@@ -1182,7 +1182,7 @@ a {
     color-mix(in srgb, var(--coin) 55%, white),
     color-mix(in srgb, var(--coin) 80%, var(--mv-ink))
   );
-  color: #fff;
+  color: var(--mv-paper);
 }
 
 /* ───────── 作答頁：音效開關 ───────── */
@@ -1913,5 +1913,25 @@ a {
     margin: 0 -18px;
     padding: 8px 18px 12px;
     background: color-mix(in srgb, var(--mv-stone) 75%, var(--soft));
+  }
+}
+
+/* ───────── 平板橫拿、電腦：介紹頁內容垂直置中，不要全擠在上半部 ───────── */
+@media (min-width: 900px) and (min-height: 640px) {
+  .app-shell--hub {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ───────── 直拿圍棋：棋盤貼齊上方，「停一手」和棋盤之間不再空一大段 ───────── */
+@media (orientation: portrait) {
+  .go-stage {
+    align-items: flex-start;
+  }
+  .go-board {
+    height: auto;
+    max-height: 100%;
   }
 }

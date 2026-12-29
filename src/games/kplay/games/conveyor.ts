@@ -25,7 +25,7 @@ export const createConveyor: GameFactory = (ctx) => {
   const CARD_H = portrait ? 84 : 66
   const GAP = portrait ? 24 : 36
   /** 第一張卡的起點：直式一開始就放在輸送帶右半邊，橫向從畫面外滑進來 */
-  const START_X = portrait ? W - CARD_W - 16 : W + 20
+  const START_X = W - CARD_W - (portrait ? 16 : 24)
   const BOX = portrait ? { x: W / 2 - 79, y: BELT_Y + 120, w: 140, h: 56 } : { x: W / 2 - 64, y: 286, w: 128, h: 50 }
   /** 排順序的進度格放在輸送帶上方 */
   const SLOTS_Y = portrait ? Math.max(36, BELT_Y - CARD_H - 84) : 40

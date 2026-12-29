@@ -53,7 +53,8 @@ const how = [...islands.matchAll(/id: "(\w+)",[\s\S]*?howToPlay: "([^"]+)"/g)].m
 const hints = []
 for (const f of fs.readdirSync(path.join(root, 'src/games/kplay/games'))) {
   const s = rd('src/games/kplay/games/' + f)
-  for (const m of s.matchAll(/text: '([^']{6,})'/g)) if (/點|拖|拉|按|放/.test(m[1])) hints.push([f, m[1]])
+  // drawText 的 text 欄位，以及 drawHint(k, pal, '提示') 的第三個參數
+  for (const m of s.matchAll(/(?:text: |drawHint\([^,]+,[^,]+, )'([^']{6,})'/g)) if (/點|拖|拉|按|放/.test(m[1])) hints.push([f, m[1]])
 }
 const words = {}
 for (const f of ['src/pages/Result.tsx', 'src/pages/IslandHub.tsx', 'src/pages/GameSession.tsx', 'src/pages/GoGame.tsx', 'src/components/ConfirmDialog.tsx']) {

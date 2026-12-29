@@ -54,7 +54,7 @@ export function IslandHub() {
 
   return (
     <div
-      className="app-shell"
+      className="app-shell app-shell--hub"
       style={{
         ['--accent' as string]: island.accent,
         ['--soft' as string]: island.soft,

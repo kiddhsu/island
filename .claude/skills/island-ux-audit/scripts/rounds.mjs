@@ -10,7 +10,8 @@ export default async ({ page, shot, base, record }) => {
   const head = async () =>
     (await txt(page, '.session-topbar')).replace(/\s+/g, ' ') +
     '|' + (await txt(page, '.play-prompt')) +
-    '|' + (await page.locator('.session-progress').innerHTML().catch(() => ''))
+    // 一定要給逾時：換到結算頁後沒有進度條，預設會白等 30 秒
+    '|' + (await page.locator('.session-progress').innerHTML({ timeout: 1000 }).catch(() => ''))
   const revealOn = () => page.locator('.kplay-reveal').isVisible().catch(() => false)
   await enter(page, base)
   for (const id of ids) {
@@ -31,7 +32,8 @@ export default async ({ page, shot, base, record }) => {
           if (t) await tapAt(page, t.x, t.y)
         }
         await page.waitForTimeout(200)
-        if ((await head()) !== before || pathOf(page).endsWith('/result')) break
+        // 先看是不是已經換到結算頁，再讀頂欄（結算頁沒有頂欄，讀了會白等逾時）
+        if (pathOf(page).endsWith('/result') || (await head()) !== before) break
       }
       const secs = ((Date.now() - t0) / 1000).toFixed(0)
       if (want === 'ok') {
