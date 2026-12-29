@@ -30,7 +30,7 @@
     "engine": "scenario",
     "prompt": "吃完點心，餐具水壺要？",
     "choices": [
-      "送給陌生人",
+      "放著等別人收",
       "丟在沙發",
       "清洗乾淨",
       "不洗放回書包"
@@ -75,7 +75,7 @@
       "把桌子掀翻"
     ],
     "answerIndex": 2,
-    "explain": "用合適方法解決問題。"
+    "explain": "著急也找不到，冷靜下來才看得清楚。"
   },
   {
     "id": "selfcare-2-x1",
@@ -84,7 +84,7 @@
     "choices": [
       "不理會",
       "記在聯絡簿上",
-      "靠同學提醒每次",
+      "每次靠同學提醒",
       "請假不去"
     ],
     "answerIndex": 1,
@@ -101,7 +101,7 @@
       "借同學的不還"
     ],
     "answerIndex": 1,
-    "explain": "清潔再使用。"
+    "explain": "發霉有細菌，喝了會肚子痛，要洗淨晾乾。"
   },
   {
     "id": "selfcare-2-x3",
@@ -127,7 +127,7 @@
       "關燈繼續看"
     ],
     "answerIndex": 1,
-    "explain": "保護視力。"
+    "explain": "眼睛一直看近的會累，看看遠方讓眼睛休息。"
   },
   {
     "id": "selfcare-2-x5",
@@ -140,7 +140,7 @@
       "借別人的不還"
     ],
     "answerIndex": 1,
-    "explain": "衣物整理。"
+    "explain": "衣服摺好放回原位，下次要穿馬上找得到。"
   },
   {
     "id": "selfcare-2-x6",
@@ -153,12 +153,12 @@
       "丟進水溝"
     ],
     "answerIndex": 1,
-    "explain": "金錢收納。"
+    "explain": "零錢收好才不會弄丟，要用的時候也好找。"
   },
   {
     "id": "selfcare-2-x7",
     "engine": "scenario",
-    "prompt": "長期忘記帶用具，可以？",
+    "prompt": "常常忘記帶東西，可以？",
     "choices": [
       "怪爸媽",
       "前一晚自己檢查",
@@ -179,7 +179,7 @@
       "藏抽屜"
     ],
     "answerIndex": 1,
-    "explain": "垃圾分類。"
+    "explain": "分開丟，廚餘和回收物才能再利用。"
   },
   {
     "id": "selfcare-2-x9",
@@ -197,7 +197,7 @@
   {
     "id": "selfcare-2-x10",
     "engine": "scenario",
-    "prompt": "房間燈光很暗寫字，應該？",
+    "prompt": "房間很暗還在寫字，應該？",
     "choices": [
       "繼續寫",
       "打開足夠燈光",
@@ -205,7 +205,7 @@
       "閉眼寫"
     ],
     "answerIndex": 1,
-    "explain": "光線充足。"
+    "explain": "光線太暗眼睛容易累，視力會變差。"
   },
   {
     "id": "selfcare-2-x11",
@@ -218,7 +218,7 @@
       "叫家長衝去買遲到"
     ],
     "answerIndex": 1,
-    "explain": "事前準備。"
+    "explain": "前一晚準備好，上課才不會手忙腳亂。"
   },
   {
     "id": "selfcare-2-x12",
@@ -231,12 +231,12 @@
       "丟教室角落"
     ],
     "answerIndex": 1,
-    "explain": "換乾鞋。"
+    "explain": "穿濕鞋腳會冷又容易臭，鞋子也要晾乾。"
   },
   {
     "id": "selfcare-2-x13",
     "engine": "scenario",
-    "prompt": "時間管理：作業與玩樂，可以？",
+    "prompt": "作業和玩樂要怎麼安排？",
     "choices": [
       "先玩到很晚再趕",
       "先完成該做的再休息玩",
@@ -244,17 +244,17 @@
       "抄同學交差"
     ],
     "answerIndex": 1,
-    "explain": "先盡責再休息。"
+    "explain": "先把作業寫完，玩的時候才能安心。"
   },
   {
     "id": "selfcare-2-x14",
     "engine": "scenario",
-    "prompt": "個人衛生用品用完，應該？",
+    "prompt": "牙膏用完了，應該？",
     "choices": [
-      "不管",
+      "不管它",
       "告訴家人要補買",
-      "用同學的不說",
-      "用衛生紙替代亂丟"
+      "不刷牙就睡覺",
+      "把空管丟地上"
     ],
     "answerIndex": 1,
     "explain": "可以寫進購物清單，請家人幫忙補。"
