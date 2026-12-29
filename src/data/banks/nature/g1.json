@@ -127,43 +127,46 @@
       "不用呼吸"
     ],
     "answerIndex": 1,
-    "explain": "魚用鰓在水裡呼吸。"
+    "explain": "魚的鰓能吸取水裡的氧氣，所以能在水裡呼吸。"
   },
   {
     "id": "nature-1-x1",
     "engine": "choice",
-    "prompt": "影子在中午時通常會？",
+    "prompt": "在太陽下，中午的影子通常？",
     "choices": [
-      "變很長",
+      "變得很長",
       "比較短",
-      "消失永遠",
+      "變成兩個",
       "變成彩色"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "中午太陽高高在頭頂，影子就變短了。"
   },
   {
     "id": "nature-1-x2",
     "engine": "choice",
-    "prompt": "下雨後常看到什麼掛在天上？",
+    "prompt": "雨停後出太陽，天上可能出現？",
     "choices": [
       "彩虹",
-      "雪人",
-      "月亮吃掉太陽",
-      "沙漠"
+      "雪花",
+      "星星",
+      "沙塵"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "陽光照到空氣裡的小水滴，就會出現彩虹。"
   },
   {
     "id": "nature-1-x3",
     "engine": "choice",
     "prompt": "螞蟻搬家常常表示？",
     "choices": [
-      "要過年",
-      "可能快下雨或環境變化",
+      "要過年了",
+      "可能快下雨了",
       "地震立刻來",
-      "放假"
+      "要放假了"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "下雨前空氣變潮濕，螞蟻常會搬到高處。"
   },
   {
     "id": "nature-1-x4",
@@ -171,11 +174,12 @@
     "prompt": "植物主要靠什麼製造養分？",
     "choices": [
       "睡覺",
-      "陽光與水、空氣",
+      "陽光、水和空氣",
       "看電視",
       "石頭"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "葉子用陽光、水和空氣，做出植物需要的養分。"
   },
   {
     "id": "nature-1-x5",
@@ -187,19 +191,21 @@
       "只在白天發光",
       "只在水裡發光"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "月亮自己不會發光，是太陽光照在它身上。"
   },
   {
     "id": "nature-1-x6",
     "engine": "choice",
-    "prompt": "哪一種動物比較可能會飛？",
+    "prompt": "哪一種動物會飛？",
     "choices": [
       "蚯蚓",
       "麻雀",
       "烏龜",
       "金魚"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "麻雀是鳥，有翅膀可以飛。"
   },
   {
     "id": "nature-1-x7",
@@ -207,47 +213,51 @@
     "prompt": "沙子、石頭、土壤屬於？",
     "choices": [
       "生物",
-      "非生物／環境物質",
-      "人造飲料",
-      "星星"
+      "非生物",
+      "植物",
+      "動物"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "沙子、石頭不會長大，也不用吃東西，是非生物。"
   },
   {
     "id": "nature-1-x8",
     "engine": "choice",
     "prompt": "白天為什麼比較亮？",
     "choices": [
-      "有太陽",
-      "有螢火蟲照全地球",
+      "有太陽照著",
+      "螢火蟲很多",
       "月亮特別亮",
-      "電燈開在太空"
+      "路燈都打開"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "白天太陽出來照亮大地，所以比較亮。"
   },
   {
     "id": "nature-1-x9",
     "engine": "choice",
-    "prompt": "蝌蚪長大後常變成？",
+    "prompt": "蝌蚪長大後會變成？",
     "choices": [
       "蝴蝶",
       "青蛙",
       "小雞",
       "小狗"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "蝌蚪長出腳、尾巴變短，就變成青蛙了。"
   },
   {
     "id": "nature-1-x10",
     "engine": "choice",
     "prompt": "哪裡比較容易找到螃蟹？",
     "choices": [
-      "樹上",
-      "海邊或水邊",
-      "雲上",
-      "書包裡"
+      "沙漠裡",
+      "海邊或溪邊",
+      "雪山頂",
+      "天空中"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "螃蟹離不開水，常住在海邊或溪邊。"
   },
   {
     "id": "nature-1-x11",
@@ -259,7 +269,8 @@
       "沾顏料",
       "反光貼紙"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "葉子裡有綠色的葉綠素，看起來就是綠的。"
   },
   {
     "id": "nature-1-x12",
@@ -268,82 +279,89 @@
     "choices": [
       "樹葉變色掉落",
       "桌子變高",
-      "書包變色魔法",
-      "鉛筆自己寫字"
+      "下課鐘響",
+      "鉛筆變短"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "天氣變涼時，有些樹的葉子會變色掉落。"
   },
   {
     "id": "nature-1-x13",
     "engine": "choice",
     "prompt": "蜜蜂在花叢做什麼？",
     "choices": [
-      "睡覺打架",
-      "採蜜傳粉",
-      "釣魚",
-      "開車"
+      "在花上睡覺",
+      "採蜜和傳粉",
+      "吐絲結網",
+      "蓋鳥巢"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "蜜蜂採花蜜時，也幫花把花粉帶來帶去。"
   },
   {
     "id": "nature-1-x14",
     "engine": "choice",
     "prompt": "冰塊放在桌上久了會？",
     "choices": [
-      "變石頭",
+      "變成石頭",
       "融化成水",
-      "變蒸汽瞬間消失成糖",
-      "變沙子"
+      "變得更硬",
+      "變成沙子"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "冰遇到溫暖的空氣，就會融化成水。"
   },
   {
     "id": "nature-1-x15",
     "engine": "choice",
-    "prompt": "哪一個比較像「回收」？",
+    "prompt": "哪一個是做好資源回收？",
     "choices": [
       "全丟同一袋",
       "瓶子紙類分開",
       "丟進水溝",
-      "埋校園花圃玩"
+      "埋進花圃裡"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "把瓶子、紙類分開，才能再拿來利用。"
   },
   {
     "id": "nature-1-x16",
     "engine": "choice",
-    "prompt": "晚上看到最多的通常是？",
+    "prompt": "晚上抬頭看天空，常看到？",
     "choices": [
       "太陽",
       "月亮或星星",
-      "彩虹整晚",
-      "中午的影子遊戲"
+      "彩虹",
+      "藍天白雲"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "太陽下山後，天上常看到月亮和星星。"
   },
   {
     "id": "nature-1-x17",
     "engine": "choice",
     "prompt": "風車轉動主要靠？",
     "choices": [
-      "電力魔法",
+      "雨水",
       "風力",
       "地下水",
-      "腳踢"
+      "沙子"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "風吹動扇葉，風車就轉起來了。"
   },
   {
     "id": "nature-1-x18",
     "engine": "choice",
-    "prompt": "哪一種做法較保護自然？",
+    "prompt": "哪一種做法能保護自然？",
     "choices": [
       "亂丟垃圾",
       "把垃圾丟進垃圾桶",
       "折樹枝玩",
       "抓稀有動物回家"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "垃圾丟進垃圾桶，環境才會乾淨。"
   },
   {
     "id": "nature-1-x19",
@@ -351,11 +369,12 @@
     "prompt": "種子發芽通常需要？",
     "choices": [
       "遊戲機",
-      "適當的水與溫度",
-      "放進冰箱永遠",
-      "塗成金色"
+      "水和適合的溫度",
+      "一直放冰箱",
+      "塗上顏料"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "種子要有水、溫度剛好，才會發芽。"
   },
   {
     "id": "nature-1-x20",
@@ -367,7 +386,8 @@
       "章魚",
       "鯨魚"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "蝴蝶有六隻腳，身體分成三段，是昆蟲。"
   },
   {
     "id": "nature-1-match-0",

@@ -127,31 +127,33 @@
       "不用呼吸"
     ],
     "answerIndex": 1,
-    "explain": "魚用鰓在水裡呼吸。"
+    "explain": "魚的鰓能吸取水裡的氧氣，所以能在水裡呼吸。"
   },
   {
     "id": "nature-2-x1",
     "engine": "choice",
-    "prompt": "水在加熱到沸騰會變成？",
+    "prompt": "水加熱到沸騰，會變成？",
     "choices": [
       "冰塊",
       "水蒸氣",
       "沙子",
       "油"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "水煮滾時，會變成水蒸氣跑到空氣中。"
   },
   {
     "id": "nature-2-x2",
     "engine": "choice",
-    "prompt": "晝夜長短隨季節改變，主要因為？",
+    "prompt": "夏天和冬天比，哪一季白天比較長？",
     "choices": [
-      "地球轉動的方式",
-      "電燈公司決定",
-      "月亮心情",
-      "颱風"
+      "夏天",
+      "冬天",
+      "一樣長",
+      "每天都不一定"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "夏天太陽比較早出來、比較晚下山，白天比較長。"
   },
   {
     "id": "nature-2-x3",
@@ -163,31 +165,34 @@
       "橡皮擦",
       "紙片"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "磁鐵會吸住鐵做的東西，不會吸塑膠和紙。"
   },
   {
     "id": "nature-2-x4",
     "engine": "choice",
-    "prompt": "食物鏈中，草是？",
+    "prompt": "草會自己做養分，在食物鏈裡是？",
     "choices": [
       "生產者",
-      "分解者汽車",
-      "消費者大樓",
-      "非生物椅子"
+      "消費者",
+      "分解者",
+      "非生物"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "草能用陽光自己做養分，所以是生產者。"
   },
   {
     "id": "nature-2-x5",
     "engine": "choice",
     "prompt": "潮汐漲退主要和什麼有關？",
     "choices": [
-      "月亮引力等作用",
-      "學校鐘聲",
-      "公車班次",
-      "電視節目"
+      "月亮的引力",
+      "下大雨",
+      "魚群游泳",
+      "船開過去"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "月亮會吸引海水，海水就會漲潮、退潮。"
   },
   {
     "id": "nature-2-x6",
@@ -196,22 +201,24 @@
     "choices": [
       "分解落葉",
       "製造塑膠",
-      "發電給城市",
-      "教書"
+      "發電",
+      "讓土變硬"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "小生物把落葉分解，變成土裡的養分。"
   },
   {
     "id": "nature-2-x7",
     "engine": "choice",
-    "prompt": "為何要關緊水龍頭？",
+    "prompt": "為什麼要關緊水龍頭？",
     "choices": [
       "節省水資源",
-      "讓水壓消失全世界",
-      "罰抄",
-      "沒差"
+      "讓水變乾淨",
+      "讓水管變長",
+      "讓水變甜"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "水很珍貴，關緊水龍頭才不會浪費。"
   },
   {
     "id": "nature-2-x8",
@@ -219,23 +226,25 @@
     "prompt": "颱風常帶來？",
     "choices": [
       "強風豪雨",
-      "沙漠乾燥",
-      "極光",
-      "火山保證"
+      "下大雪",
+      "乾燥少雨",
+      "極光"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "颱風多在夏天、秋天來，會帶來強風大雨。"
   },
   {
     "id": "nature-2-x9",
     "engine": "choice",
     "prompt": "溫室裡種蔬菜，主要是為了？",
     "choices": [
-      "控制溫濕度利於生長",
-      "躲貓貓",
-      "養恐龍",
-      "開演唱會"
+      "讓菜長得好",
+      "讓人躲雨",
+      "養小動物",
+      "堆放雜物"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "溫室能擋風雨、保持溫暖，蔬菜比較好長大。"
   },
   {
     "id": "nature-2-x10",
@@ -244,22 +253,24 @@
     "choices": [
       "光源位置改變",
       "影子自己走路",
-      "地面傾斜魔術",
-      "鞋子顏色"
+      "鞋子換顏色",
+      "影子會累"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "太陽或燈的位置變了，影子方向也跟著變。"
   },
   {
     "id": "nature-2-x11",
     "engine": "choice",
-    "prompt": "哪一個是可再生能源例子？",
+    "prompt": "哪一種能源用不完？",
     "choices": [
       "太陽能",
-      "用完的電池隨意埋",
-      "一次用炭隨便燒光森林",
-      "無限制抽地下水不管"
+      "煤炭",
+      "石油",
+      "天然氣"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "太陽每天都會照，太陽能用不完。"
   },
   {
     "id": "nature-2-x12",
@@ -271,55 +282,60 @@
       "只寫想像",
       "撕掉不喜歡的資料"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "觀察要寫下真正看到的，紀錄才正確。"
   },
   {
     "id": "nature-2-x13",
     "engine": "choice",
     "prompt": "塑膠進入海洋可能？",
     "choices": [
-      "傷害生物",
-      "變成魚的營養均衡餐",
-      "自動消失成氧氣",
-      "讓海變更藍無影響"
+      "傷害海洋生物",
+      "變成魚的營養",
+      "變成氧氣",
+      "讓海水更乾淨"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "海龜和魚會誤吃塑膠，或被纏住而受傷。"
   },
   {
     "id": "nature-2-x14",
     "engine": "choice",
     "prompt": "為什麼登山要走指定步道？",
     "choices": [
-      "保護生態並較安全",
-      "比較近一定",
+      "保護生態又安全",
+      "一定比較近",
       "可以丟垃圾",
-      "可以折花"
+      "可以摘花"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "走步道不會踩壞植物，也比較不會迷路。"
   },
   {
     "id": "nature-2-x15",
     "engine": "choice",
-    "prompt": "雲是由什麼組成的常見說法？",
+    "prompt": "天上的雲是由什麼組成的？",
     "choices": [
-      "水滴或冰晶等",
+      "小水滴或小冰晶",
       "棉花糖",
-      "煙霧彈",
-      "灰塵房子"
+      "白色的煙",
+      "白色棉花"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "水蒸氣遇冷變成小水滴，聚在一起就是雲。"
   },
   {
     "id": "nature-2-x16",
     "engine": "choice",
-    "prompt": "蚯蚓在土壤中的貢獻？",
+    "prompt": "蚯蚓對土壤有什麼幫助？",
     "choices": [
-      "疏鬆土壤",
-      "咬斷電線",
-      "寫作業",
-      "放風箏"
+      "讓土壤鬆軟",
+      "讓土變硬",
+      "吃光植物的根",
+      "讓土變乾"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "蚯蚓鑽來鑽去，讓土壤鬆軟又透氣。"
   },
   {
     "id": "nature-2-x17",
@@ -327,35 +343,38 @@
     "prompt": "什麼情況適合看星星？",
     "choices": [
       "晴朗少雲的夜晚",
-      "大霧濃雲",
-      "正午強光",
-      "大雨打雷正中"
+      "起大霧的夜晚",
+      "中午大太陽",
+      "下大雨的晚上"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "天上沒有雲擋住，星星才看得清楚。"
   },
   {
     "id": "nature-2-x18",
     "engine": "choice",
     "prompt": "分類回收的玻璃瓶應該？",
     "choices": [
-      "清空後投放",
+      "倒空洗淨再回收",
       "裝滿廚餘再丟",
-      "敲碎灑校園",
-      "藏抽屜"
+      "敲碎丟花圃",
+      "藏在抽屜"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "瓶子倒空沖乾淨，回收後才好再利用。"
   },
   {
     "id": "nature-2-x19",
     "engine": "choice",
-    "prompt": "植物向光性指的是？",
+    "prompt": "窗邊的盆栽，莖葉常往哪裡長？",
     "choices": [
-      "莖葉朝光源生長的傾向",
-      "根一定向上",
-      "葉子怕光逃走",
-      "花只在夜晚開永遠"
+      "朝著有光的窗外",
+      "往牆壁暗處",
+      "往地下鑽",
+      "不會改變方向"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "植物需要陽光，莖葉會朝有光的方向長。"
   },
   {
     "id": "nature-2-x20",
@@ -367,7 +386,8 @@
       "搭電梯下樓",
       "站在書櫃旁"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "explain": "躲在桌下護住頭，才不會被掉下來的東西打到。"
   },
   {
     "id": "nature-2-match-0",
