@@ -54,7 +54,7 @@
   {
     "id": "number-1-add-5",
     "engine": "choice",
-    "prompt": "小明讀了 33 頁，今天再讀 21 頁，一共讀幾頁？",
+    "prompt": "小明昨天讀了 33 頁，今天又讀 21 頁，一共讀幾頁？",
     "choices": [
       "12",
       "54",
@@ -444,7 +444,7 @@
   {
     "id": "number-1-sub-35",
     "engine": "choice",
-    "prompt": "老師買了 53 顆氣球，破了 35 顆，還剩幾顆？",
+    "prompt": "老師買了 53 顆氣球，發給小朋友 35 顆，還剩幾顆？",
     "choices": [
       "88",
       "28",
@@ -509,7 +509,7 @@
   {
     "id": "number-1-sub-40",
     "engine": "choice",
-    "prompt": "老師買了 38 顆氣球，破了 34 顆，還剩幾顆？",
+    "prompt": "老師買了 38 顆氣球，發給小朋友 34 顆，還剩幾顆？",
     "choices": [
       "3",
       "6",
@@ -743,7 +743,7 @@
   {
     "id": "number-1-money-27",
     "engine": "choice",
-    "prompt": "買 50 元的鉛筆和 30 元的橡皮擦，一共要付幾元？",
+    "prompt": "買 50 元的剪刀和 30 元的膠水，一共要付幾元？",
     "choices": [
       "75",
       "30",
@@ -782,7 +782,7 @@
   {
     "id": "number-1-money-30",
     "engine": "choice",
-    "prompt": "買 60 元的氣球和 10 元的糖果，一共要付幾元？",
+    "prompt": "買 60 元的玩具車和 10 元的糖果，一共要付幾元？",
     "choices": [
       "65",
       "80",
@@ -795,50 +795,54 @@
   {
     "id": "number-1-shape-圓形",
     "engine": "choice",
-    "prompt": "像球、像輪子，沒有角，這是什麼形狀？",
+    "prompt": "像錢幣、像輪子，圓圓的沒有角，這是什麼形狀？",
     "choices": [
       "三角形",
       "長方形",
       "圓形",
       "正方形"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "圓形圓圓的，沒有角，也沒有直直的邊。"
   },
   {
     "id": "number-1-shape-三角形",
     "engine": "choice",
-    "prompt": "有三個角、三邊，這是什麼形狀？",
+    "prompt": "有三個角、三條邊，這是什麼形狀？",
     "choices": [
       "圓形",
       "三角形",
       "正方形",
       "長方形"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "explain": "三個角、三條邊圍起來，就是三角形。"
   },
   {
     "id": "number-1-shape-正方形",
     "engine": "choice",
-    "prompt": "四邊一樣長，四個直角，這是什麼形狀？",
+    "prompt": "四條邊一樣長，四個角方方正正，這是什麼形狀？",
     "choices": [
       "長方形",
       "圓形",
       "三角形",
       "正方形"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "explain": "四條邊都一樣長的方形，就是正方形。"
   },
   {
     "id": "number-1-shape-長方形",
     "engine": "choice",
-    "prompt": "對邊相等，四個直角，這是什麼形狀？",
+    "prompt": "兩條邊長、兩條邊短，四個角方方正正，這是什麼形狀？",
     "choices": [
       "正方形",
       "圓形",
       "長方形",
       "三角形"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "explain": "長方形兩邊長、兩邊短，跟正方形不一樣。"
   },
   {
     "id": "number-1-len-5",
@@ -903,7 +907,7 @@
       "1 公分"
     ],
     "answerIndex": 0,
-    "explain": "手指大約 6 公分。"
+    "explain": "手指比橡皮擦長一點，大約 6 公分。"
   },
   {
     "id": "number-1-len-30",
@@ -942,6 +946,6 @@
       "8 公分"
     ],
     "answerIndex": 3,
-    "explain": "小朋友的手掌大約 8 公分寬。"
+    "explain": "手掌比一把 30 公分的尺短很多，大約 8 公分寬。"
   }
 ]
