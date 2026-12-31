@@ -284,7 +284,7 @@
   {
     "id": "health-1-habit-17",
     "engine": "scenario",
-    "prompt": "飯前應該？",
+    "prompt": "飯前應該怎麼做？",
     "choices": [
       "直接開動",
       "洗手",
@@ -310,7 +310,7 @@
   {
     "id": "health-1-habit-19",
     "engine": "scenario",
-    "prompt": "覺得身體不舒服要？",
+    "prompt": "覺得身體不舒服要怎麼做？",
     "choices": [
       "繼續跑跳",
       "自己找藥吃",
@@ -323,7 +323,7 @@
   {
     "id": "health-1-habit-20",
     "engine": "scenario",
-    "prompt": "運動後流汗，可以？",
+    "prompt": "運動後流汗，可以怎麼做？",
     "choices": [
       "擦汗、補充水分",
       "猛灌冰汽水",
@@ -336,7 +336,7 @@
   {
     "id": "health-1-sx1",
     "engine": "scenario",
-    "prompt": "打完噴嚏後應該？",
+    "prompt": "打完噴嚏後應該怎麼做？",
     "choices": [
       "立刻洗手",
       "去摸食物",
@@ -362,7 +362,7 @@
   {
     "id": "health-1-sx3",
     "engine": "scenario",
-    "prompt": "曬太陽太久皮膚發燙，應該？",
+    "prompt": "曬太陽太久皮膚發燙，應該怎麼做？",
     "choices": [
       "到陰涼處喝水",
       "再曬久一點",
@@ -375,7 +375,7 @@
   {
     "id": "health-1-sx4",
     "engine": "scenario",
-    "prompt": "手指有小傷口，應該？",
+    "prompt": "手指有小傷口，應該怎麼做？",
     "choices": [
       "洗乾淨再貼好",
       "往泥土裡按",
@@ -388,7 +388,7 @@
   {
     "id": "health-1-sx5",
     "engine": "scenario",
-    "prompt": "眼睛進沙子，應該？",
+    "prompt": "眼睛進沙子，應該怎麼做？",
     "choices": [
       "用力揉",
       "不要揉，告訴大人處理",
@@ -401,7 +401,7 @@
   {
     "id": "health-1-sx6",
     "engine": "scenario",
-    "prompt": "連續吃很多甜食，可能？",
+    "prompt": "連續吃很多甜食，可能會怎樣？",
     "choices": [
       "容易蛀牙",
       "一定更健康",
@@ -414,7 +414,7 @@
   {
     "id": "health-1-sx7",
     "engine": "scenario",
-    "prompt": "睡覺前滑很久平板，可能？",
+    "prompt": "睡覺前滑很久平板，可能會怎樣？",
     "choices": [
       "比較難入睡",
       "一定睡更好",
@@ -427,7 +427,7 @@
   {
     "id": "health-1-sx8",
     "engine": "scenario",
-    "prompt": "運動時腳扭到，應該？",
+    "prompt": "運動時腳扭到，應該怎麼做？",
     "choices": [
       "繼續跳",
       "停下休息告訴大人",
@@ -440,7 +440,7 @@
   {
     "id": "health-1-sx9",
     "engine": "scenario",
-    "prompt": "同學咳嗽沒遮口鼻，你可以？",
+    "prompt": "同學咳嗽沒遮口鼻，你可以怎麼做？",
     "choices": [
       "靠近他",
       "保持距離並提醒",
@@ -453,7 +453,7 @@
   {
     "id": "health-1-sx10",
     "engine": "scenario",
-    "prompt": "指甲縫很黑，應該？",
+    "prompt": "指甲縫很黑，應該怎麼做？",
     "choices": [
       "洗手並清潔指甲",
       "用牙籤刺很深",

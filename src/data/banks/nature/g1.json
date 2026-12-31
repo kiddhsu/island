@@ -67,7 +67,7 @@
   {
     "id": "nature-1-6",
     "engine": "choice",
-    "prompt": "放風箏時，風箏能飛上天是靠？",
+    "prompt": "放風箏時，風箏能飛上天是靠什麼？",
     "choices": [
       "風箏自己會飛",
       "月亮拉著它",
@@ -158,7 +158,7 @@
   {
     "id": "nature-1-x3",
     "engine": "choice",
-    "prompt": "螞蟻搬家常常表示？",
+    "prompt": "螞蟻搬家常常表示什麼？",
     "choices": [
       "要過年了",
       "可能快下雨了",
@@ -236,7 +236,7 @@
   {
     "id": "nature-1-x9",
     "engine": "choice",
-    "prompt": "蝌蚪長大後會變成？",
+    "prompt": "蝌蚪長大後會變成什麼？",
     "choices": [
       "蝴蝶",
       "青蛙",
@@ -340,7 +340,7 @@
   {
     "id": "nature-1-x17",
     "engine": "choice",
-    "prompt": "風車轉動主要靠？",
+    "prompt": "風車轉動主要靠什麼？",
     "choices": [
       "雨水",
       "風力",
@@ -366,7 +366,7 @@
   {
     "id": "nature-1-x19",
     "engine": "choice",
-    "prompt": "種子發芽通常需要？",
+    "prompt": "種子發芽通常需要什麼？",
     "choices": [
       "遊戲機",
       "水和適合的溫度",

@@ -2,7 +2,7 @@
   {
     "id": "selfcare-1-1",
     "engine": "scenario",
-    "prompt": "明天要上學，今晚書包應該？",
+    "prompt": "明天要上學，今晚應該怎麼整理書包？",
     "choices": [
       "丟在門口不管",
       "叫同學隔天借",
@@ -15,7 +15,7 @@
   {
     "id": "selfcare-1-2",
     "engine": "scenario",
-    "prompt": "聯絡簿寫完了要？",
+    "prompt": "聯絡簿寫完了要怎麼做？",
     "choices": [
       "放回書包並交給家長看",
       "撕掉",
@@ -28,7 +28,7 @@
   {
     "id": "selfcare-1-3",
     "engine": "scenario",
-    "prompt": "吃完點心，餐具水壺要？",
+    "prompt": "吃完點心，餐具和水壺要怎麼處理？",
     "choices": [
       "清洗乾淨",
       "不洗放回書包",
@@ -36,7 +36,7 @@
       "丟在沙發"
     ],
     "answerIndex": 0,
-    "explain": "自己的東西自己清。"
+    "explain": "用過的餐具會有細菌，洗乾淨下次才能安心用。"
   },
   {
     "id": "selfcare-1-4",
@@ -49,12 +49,12 @@
       "謊稱寫完"
     ],
     "answerIndex": 2,
-    "explain": "先完成責任再玩。"
+    "explain": "先把功課寫完，玩的時候才不用擔心。"
   },
   {
     "id": "selfcare-1-5",
     "engine": "scenario",
-    "prompt": "廁所使用後要？",
+    "prompt": "廁所使用後要怎麼做？",
     "choices": [
       "洗手並保持整潔",
       "把紙扔滿地",
@@ -67,7 +67,7 @@
   {
     "id": "selfcare-1-6",
     "engine": "scenario",
-    "prompt": "找不到橡皮擦時？",
+    "prompt": "找不到橡皮擦時，可以怎麼做？",
     "choices": [
       "大哭怪別人",
       "搶同學的",
@@ -80,7 +80,7 @@
   {
     "id": "selfcare-1-x1",
     "engine": "scenario",
-    "prompt": "早上鬧鐘響了，應該？",
+    "prompt": "早上鬧鐘響了，應該怎麼做？",
     "choices": [
       "繼續睡到遲到",
       "起床刷牙洗臉",
@@ -93,7 +93,7 @@
   {
     "id": "selfcare-1-x2",
     "engine": "scenario",
-    "prompt": "鼻涕流不停，應該？",
+    "prompt": "鼻涕流不停，應該怎麼做？",
     "choices": [
       "用袖子擦",
       "用衛生紙擤並洗手",
@@ -106,7 +106,7 @@
   {
     "id": "selfcare-1-x3",
     "engine": "scenario",
-    "prompt": "鉛筆用很短了，應該？",
+    "prompt": "鉛筆用很短了，應該怎麼做？",
     "choices": [
       "丟地上",
       "換新鉛筆",
@@ -119,7 +119,7 @@
   {
     "id": "selfcare-1-x4",
     "engine": "scenario",
-    "prompt": "圖書館借的書看完，應該？",
+    "prompt": "圖書館借的書看完，應該怎麼做？",
     "choices": [
       "亂放角落",
       "放回書包準備歸還",
@@ -127,12 +127,12 @@
       "塗鴉後再還"
     ],
     "answerIndex": 1,
-    "explain": "愛惜公物並準時還。"
+    "explain": "書是大家的，看完準時還，別人才借得到。"
   },
   {
     "id": "selfcare-1-x5",
     "engine": "scenario",
-    "prompt": "運動服濕了，應該？",
+    "prompt": "運動服濕了，應該怎麼做？",
     "choices": [
       "繼續穿一整天",
       "換乾衣服，濕的拿去晾",
@@ -145,7 +145,7 @@
   {
     "id": "selfcare-1-x6",
     "engine": "scenario",
-    "prompt": "指甲太長容易藏髒，應該？",
+    "prompt": "指甲太長容易藏髒，應該怎麼做？",
     "choices": [
       "不管",
       "請大人幫忙修剪",
@@ -171,7 +171,7 @@
   {
     "id": "selfcare-1-x8",
     "engine": "scenario",
-    "prompt": "鞋子穿反了，發現後應該？",
+    "prompt": "鞋子穿反了，發現後應該怎麼做？",
     "choices": [
       "硬走",
       "換過來再走",
@@ -184,7 +184,7 @@
   {
     "id": "selfcare-1-x9",
     "engine": "scenario",
-    "prompt": "桌上文具很多很亂，應該？",
+    "prompt": "桌上文具很多很亂，應該怎麼做？",
     "choices": [
       "再拿更多出來",
       "整理好收進鉛筆盒",
@@ -197,7 +197,7 @@
   {
     "id": "selfcare-1-x10",
     "engine": "scenario",
-    "prompt": "忘記帶水杯，應該？",
+    "prompt": "忘記帶水杯，應該怎麼做？",
     "choices": [
       "不喝水硬撐",
       "跟老師說，借用或買水",
@@ -210,7 +210,7 @@
   {
     "id": "selfcare-1-x11",
     "engine": "scenario",
-    "prompt": "廁所紙用完，應該？",
+    "prompt": "廁所紙用完，應該怎麼做？",
     "choices": [
       "大聲罵人",
       "告訴老師或使用備用紙",
@@ -223,7 +223,7 @@
   {
     "id": "selfcare-1-x12",
     "engine": "scenario",
-    "prompt": "太陽很大要出門時，應該？",
+    "prompt": "太陽很大要出門時，應該怎麼做？",
     "choices": [
       "中午在大太陽下跑",
       "戴帽子或走陰涼處",
@@ -236,7 +236,7 @@
   {
     "id": "selfcare-1-x13",
     "engine": "scenario",
-    "prompt": "吃完水果，果皮應該？",
+    "prompt": "吃完水果，果皮要怎麼處理？",
     "choices": [
       "丟地上",
       "丟進廚餘桶",
@@ -249,7 +249,7 @@
   {
     "id": "selfcare-1-x14",
     "engine": "scenario",
-    "prompt": "書包太重拖在地上，應該？",
+    "prompt": "書包太重拖在地上，應該怎麼做？",
     "choices": [
       "繼續拖壞拉鏈",
       "兩邊肩膀背好",

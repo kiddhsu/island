@@ -2,7 +2,7 @@
   {
     "id": "selfcare-2-1",
     "engine": "scenario",
-    "prompt": "洗完澡換下來的髒衣服，應該？",
+    "prompt": "洗完澡換下來的髒衣服，要放在哪裡？",
     "choices": [
       "丟在浴室地上",
       "掛回衣櫃裡",
@@ -28,7 +28,7 @@
   {
     "id": "selfcare-2-3",
     "engine": "scenario",
-    "prompt": "睡前已經刷好牙，又吃了一片餅乾，應該？",
+    "prompt": "睡前已經刷好牙，又吃了一片餅乾，應該怎麼做？",
     "choices": [
       "直接上床睡覺",
       "喝口汽水沖掉",
@@ -54,7 +54,7 @@
   {
     "id": "selfcare-2-5",
     "engine": "scenario",
-    "prompt": "早上起床後，床上的棉被應該？",
+    "prompt": "早上起床後，床上的棉被要怎麼處理？",
     "choices": [
       "自己摺整齊",
       "留給媽媽摺",
@@ -67,7 +67,7 @@
   {
     "id": "selfcare-2-6",
     "engine": "scenario",
-    "prompt": "營養午餐有你不喜歡吃的青菜，可以？",
+    "prompt": "營養午餐有你不喜歡吃的青菜，可以怎麼做？",
     "choices": [
       "偷偷倒掉",
       "試著吃一點",
@@ -80,7 +80,7 @@
   {
     "id": "selfcare-2-x1",
     "engine": "scenario",
-    "prompt": "一週功課表變更，你應該？",
+    "prompt": "一週功課表變更，你應該怎麼做？",
     "choices": [
       "不理會",
       "記在聯絡簿上",
@@ -93,7 +93,7 @@
   {
     "id": "selfcare-2-x2",
     "engine": "scenario",
-    "prompt": "發現水壺發霉，應該？",
+    "prompt": "發現水壺發霉，應該怎麼做？",
     "choices": [
       "繼續用",
       "清洗晾乾或更換",
@@ -114,12 +114,12 @@
       "抄答案準備"
     ],
     "answerIndex": 1,
-    "explain": "休息也是準備。"
+    "explain": "複習完早點睡，隔天頭腦才清楚。"
   },
   {
     "id": "selfcare-2-x4",
     "engine": "scenario",
-    "prompt": "手機／平板用太久眼睛痠，應該？",
+    "prompt": "手機／平板用太久眼睛痠，應該怎麼做？",
     "choices": [
       "再滑一小時",
       "休息遠眺，調整距離",
@@ -132,7 +132,7 @@
   {
     "id": "selfcare-2-x5",
     "engine": "scenario",
-    "prompt": "社團服裝洗好，應該？",
+    "prompt": "社團服裝洗好，應該怎麼做？",
     "choices": [
       "皺巴巴塞包",
       "晾乾摺好放定位",
@@ -145,7 +145,7 @@
   {
     "id": "selfcare-2-x6",
     "engine": "scenario",
-    "prompt": "零錢很多很亂，應該？",
+    "prompt": "零錢很多很亂，應該怎麼做？",
     "choices": [
       "灑滿書包",
       "用零錢包分類收好",
@@ -158,7 +158,7 @@
   {
     "id": "selfcare-2-x7",
     "engine": "scenario",
-    "prompt": "常常忘記帶東西，可以？",
+    "prompt": "常常忘記帶東西，可以怎麼做？",
     "choices": [
       "怪爸媽",
       "前一晚自己檢查",
@@ -171,7 +171,7 @@
   {
     "id": "selfcare-2-x8",
     "engine": "scenario",
-    "prompt": "廚餘與回收混在一起，應該？",
+    "prompt": "廚餘與回收混在一起，應該怎麼做？",
     "choices": [
       "繼續混",
       "分開投放",
@@ -184,7 +184,7 @@
   {
     "id": "selfcare-2-x9",
     "engine": "scenario",
-    "prompt": "感冒還沒好就想上游泳課，應該？",
+    "prompt": "感冒還沒好就想上游泳課，應該怎麼做？",
     "choices": [
       "硬游",
       "先告訴老師",
@@ -197,7 +197,7 @@
   {
     "id": "selfcare-2-x10",
     "engine": "scenario",
-    "prompt": "房間很暗還在寫字，應該？",
+    "prompt": "房間很暗還在寫字，應該怎麼做？",
     "choices": [
       "繼續寫",
       "打開足夠燈光",
@@ -210,7 +210,7 @@
   {
     "id": "selfcare-2-x11",
     "engine": "scenario",
-    "prompt": "社團活動要自備材料，你應該？",
+    "prompt": "社團活動要自備材料，你應該怎麼做？",
     "choices": [
       "到場再借",
       "前一晚準備齊全",
@@ -223,7 +223,7 @@
   {
     "id": "selfcare-2-x12",
     "engine": "scenario",
-    "prompt": "鞋子進水濕透，應該？",
+    "prompt": "鞋子進水濕透，應該怎麼做？",
     "choices": [
       "濕穿上學",
       "換乾鞋並晾濕鞋",
@@ -249,7 +249,7 @@
   {
     "id": "selfcare-2-x14",
     "engine": "scenario",
-    "prompt": "牙膏用完了，應該？",
+    "prompt": "牙膏用完了，應該怎麼做？",
     "choices": [
       "不管它",
       "告訴家人要補買",

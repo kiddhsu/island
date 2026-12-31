@@ -120,12 +120,12 @@
       "熬夜到半夜"
     ],
     "answerIndex": 0,
-    "explain": "螢幕的光會讓人睡不好。"
+    "explain": "螢幕的光會讓頭腦太清醒，關掉才睡得好。"
   },
   {
     "id": "health-2-habit-22",
     "engine": "scenario",
-    "prompt": "流了很多汗回到家，可以？",
+    "prompt": "流了很多汗回到家，可以怎麼做？",
     "choices": [
       "擦乾身體，換上乾衣服",
       "穿著濕衣服吹冷氣",
@@ -133,7 +133,7 @@
       "不用理它"
     ],
     "answerIndex": 0,
-    "explain": "濕衣服穿著容易著涼。"
+    "explain": "濕衣服貼在身上容易著涼，擦乾換衣服就舒服了。"
   },
   {
     "id": "health-2-order-9",
@@ -246,7 +246,7 @@
       "邊吃邊大笑"
     ],
     "answerIndex": 0,
-    "explain": "慢慢咬，消化比較好。"
+    "explain": "慢慢咬，食物變碎，腸胃比較好消化。"
   },
   {
     "id": "health-2-order-16",
@@ -281,7 +281,7 @@
   {
     "id": "health-2-habit-18",
     "engine": "scenario",
-    "prompt": "餅乾掉到地上，應該？",
+    "prompt": "餅乾掉到地上，應該怎麼做？",
     "choices": [
       "吹一吹再吃",
       "三秒內撿起吃",
@@ -333,7 +333,7 @@
   {
     "id": "health-2-sx2",
     "engine": "scenario",
-    "prompt": "長時間久坐寫功課，應該？",
+    "prompt": "長時間久坐寫功課，應該怎麼做？",
     "choices": [
       "起來伸展活動一下",
       "維持同一姿勢整天",
@@ -372,7 +372,7 @@
   {
     "id": "health-2-sx5",
     "engine": "scenario",
-    "prompt": "發現自己對某種食物不舒服，應該？",
+    "prompt": "發現自己對某種食物不舒服，應該怎麼做？",
     "choices": [
       "告訴家人並避免亂試",
       "再吃更多確認",
@@ -385,7 +385,7 @@
   {
     "id": "health-2-sx6",
     "engine": "scenario",
-    "prompt": "晚上常很累、早上爬不起來，可以？",
+    "prompt": "晚上常很累、早上爬不起來，可以怎麼做？",
     "choices": [
       "每天準時睡覺",
       "喝含糖飲料提神",
@@ -437,7 +437,7 @@
   {
     "id": "health-2-sx10",
     "engine": "scenario",
-    "prompt": "蚊蟲叮咬腫起來，應該？",
+    "prompt": "蚊蟲叮咬腫起來，應該怎麼做？",
     "choices": [
       "抓破並抹泥",
       "洗乾淨，告訴大人",

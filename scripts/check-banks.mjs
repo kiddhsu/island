@@ -16,7 +16,7 @@ const MAX_CHOICE = 12
 const SIMPLIFIED = /[们这说时吗对东车书门问长见电马开过转乱给让还没话请谁读写学习认识发头脸买卖钱饭鸡鸟鱼猫园树叶边远进运动场个为从会么样师听记设计课题选择错误观视风气热灯红绿黄蓝颜块级应该将关乐兴举丢两亲价众优伞伤儿养写军农决冻净减击则刚创别剧办务劳华单卫厅历压厕县参双变号吓员响团围图圆圣坏坚声处备复够夺奋奖妇妈宁宝实宽对寻导将尔层岁岛币帅带帮庆库废弃张弯弹强归当录忆忧怀态总恶恼惊惯愿戏战扑执扩扫扬扰护报担拥择挂挡挤挥捡换据摆摇敌数断无旧显晒晓暂术机杀杂权条极构枪柜标样桥梦检楼欢残毁毕汇汉汤沟泪泼洁洒浅测济浓涨温湾湿满滚灭灵灾烂烟烦烧热爱爷牵状独猪献环现画疗疯盐监盖盘矿码砖确碍礼祸离种积称稳穷笔笼简类粮紧约纪纸线练组细织终经结绕络绝统继续维缓编缩网罗罚职联肠肤肿胀胆胜脑脏脚脱艺节苏苹药莲获营虑虽虾蚁蚂补装觉规触订认讨训议许论访证评识诉词试诗详语误读谈谢贝负财责败货质购贴贵费贺资赏赔赛赢赶轨轮软轻较辆输达迁违连迟适递遗邮针钟钢钥铁铃铅银链锁锅错镜闪闭闯闲间闹队阳阴阵阶际陆险随难雾韩页顶项顺须顾预领频飞饥饮饱饼饿馆驾验骑骗鸭鹅麦齐齿龄龙龟签]/
 
 const errors = []
-const warns = { noExplain: [], echo: [], unused: [], sameAsG1: [] }
+const warns = { noExplain: [], echo: [], short: [], unused: [], sameAsG1: [] }
 const nums = (t) => (String(t ?? '').match(/\d+/g) ?? []).map(Number)
 const norm = (t) => String(t ?? '').replace(/\+/g, '＋').replace(/-/g, '－').replace(/=/g, '＝').replace(/\s/g, '')
 
@@ -112,6 +112,8 @@ for (const island of readdirSync(root)) {
         const ex = String(q.explain ?? '').trim()
         if (!ex) warns.noExplain.push(`${where}：${q.prompt.replace(/\n+/g, ' ')}`)
         else if (/^正確(答案)?是「[^」]*」。?$/.test(ex) || ex.replace(/[。！]/g, '') === ans) warns.echo.push(`${where}：「${ex}」`)
+        // 生活、社會類的島要說出為什麼；加減（列式）、注音（拼法）、閱讀（引用原句）本來就短
+        else if (!['number', 'zhuyin', 'reading'].includes(island) && [...ex.replace(/[。！]/g, '')].length <= 10) warns.short.push(`${where}：「${ex}」`)
       }
     }
   }
@@ -126,6 +128,7 @@ const show = (title, list) => {
 }
 show('沒有解說', warns.noExplain)
 show('解說只重複答案', warns.echo)
+show('解說太短，可能只是口號', warns.short)
 show('遊戲不會出的題型', warns.unused)
 show('小二和小一題目相同（時鐘島的半點、整點題選項寫法不同，可以留）', warns.sameAsG1)
 

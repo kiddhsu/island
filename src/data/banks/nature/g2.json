@@ -132,7 +132,7 @@
   {
     "id": "nature-2-x1",
     "engine": "choice",
-    "prompt": "水加熱到沸騰，會變成？",
+    "prompt": "水加熱到沸騰，會變成什麼？",
     "choices": [
       "冰塊",
       "水蒸氣",
@@ -158,7 +158,7 @@
   {
     "id": "nature-2-x3",
     "engine": "choice",
-    "prompt": "磁鐵比較容易吸住？",
+    "prompt": "磁鐵比較容易吸住什麼？",
     "choices": [
       "塑膠尺",
       "鐵製品",
@@ -223,7 +223,7 @@
   {
     "id": "nature-2-x8",
     "engine": "choice",
-    "prompt": "颱風常帶來？",
+    "prompt": "颱風常帶來什麼？",
     "choices": [
       "強風豪雨",
       "下大雪",
@@ -288,7 +288,7 @@
   {
     "id": "nature-2-x13",
     "engine": "choice",
-    "prompt": "塑膠進入海洋可能？",
+    "prompt": "塑膠進入海洋可能會怎樣？",
     "choices": [
       "傷害海洋生物",
       "變成魚的營養",
@@ -353,7 +353,7 @@
   {
     "id": "nature-2-x18",
     "engine": "choice",
-    "prompt": "分類回收的玻璃瓶應該？",
+    "prompt": "要回收的玻璃瓶，應該怎麼處理？",
     "choices": [
       "倒空洗淨再回收",
       "裝滿廚餘再丟",
